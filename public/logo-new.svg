@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <style>
+      @font-face {
+        font-family: 'BCC Purno Black';
+        src: url('public/fonts/bcc-purno-black.woff2') format('woff2');
+      }
+    </style>
+    <radialGradient id="greenBg" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#0D4F3C"/>
+      <stop offset="100%" stop-color="#062818"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Outer circle: deep green -->
+  <circle cx="256" cy="256" r="250" fill="url(#greenBg)"/>
+
+  <!-- 8-pointed star (two overlapping squares) -->
+  <g transform="translate(256 256)">
+    <!-- Square 1 -->
+    <rect x="-150" y="-150" width="300" height="300" rx="20"
+          transform="rotate(0)"
+          fill="#C0392B" fill-opacity="0.85"
+          stroke="#C9A227" stroke-width="6"/>
+    <!-- Square 2 (rotated 45deg) -->
+    <rect x="-150" y="-150" width="300" height="300" rx="20"
+          transform="rotate(45)"
+          fill="#C0392B" fill-opacity="0.85"
+          stroke="#C9A227" stroke-width="6"/>
+  </g>
+
+  <!-- Inner white ring -->
+  <circle cx="256" cy="256" r="155" fill="none" stroke="#FFFFFF" stroke-width="4" opacity="0.9"/>
+
+  <!-- Inner circle: dark green for text area -->
+  <circle cx="256" cy="256" r="150" fill="#062818"/>
+
+  <!-- Bengali text: বাংলা হাদিস in 2 lines, centered, touching edges -->
+  <text x="256" y="230" text-anchor="middle"
+        font-family="'BCC Purno Black', sans-serif"
+        font-size="105" font-weight="900"
+        fill="#C9A227"
+        letter-spacing="1">বাংলা</text>
+  <text x="256" y="335" text-anchor="middle"
+        font-family="'BCC Purno Black', sans-serif"
+        font-size="105" font-weight="900"
+        fill="#FFFFFF"
+        letter-spacing="1">হাদিস</text>
+</svg>

@@ -1,0 +1,53 @@
+[package]
+name = "hadith-bangla"
+version = "0.1.0"
+description = "A Tauri App"
+authors = ["you"]
+edition = "2021"
+
+[lib]
+name = "hadith_bangla_lib"
+# Use 'rlib' for ultra-fast local dev checking. 
+# Use 'staticlib' to generate the static library artifact for Windows linking.
+crate-type = ["rlib", "staticlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.31", features = ["bundled", "functions"] }
+r2d2 = "0.8"
+r2d2_sqlite = "0.24"
+flate2 = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "sync"] }
+thiserror = "1"
+
+# -----------------------------------------------------------------------------
+# DEV PROFILE: Optimized for maximum iteration speed
+# -----------------------------------------------------------------------------
+[profile.dev]
+opt-level = 0           # Do not optimize your own code (fastest compilation)
+debug = 0               # Disable heavy debug symbols to minimize linker stress
+strip = "debuginfo"     # Strip debug info out of the binary to speed up linking
+split-debuginfo = "unpacked" # Offloads what little debug metadata remains
+
+# -----------------------------------------------------------------------------
+# DEPENDENCY OVERRIDES: The secret to fast dev cycles
+# This compiles heavy third-party crates (Tauri, Serde) WITH optimizations ONCE.
+# Subsequent incremental builds of your app code will take milliseconds.
+# -----------------------------------------------------------------------------
+[profile.dev.package."*"]
+opt-level = 3           # Run dependencies at full speed so your app isn't sluggish
+debug = 0               # Drop dependency symbols to save massive disk I/O and time
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
