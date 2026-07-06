@@ -44,17 +44,15 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUSTC_WRAPPER: ""
         with:
-          args: --bundles nsis
-
-      - name: Build Store MSIX Bundle
-        run: bun run tauri:windows:build
+          tauriScript: 'bun run tauri'
+          args: --bundles nsis,msix
 
       - name: Find Built Artifacts
         id: find_artifacts
         shell: pwsh
         run: |
           $nsisPath = Get-ChildItem -Path src-tauri/target/release/bundle/nsis/*.exe -ErrorAction SilentlyContinue | Select-Object -First 1
-          $msixPath = Get-ChildItem -Path src-tauri/target/msix/*.msixbundle -ErrorAction SilentlyContinue | Select-Object -First 1
+          $msixPath = Get-ChildItem -Path src-tauri/target -Recurse -Filter *.msixbundle -ErrorAction SilentlyContinue | Select-Object -First 1
           
           if ($nsisPath) { echo "NSIS_FILE=$($nsisPath.FullName)" >> $env:GITHUB_ENV }
           if ($msixPath) { echo "MSIX_FILE=$($msixPath.FullName)" >> $env:GITHUB_ENV }
