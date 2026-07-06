@@ -1,9 +1,6 @@
 # .cargo/config.toml
 
 [build]
-# Forces cargo to use your installed sccache binary wrapper
-rustc-wrapper = "sccache"
-
 [target.x86_64-pc-windows-msvc]
 # 1. +crt-static: Statically links the Microsoft C Runtime (LIBCMT)
 # 2. -fuse-ld=lld: Replaces standard MSVC linker with LLVM's lightning-fast LLD linker
