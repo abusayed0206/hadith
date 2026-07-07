@@ -5,9 +5,9 @@ An offline-first desktop app for reading and searching Bangla hadith collections
 বাংলা হাদিস পড়া, খোঁজা, এবং ব্রাউজ করার জন্য একটি অফলাইন-প্রথম ডেস্কটপ অ্যাপ।
 
 ## Description / বিস্তারিত বিবরণ
-Hadith Bangla is a Windows desktop app built with Tauri for fast and private access to hadith content. It includes local database content, supports browsing by book and chapter, and lets you search hadiths without depending on an internet connection. The app is designed to stay lightweight, fast, and usable even in fully offline environments.
+Hadith Bangla is a Bangla hadith reader app for Windows. Browse and search authentic hadith collections offline, with no internet required. The app includes a complete local database of hadiths with Bangla translations, organized by book and chapter. Read hadiths in Arabic with Bangla explanations, search across the entire collection, and bookmark your favorites. All data is stored locally on your device for fast, private access anytime.
 
-হাদিস বাংলা হলো একটি Windows ডেস্কটপ অ্যাপ, যেখানে দ্রুত হাদিস পড়া ও খোঁজার সুবিধা আছে। এতে লোকাল ডাটাবেস ব্যবহার করা হয়, বই ও অধ্যায় অনুযায়ী ব্রাউজ করা যায়, এবং ইন্টারনেট ছাড়াই হাদিস সার্চ করা যায়। অ্যাপটি হালকা, দ্রুত, এবং পুরোপুরি অফলাইন পরিবেশেও ব্যবহারযোগ্য করার জন্য তৈরি
+হাদিস বাংলা হলো Windows-এর জন্য বাংলা হাদিস রিডার অ্যাপ। অনলাইন ছাড়াই আপনার প্রিয় হাদিস সংগ্রহ খুঁজুন এবং পড়ুন। এই অ্যাপে সম্পূর্ণ হাদিস সংগ্রহ বাংলা অনুবাদসহ রয়েছে, বই এবং অধ্যায় অনুযায়ী সাজানো। আরবি হাদিসের সাথে বাংলা ব্যাখ্যা পড়ুন, সম্পূর্ণ সংগ্রহ জুড়ে অনুসন্ধান করুন এবং আপনার প্রিয়গুলি চিহ্নিত করুন। সমস্ত ডেটা আপনার ডিভাইসে স্থানীয়ভাবে সংরক্ষিত থাকে যাতে যেকোনো সময় দ্রুত এবং ব্যক্তিগত অ্যাক্সেস পান।
 
 ## List of Features / ফিচারসমূহ
 - Fast hadith search
