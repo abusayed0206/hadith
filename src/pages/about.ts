@@ -21,7 +21,7 @@ export function renderAbout(container: HTMLElement) {
             <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: var(--space-6);">${s.devRole}</p>
             <p class="font-bengali" style="font-size: 1rem; line-height: 1.8; color: var(--color-text); margin-bottom: var(--space-8); max-width: 90%;">${s.devBio}</p>
             <div style="display: grid; grid-template-columns: 1fr; gap: var(--space-4); width: 100%;">
-              <a href="https://sayed.page" target="_blank" rel="noopener noreferrer" class="dev-link glass">
+              <a href="https://sayed.dev" target="_blank" rel="noopener noreferrer" class="dev-link glass">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path><path d="M2 12h20"></path></svg>
                 ${s.personalWebsite}
               </a>
@@ -37,7 +37,7 @@ export function renderAbout(container: HTMLElement) {
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.2c3-.3 6-1.5 6-6.5 0-1.4-.5-2.5-1.5-3.4.1-.4.5-1.6-.1-3.4 0 0-1.2-.4-3.8 1.4a12.8 12.8 0 0 0-7 0C6.2 1.2 5 1.6 5 1.6c-.6 1.8-.2 3-.1 3.4-1 .9-1.5 2-1.5 3.4 0 5 3 6.2 6 6.5-.4.4-.8 1-.9 1.9-.9.4-3.2 1.2-4.5-1.2 0 0-.8-1.5-2.2-1.6 0 0-1.3 0-1.8.7.6.1 1.2.5 1.6 1.3 0 0 .9 2.6 3 1.9V22"></path></svg>
                 ${s.github}
               </a>
-              <a href="https://sayed.page/contact" target="_blank" rel="noopener noreferrer" class="dev-link glass">
+              <a href="https://sayed.dev/contact" target="_blank" rel="noopener noreferrer" class="dev-link glass">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
                 ${s.contact}
               </a>
