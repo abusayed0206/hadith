@@ -1,0 +1,398 @@
+﻿book,number,english,bangla,reviewed
+bukhari,1,Revelation,ওহীর সূচনা,no
+bukhari,2,Belief,ঈমান,no
+bukhari,3,Knowledge,ইলম (জ্ঞান),no
+bukhari,4,Ablutions (Wudu'),উযূ,no
+bukhari,5,Bathing (Ghusl),গোসল,no
+bukhari,6,Menstrual Periods,হায়য (ঋতুস্রাব),no
+bukhari,7,Rubbing hands and feet with dust (Tayammum),তায়াম্মুম,no
+bukhari,8,Prayers (Salat),সালাত,no
+bukhari,9,Times of the Prayers,সালাতের ওয়াক্তসমূহ,no
+bukhari,10,Call to Prayers (Adhaan),আযান,no
+bukhari,11,Friday Prayer,জুমু‘আ,no
+bukhari,12,Fear Prayer,সালাতুল খাওফ (ভয়কালীন সালাত),no
+bukhari,13,The Two Festivals (Eids),দুই ঈদ,no
+bukhari,14,Witr Prayer,বিতর সালাত,no
+bukhari,15,Invoking Allah for Rain (Istisqaa),ইসতিসকা (বৃষ্টি প্রার্থনা),no
+bukhari,16,Eclipses,সূর্যগ্রহণের সালাত,no
+bukhari,17,Prostration During Recital of Qur'an,কুরআন তিলাওয়াতের সিজদা,no
+bukhari,18,Shortening the Prayers (At-Taqseer),সালাত কসর করা,no
+bukhari,19,Prayer at Night (Tahajjud),তাহাজ্জুদ,no
+bukhari,20,Virtues of Prayer at Masjid Makkah and Madinah,মক্কা ও মদীনার মসজিদে সালাতের ফযীলত,no
+bukhari,21,Actions while Praying,সালাতের মধ্যে কাজ,no
+bukhari,22,Forgetfulness in Prayer,সালাতে ভুল (সাহু),no
+bukhari,23,Funerals (Al-Janaa'iz),জানাযা,no
+bukhari,24,Obligatory Charity Tax (Zakat),যাকাত,no
+bukhari,25,Hajj (Pilgrimage),হজ্জ,no
+bukhari,26,`Umrah (Minor pilgrimage),উমরা,no
+bukhari,27,Pilgrims Prevented from Completing the Pilgrimage,হজ্জে বাধাপ্রাপ্ত ব্যক্তি,no
+bukhari,28,Penalty of Hunting while on Pilgrimage,ইহরাম অবস্থায় শিকারের কাফ্ফারা,no
+bukhari,29,Virtues of Madinah,মদীনার ফযীলত,no
+bukhari,30,Fasting,সাওম (রোযা),no
+bukhari,31,Praying at Night in Ramadaan (Taraweeh),তারাবীহ সালাত,no
+bukhari,32,Virtues of the Night of Qadr,লাইলাতুল কদরের ফযীলত,no
+bukhari,33,Retiring to a Mosque for Remembrance of Allah (I'tikaf),ই‘তিকাফ,no
+bukhari,34,Sales and Trade,ক্রয়-বিক্রয়,no
+bukhari,35,Sales in which a Price is paid for Goods to be Delivered Later (As-Salam),সালাম (অগ্রিম ক্রয়-বিক্রয়),no
+bukhari,36,Shuf'a,শুফ‘আ (অগ্রক্রয়ের অধিকার),no
+bukhari,37,Hiring,ইজারা (ভাড়া ও মজুরি),no
+bukhari,38,Transferance of a Debt from One Person to Another (Al-Hawaala),হাওয়ালা (ঋণ হস্তান্তর),no
+bukhari,39,Kafalah,কাফালা (জামিন হওয়া),no
+bukhari,40,"Representation, Authorization, Business by Proxy",ওয়াকালা (প্রতিনিধিত্ব),no
+bukhari,41,Agriculture,চাষাবাদ,no
+bukhari,42,Distribution of Water,পানি বণ্টন,no
+bukhari,43,"Loans, Payment of Loans, Freezing of Property, Bankruptcy","ঋণ গ্রহণ ও পরিশোধ, সম্পদ ব্যবহারে নিষেধাজ্ঞা ও দেউলিয়াত্ব",no
+bukhari,44,Khusoomaat,বিবাদ-মীমাংসা,no
+bukhari,45,Lost Things Picked up by Someone (Luqatah),লুকতা (পড়ে থাকা বস্তু),no
+bukhari,46,Oppressions,যুলম ও আত্মসাৎ,no
+bukhari,47,Partnership,অংশীদারিত্ব,no
+bukhari,48,Mortgaging,বন্ধক,no
+bukhari,49,Manumission of Slaves,ক্রীতদাস মুক্তি,no
+bukhari,50,Makaatib,মুকাতাব (চুক্তিবদ্ধ ক্রীতদাস),no
+bukhari,51,Gifts,হিবা (উপহার),no
+bukhari,52,Witnesses,সাক্ষ্যদান,no
+bukhari,53,Peacemaking,সন্ধি ও মীমাংসা,no
+bukhari,54,Conditions,শর্তাবলী,no
+bukhari,55,Wills and Testaments (Wasaayaa),ওসিয়ত,no
+bukhari,56,Fighting for the Cause of Allah (Jihaad),জিহাদ,no
+bukhari,57,One-fifth of Booty to the Cause of Allah (Khumus),খুমুস (গনীমতের এক-পঞ্চমাংশ),no
+bukhari,58,Jizyah and Mawaada'ah,জিযিয়া ও সন্ধিচুক্তি,no
+bukhari,59,Beginning of Creation,সৃষ্টির সূচনা,no
+bukhari,60,Prophets,নবীগণ (আঃ),no
+bukhari,61,Virtues and Merits of the Prophet (pbuh) and his Companions,মর্যাদা ও গুণাবলী,no
+bukhari,62,Companions of the Prophet,সাহাবীগণের মর্যাদা,no
+bukhari,63,Merits of the Helpers in Madinah (Ansaar),আনসারগণের মর্যাদা,no
+bukhari,64,Military Expeditions led by the Prophet (pbuh) (Al-Maghaazi),মাগাযী (যুদ্ধাভিযান),no
+bukhari,65,Prophetic Commentary on the Qur'an (Tafseer of the Prophet (pbuh)),তাফসীর,no
+bukhari,66,Virtues of the Qur'an,কুরআনের ফযীলত,no
+bukhari,67,"Wedlock, Marriage (Nikaah)",বিবাহ,no
+bukhari,68,Divorce,তালাক,no
+bukhari,69,Supporting the Family,পরিবারের ভরণপোষণ,no
+bukhari,70,"Food, Meals",খাদ্য,no
+bukhari,71,Sacrifice on Occasion of Birth (`Aqiqa),আকীকা,no
+bukhari,72,"Hunting, Slaughtering",যবেহ ও শিকার,no
+bukhari,73,Al-Adha Festival Sacrifice (Adaahi),কুরবানী,no
+bukhari,74,Drinks,পানীয়,no
+bukhari,75,Patients,রোগী,no
+bukhari,76,Medicine,চিকিৎসা,no
+bukhari,77,Dress,পোশাক,no
+bukhari,78,Good Manners and Form (Al-Adab),আদব (শিষ্টাচার),no
+bukhari,79,Asking Permission,অনুমতি প্রার্থনা,no
+bukhari,80,Invocations,দু‘আ,no
+bukhari,81,To make the Heart Tender (Ar-Riqaq),কোমল হওয়া (আর-রিকাক),no
+bukhari,82,Divine Will (Al-Qadar),তাকদীর,no
+bukhari,83,Oaths and Vows,শপথ ও মানত,no
+bukhari,84,Expiation for Unfulfilled Oaths,শপথের কাফ্ফারা,no
+bukhari,85,Laws of Inheritance (Al-Faraa'id),ফারায়েয (উত্তরাধিকার),no
+bukhari,86,Limits and Punishments set by Allah (Hudood),হুদূদ (দণ্ডবিধি),no
+bukhari,87,Blood Money (Ad-Diyat),দিয়াত (রক্তপণ),no
+bukhari,88,Apostates,মুরতাদ (ধর্মত্যাগী),no
+bukhari,89,(Statements made under) Coercion,বলপ্রয়োগ,no
+bukhari,90,Tricks,কূটকৌশল,no
+bukhari,91,Interpretation of Dreams,স্বপ্নের ব্যাখ্যা,no
+bukhari,92,Afflictions and the End of the World,ফিতনা,no
+bukhari,93,Judgments (Ahkaam),আহকাম (বিচার ও শাসন),no
+bukhari,94,Wishes,আকাঙ্ক্ষা,no
+bukhari,95,Accepting Information Given by a Truthful Person,একক ব্যক্তির বর্ণনা গ্রহণ,no
+bukhari,96,Holding Fast to the Qur'an and Sunnah,কুরআন ও সুন্নাহ আঁকড়ে ধরা,no
+bukhari,97,"Oneness, Uniqueness of Allah (Tawheed)",তাওহীদ,no
+muslim,0,Introduction,মুকাদ্দামা (ভূমিকা),no
+muslim,1,The Book of Faith,ঈমান,no
+muslim,2,The Book of Purification,তাহারাত (পবিত্রতা),no
+muslim,3,The Book of Menstruation,হায়য (ঋতুস্রাব),no
+muslim,4,The Book of Prayers,সালাত,no
+muslim,5,The Book of Mosques and Places of Prayer,মসজিদ ও সালাতের স্থান,no
+muslim,6,The Book of Prayer - Travellers,মুসাফিরের সালাত,no
+muslim,7,The Book of Prayer - Friday,জুমু‘আ,no
+muslim,8,The Book of Prayer - Two Eids,দুই ঈদের সালাত,no
+muslim,9,The Book of Prayer - Rain,ইসতিসকার সালাত (বৃষ্টি প্রার্থনা),no
+muslim,10,The Book of Prayer - Eclipses,সূর্যগ্রহণের সালাত,no
+muslim,11,The Book of Prayer - Funerals,জানাযা,no
+muslim,12,The Book of Zakat,যাকাত,no
+muslim,13,The Book of Fasting,সিয়াম (রোযা),no
+muslim,14,The Book of I'tikaf,ই‘তিকাফ,no
+muslim,15,The Book of Pilgrimage,হজ্জ,no
+muslim,16,The Book of Marriage,বিবাহ,no
+muslim,17,The Book of Suckling,দুধপান,no
+muslim,18,The Book of Divorce,তালাক,no
+muslim,19,The Book of Invoking Curses,লি‘আন,no
+muslim,20,The Book of Emancipating Slaves,ক্রীতদাস মুক্তি,no
+muslim,21,The Book of Transactions,ক্রয়-বিক্রয়,no
+muslim,22,The Book of Musaqah,মুসাকাত (ফলের ভাগে বাগান বর্গা),no
+muslim,23,The Book of the Rules of Inheritance,ফারায়েয (উত্তরাধিকার),no
+muslim,24,The Book of Gifts,হিবা (উপহার),no
+muslim,25,The Book of Wills,ওসিয়ত,no
+muslim,26,The Book of Vows,মানত,no
+muslim,27,The Book of Oaths,শপথ,no
+muslim,28,"The Book of Oaths, Muharibin, Qasas (Retaliation), and Diyat (Blood Money)","কাসামা, মুহারিব, কিসাস ও দিয়াত",no
+muslim,29,The Book of Legal Punishments,হুদূদ (দণ্ডবিধি),no
+muslim,30,The Book of Judicial Decisions,বিচার-ফয়সালা,no
+muslim,31,The Book of Lost Property,লুকতা (পড়ে থাকা বস্তু),no
+muslim,32,The Book of Jihad and Expeditions,জিহাদ ও অভিযান,no
+muslim,33,The Book on Government,শাসনকার্য,no
+muslim,34,"The Book of Hunting, Slaughter, and what may be Eaten","শিকার, যবেহ ও হালাল প্রাণী",no
+muslim,35,The Book of Sacrifices,কুরবানী,no
+muslim,36,The Book of Drinks,পানীয়,no
+muslim,37,The Book of Clothes and Adornment,পোশাক ও সাজসজ্জা,no
+muslim,38,The Book of Manners and Etiquette,আদব (শিষ্টাচার),no
+muslim,39,The Book of Greetings,সালাম,no
+muslim,40,The Book Concerning the Use of Correct Words,সঠিক শব্দ প্রয়োগ,no
+muslim,41,The Book of Poetry,কবিতা,no
+muslim,42,The Book of Dreams,স্বপ্ন,no
+muslim,43,The Book of Virtues,ফযীলত ও মর্যাদা,no
+muslim,44,The Book of the Merits of the Companions,সাহাবীগণের মর্যাদা,no
+muslim,45,"The Book of Virtue, Enjoining Good Manners, and Joining of the Ties of Kinship","সদাচরণ, আত্মীয়তার সম্পর্ক ও শিষ্টাচার",no
+muslim,46,The Book of Destiny,তাকদীর,no
+muslim,47,The Book of Knowledge,ইলম (জ্ঞান),no
+muslim,48,"The Book Pertaining to the Remembrance of Allah, Supplication, Repentance and Seeking Forgiveness","যিকর, দু‘আ, তাওবা ও ইসতিগফার",no
+muslim,49,The Book of Heart-Melting Traditions,কোমল হওয়া (আর-রিকাক),no
+muslim,50,The Book of Repentance,তাওবা,no
+muslim,51,Characteristics of The Hypocrites And Rulings Concerning Them,মুনাফিকদের বৈশিষ্ট্য ও বিধান,no
+muslim,52,"Characteristics of the Day of Judgment, Paradise, and Hell","কিয়ামত, জান্নাত ও জাহান্নামের বিবরণ",no
+muslim,53,"The Book of Paradise, its Description, its Bounties and its Inhabitants","জান্নাত, তার নিয়ামত ও অধিবাসীদের বিবরণ",no
+muslim,54,The Book of Tribulations and Portents of the Last Hour,ফিতনা ও কিয়ামতের আলামত,no
+muslim,55,The Book of Zuhd and Softening of Hearts,যুহদ ও কোমল হওয়া,no
+muslim,56,The Book of Commentary on the Qur'an,তাফসীর,no
+abudawud,1,Purification (Kitab Al-Taharah),তাহারাত (পবিত্রতা),no
+abudawud,2,Prayer (Kitab Al-Salat),সালাত,no
+abudawud,3,The Book Of The Prayer For Rain (Kitab al-Istisqa'),ইসতিসকার সালাত (বৃষ্টি প্রার্থনা),no
+abudawud,4,Prayer (Kitab Al-Salat): Detailed Rules of Law about the Prayer during Journey,সালাত: সফরের সালাত,no
+abudawud,5,Prayer (Kitab Al-Salat): Voluntary Prayers,সালাত: নফল সালাত,no
+abudawud,6,Prayer (Kitab Al-Salat): Detailed Injunctions about Ramadan,সালাত: রমাযান মাস,no
+abudawud,7,Prayer (Kitab Al-Salat): Prostration while reciting the Qur'an,সালাত: তিলাওয়াতের সিজদা,no
+abudawud,8,Prayer (Kitab Al-Salat): Detailed Injunctions about Witr,সালাত: বিতর,no
+abudawud,9,Zakat (Kitab Al-Zakat),যাকাত,no
+abudawud,10,The Book of Lost and Found Items,লুকতা (পড়ে থাকা বস্তু),no
+abudawud,11,The Rites of Hajj (Kitab Al-Manasik Wa'l-Hajj),হজ্জের নিয়মাবলী,no
+abudawud,12,Marriage (Kitab Al-Nikah),বিবাহ,no
+abudawud,13,Divorce (Kitab Al-Talaq),তালাক,no
+abudawud,14,Fasting (Kitab Al-Siyam),সিয়াম (রোযা),no
+abudawud,15,Jihad (Kitab Al-Jihad),জিহাদ,no
+abudawud,16,Sacrifice (Kitab Al-Dahaya),কুরবানী,no
+abudawud,17,Game (Kitab Al-Said),শিকার,no
+abudawud,18,Wills (Kitab Al-Wasaya),ওসিয়ত,no
+abudawud,19,Shares of Inheritance (Kitab Al-Fara'id),ফারায়েয (উত্তরাধিকার),no
+abudawud,20,"Tribute, Spoils, and Rulership (Kitab Al-Kharaj, Wal-Fai' Wal-Imarah)","খারাজ, ফাই ও প্রশাসন",no
+abudawud,21,Funerals (Kitab Al-Jana'iz),জানাযা,no
+abudawud,22,Oaths and Vows (Kitab Al-Aiman Wa Al-Nudhur),শপথ ও মানত,no
+abudawud,23,Commercial Transactions (Kitab Al-Buyu),ক্রয়-বিক্রয়,no
+abudawud,24,Wages (Kitab Al-Ijarah),ইজারা (ভাড়া ও মজুরি),no
+abudawud,25,The Office of the Judge (Kitab Al-Aqdiyah),বিচার-ফয়সালা,no
+abudawud,26,Knowledge (Kitab Al-Ilm),ইলম (জ্ঞান),no
+abudawud,27,Drinks (Kitab Al-Ashribah),পানীয়,no
+abudawud,28,Foods (Kitab Al-At'imah),খাদ্য,no
+abudawud,29,Medicine (Kitab Al-Tibb),চিকিৎসা,no
+abudawud,30,Divination and Omens (Kitab Al-Kahanah Wa Al-Tatayyur),ভাগ্যগণনা ও অশুভ লক্ষণ,no
+abudawud,31,The Book of Manumission of Slaves,ক্রীতদাস মুক্তি,no
+abudawud,32,Dialects and Readings of the Qur'an (Kitab Al-Huruf Wa Al-Qira'at),কুরআনের হরফ ও কিরাআত,no
+abudawud,33,Hot Baths (Kitab Al-Hammam),হাম্মাম (গোসলখানা),no
+abudawud,34,Clothing (Kitab Al-Libas),পোশাক,no
+abudawud,35,Combing the Hair (Kitab Al-Tarajjul),চুল আঁচড়ানো,no
+abudawud,36,Signet-Rings (Kitab Al-Khatam),আংটি,no
+abudawud,37,Trials and Fierce Battles (Kitab Al-Fitan Wa Al-Malahim),ফিতনা ও যুদ্ধবিগ্রহ,no
+abudawud,38,The Promised Deliverer (Kitab Al-Mahdi),ইমাম মাহদী,no
+abudawud,39,Battles (Kitab Al-Malahim),মালাহিম (মহাযুদ্ধ),no
+abudawud,40,Prescribed Punishments (Kitab Al-Hudud),হুদূদ (দণ্ডবিধি),no
+abudawud,41,Types of Blood-Wit (Kitab Al-Diyat),দিয়াত (রক্তপণ),no
+abudawud,42,Model Behavior of the Prophet (Kitab Al-Sunnah),সুন্নাহ,no
+abudawud,43,General Behavior (Kitab Al-Adab),আদব (শিষ্টাচার),no
+tirmidhi,1,The Book on Purification,তাহারাত (পবিত্রতা),no
+tirmidhi,2,The Book on Salat (Prayer),সালাত,no
+tirmidhi,3,The Book on Al-Witr,বিতর,no
+tirmidhi,4,The Book on the Day of Friday,জুমু‘আ,no
+tirmidhi,5,The Book on the Two Eids,দুই ঈদ,no
+tirmidhi,6,The Book on Traveling,সফর,no
+tirmidhi,7,The Book on Zakat,যাকাত,no
+tirmidhi,8,The Book on Fasting,সিয়াম (রোযা),no
+tirmidhi,9,The Book on Hajj,হজ্জ,no
+tirmidhi,10,The Book on Jana''iz (Funerals),জানাযা,no
+tirmidhi,11,The Book on Marriage,বিবাহ,no
+tirmidhi,12,The Book on Suckling,দুধপান,no
+tirmidhi,13,The Book on Divorce and Li'an,তালাক ও লি‘আন,no
+tirmidhi,14,The Book on Business,ক্রয়-বিক্রয়,no
+tirmidhi,15,The Chapters On Judgements From The Messenger of Allah,বিচার-ফয়সালা,no
+tirmidhi,16,The Book on Blood Money,দিয়াত (রক্তপণ),no
+tirmidhi,17,The Book on Legal Punishments (Al-Hudud),হুদূদ (দণ্ডবিধি),no
+tirmidhi,18,The Book on Hunting,শিকার,no
+tirmidhi,19,The Book on Sacrifices,কুরবানী,no
+tirmidhi,20,The Book on Vows and Oaths,মানত ও শপথ,no
+tirmidhi,21,The Book on Military Expeditions,যুদ্ধাভিযান,no
+tirmidhi,22,The Book on Virtues of Jihad,জিহাদের ফযীলত,no
+tirmidhi,23,The Book on Jihad,জিহাদ,no
+tirmidhi,24,The Book on Clothing,পোশাক,no
+tirmidhi,25,The Book on Food,খাদ্য,no
+tirmidhi,26,The Book on Drinks,পানীয়,no
+tirmidhi,27,Chapters on Righteousness And Maintaining Good Relations With Relatives,সদাচরণ ও আত্মীয়তার সম্পর্ক,no
+tirmidhi,28,Chapters on Medicine,চিকিৎসা,no
+tirmidhi,29,Chapters On Inheritance,ফারায়েয (উত্তরাধিকার),no
+tirmidhi,30,Chapters On Wasaya (Wills and Testament),ওসিয়ত,no
+tirmidhi,31,Chapters On Wala' And Gifts,ওয়ালা ও হিবা,no
+tirmidhi,32,Chapters On Al-Qadar,তাকদীর,no
+tirmidhi,33,Chapters On Al-Fitan,ফিতনা,no
+tirmidhi,34,Chapters On Dreams,স্বপ্ন,no
+tirmidhi,35,Chapters On Witnesses,সাক্ষ্যদান,no
+tirmidhi,36,Chapters On Zuhd,যুহদ (দুনিয়াবিমুখতা),no
+tirmidhi,37,"Chapters on the description of the Day of Judgement, Ar-Riqaq, and Al-Wara'","কিয়ামতের বিবরণ, রিকাক ও পরহেযগারী",no
+tirmidhi,38,Chapters on the description of Paradise,জান্নাতের বিবরণ,no
+tirmidhi,39,The Book on the Description of Hellfire,জাহান্নামের বিবরণ,no
+tirmidhi,40,The Book on Faith,ঈমান,no
+tirmidhi,41,Chapters on Knowledge,ইলম (জ্ঞান),no
+tirmidhi,42,Chapters on Seeking Permission,অনুমতি প্রার্থনা,no
+tirmidhi,43,Chapters on Manners,আদব (শিষ্টাচার),no
+tirmidhi,44,Chapters on Parables,উপমা,no
+tirmidhi,45,Chapters on The Virtues of the Qur'an,কুরআনের ফযীলত,no
+tirmidhi,46,Chapters on Recitation,কিরাআত,no
+tirmidhi,47,Chapters on Tafsir,তাফসীর,no
+tirmidhi,48,Chapters on Supplication,দু‘আ,no
+tirmidhi,49,Chapters on Virtues,মর্যাদা ও গুণাবলী,no
+nasai,0,The Book of Agriculture,চাষাবাদ,no
+nasai,1,The Book of Purification,তাহারাত (পবিত্রতা),no
+nasai,2,The Book of Water,পানি,no
+nasai,3,The Book of Menstruation and Istihadah,হায়য ও ইসতিহাযা,no
+nasai,4,The Book of Ghusl and Tayammum,গোসল ও তায়াম্মুম,no
+nasai,5,The Book of Salah,সালাত,no
+nasai,6,The Book of the Times (of Prayer),সালাতের ওয়াক্তসমূহ,no
+nasai,7,The Book of the Adhan (The Call to Prayer),আযান,no
+nasai,8,The Book of the Masjids,মসজিদ,no
+nasai,9,The Book of the Qiblah,কিবলা,no
+nasai,10,The Book of Leading the Prayer (Al-Imamah),ইমামত,no
+nasai,11,The Book of the Commencement of the Prayer,সালাত আরম্ভ করা,no
+nasai,12,The Book of The At-Tatbiq (Clasping One's Hands Together),তাতবীক (রুকূতে দুই হাত একত্র রাখা),no
+nasai,13,The Book of Forgetfulness (In Prayer),সালাতে ভুল (সাহু),no
+nasai,14,The Book of Jumu'ah (Friday Prayer),জুমু‘আ,no
+nasai,15,The Book of Shortening the Prayer When Traveling,সফরে সালাত কসর করা,no
+nasai,16,The Book of Eclipses,সূর্যগ্রহণের সালাত,no
+nasai,17,The Book of Praying for Rain (Al-Istisqa'),ইসতিসকা (বৃষ্টি প্রার্থনা),no
+nasai,18,The Book of the Fear Prayer,সালাতুল খাওফ (ভয়কালীন সালাত),no
+nasai,19,The Book of the Prayer for the Two 'Eids,দুই ঈদের সালাত,no
+nasai,20,The Book of Qiyam Al-Lail (The Night Prayer) and Voluntary Prayers During the Day,রাতের সালাত ও দিনের নফল সালাত,no
+nasai,21,The Book of Funerals,জানাযা,no
+nasai,22,The Book of Fasting,সিয়াম (রোযা),no
+nasai,23,The Book of Zakah,যাকাত,no
+nasai,24,The Book of Hajj,হজ্জ,no
+nasai,25,The Book of Jihad,জিহাদ,no
+nasai,26,The Book of Marriage,বিবাহ,no
+nasai,27,The Book of Divorce,তালাক,no
+nasai,28,"The Book of Horses, Races and Shooting","ঘোড়া, ঘোড়দৌড় ও তীর নিক্ষেপ",no
+nasai,29,The Book of Endowments,ওয়াকফ,no
+nasai,30,The Book of Wills,ওসিয়ত,no
+nasai,31,The Book of Presents,সন্তানকে দান,no
+nasai,32,The Book of Gifts,হিবা (উপহার),no
+nasai,33,The Book of ar-Ruqba,রুকবা,no
+nasai,34,The Book of 'Umra,উমরা (আজীবনের জন্য দান),no
+nasai,35,The Book of Oaths and Vows,শপথ ও মানত,no
+nasai,36,The Book of the Kind Treatment of Women,স্ত্রীদের সঙ্গে সদাচরণ,no
+nasai,37,The Book of Fighting [The Prohibition of Bloodshed],হত্যার নিষেধাজ্ঞা,no
+nasai,38,The Book of Distribution of Al-Fay',ফাই বণ্টন,no
+nasai,39,The Book of al-Bay'ah,বায়‘আত,no
+nasai,40,The Book of al-'Aqiqah,আকীকা,no
+nasai,41,The Book of al-Fara' and al-'Atirah,ফারা‘ ও আতীরা,no
+nasai,42,The Book of Hunting and Slaughtering,শিকার ও যবেহ,no
+nasai,43,The Book of ad-Dahaya (Sacrifices),কুরবানী,no
+nasai,44,The Book of Financial Transactions,ক্রয়-বিক্রয়,no
+nasai,45,"The Book of Oaths (qasamah), Retaliation and Blood Money","কাসামা, কিসাস ও দিয়াত",no
+nasai,46,The Book of Cutting off the Hand of the Thief,চোরের হাত কাটা,no
+nasai,47,The Book Of Faith and its Signs,ঈমান ও তার আলামত,no
+nasai,48,The Book of Adornment,সাজসজ্জা,no
+nasai,49,The Book of the Etiquette of Judges,বিচারকের শিষ্টাচার,no
+nasai,50,The Book of Seeking Refuge with Allah,আল্লাহর আশ্রয় প্রার্থনা,no
+nasai,51,The Book of Drinks,পানীয়,no
+ibnmajah,0,The Book of the Sunnah,সুন্নাহ,no
+ibnmajah,1,The Book of Purification and its Sunnah,তাহারাত ও তার সুন্নাত,no
+ibnmajah,2,The Book of the Prayer,সালাত,no
+ibnmajah,3,The Book of the Adhan and the Sunnah Regarding It,আযান ও তার সুন্নাত,no
+ibnmajah,4,The Book On The Mosques And The Congregations,মসজিদ ও জামা‘আত,no
+ibnmajah,5,Establishing the Prayer and the Sunnah Regarding Them,সালাত কায়েম ও তার সুন্নাত,no
+ibnmajah,6,Chapters Regarding Funerals,জানাযা,no
+ibnmajah,7,Fasting,সিয়াম (রোযা),no
+ibnmajah,8,The Chapters Regarding Zakat,যাকাত,no
+ibnmajah,9,The Chapters on Marriage,বিবাহ,no
+ibnmajah,10,The Chapters on Divorce,তালাক,no
+ibnmajah,11,The Chapters on Expiation,কাফ্ফারা,no
+ibnmajah,12,The Chapters on Business Transactions,ব্যবসা-বাণিজ্য,no
+ibnmajah,13,The Chapters on Rulings,বিচার-ফয়সালা,no
+ibnmajah,14,The Chapters on Gifts,হিবা (উপহার),no
+ibnmajah,15,The Chapters on Charity,সাদাকা (দান),no
+ibnmajah,16,The Chapters on Pawning,বন্ধক,no
+ibnmajah,17,The Chapters on Pre-emption,শুফ‘আ (অগ্রক্রয়ের অধিকার),no
+ibnmajah,18,The Chapters on Lost Property,লুকতা (পড়ে থাকা বস্তু),no
+ibnmajah,19,The Chapters on Manumission (of Slaves),ক্রীতদাস মুক্তি,no
+ibnmajah,20,The Chapters on Legal Punishments,হুদূদ (দণ্ডবিধি),no
+ibnmajah,21,The Chapters on Blood Money,দিয়াত (রক্তপণ),no
+ibnmajah,22,The Chapters on Wills,ওসিয়ত,no
+ibnmajah,23,Chapters on Shares of Inheritance,ফারায়েয (উত্তরাধিকার),no
+ibnmajah,24,The Chapters on Jihad,জিহাদ,no
+ibnmajah,25,Chapters on Hajj Rituals,হজ্জের নিয়মাবলী,no
+ibnmajah,26,Chapters on Sacrifices,কুরবানী,no
+ibnmajah,27,Chapters on Slaughtering,যবেহ,no
+ibnmajah,28,Chapters on Hunting,শিকার,no
+ibnmajah,29,Chapters on Food,খাদ্য,no
+ibnmajah,30,Chapters on Drinks,পানীয়,no
+ibnmajah,31,Chapters on Medicine,চিকিৎসা,no
+ibnmajah,32,Chapters on Dress,পোশাক,no
+ibnmajah,33,Etiquette,আদব (শিষ্টাচার),no
+ibnmajah,34,Supplication,দু‘আ,no
+ibnmajah,35,Interpretation of Dreams,স্বপ্নের ব্যাখ্যা,no
+ibnmajah,36,Tribulations,ফিতনা,no
+ibnmajah,37,Zuhd,যুহদ (দুনিয়াবিমুখতা),no
+malik,1,The Times of Prayer,সালাতের ওয়াক্তসমূহ,no
+malik,2,Purity,তাহারাত (পবিত্রতা),no
+malik,3,Prayer,সালাত,no
+malik,4,Forgetfulness in Prayer,সালাতে ভুল (সাহু),no
+malik,5,Jumu'a,জুমু‘আ,no
+malik,6,Prayer in Ramadan,রমাযানের সালাত,no
+malik,7,Tahajjud,তাহাজ্জুদ,no
+malik,8,Prayer in Congregation,জামা‘আতে সালাত,no
+malik,9,Shortening the Prayer,সালাত কসর করা,no
+malik,10,The Two 'Ids,দুই ঈদ,no
+malik,11,The Fear Prayer,সালাতুল খাওফ (ভয়কালীন সালাত),no
+malik,12,The Eclipse Prayer,সূর্যগ্রহণের সালাত,no
+malik,13,Asking for Rain,ইসতিসকা (বৃষ্টি প্রার্থনা),no
+malik,14,The Qibla,কিবলা,no
+malik,15,The Qur'an,কুরআন,no
+malik,16,Burials,জানাযা,no
+malik,17,Zakat,যাকাত,no
+malik,18,Fasting,সিয়াম (রোযা),no
+malik,19,I'tikaf in Ramadan,রমাযানে ই‘তিকাফ,no
+malik,20,Hajj,হজ্জ,no
+malik,21,Jihad,জিহাদ,no
+malik,22,Vows and Oaths,মানত ও শপথ,no
+malik,23,Sacrificial Animals,কুরবানীর পশু,no
+malik,24,Slaughtering Animals,যবেহ,no
+malik,25,Game,শিকার,no
+malik,26,The 'Aqiqa,আকীকা,no
+malik,27,Fara'id,ফারায়েয (উত্তরাধিকার),no
+malik,28,Marriage,বিবাহ,no
+malik,29,Divorce,তালাক,no
+malik,30,Suckling,দুধপান,no
+malik,31,Business Transactions,ক্রয়-বিক্রয়,no
+malik,32,Qirad,কিরাদ (মুদারাবা),no
+malik,33,Sharecropping,মুসাকাত (ফলের ভাগে বাগান বর্গা),no
+malik,34,Renting Land,জমি ভাড়া,no
+malik,35,Pre-emption in Property,শুফ‘আ (অগ্রক্রয়ের অধিকার),no
+malik,36,Judgements,বিচার-ফয়সালা,no
+malik,37,Wills and Testaments,ওসিয়ত,no
+malik,38,Setting Free and Wala',ক্রীতদাস মুক্তি ও ওয়ালা,no
+malik,39,The Mukatab,মুকাতাব (চুক্তিবদ্ধ ক্রীতদাস),no
+malik,40,The Mudabbar,মুদাব্বার (মৃত্যুর পর মুক্ত ক্রীতদাস),no
+malik,41,Hudud,হুদূদ (দণ্ডবিধি),no
+malik,42,Drinks,পানীয়,no
+malik,43,Blood-Money,দিয়াত (রক্তপণ),no
+malik,44,The Oath of Qasama,কাসামা,no
+malik,45,Madina,মদীনা,no
+malik,46,The Decree,তাকদীর,no
+malik,47,Good Character,উত্তম চরিত্র,no
+malik,48,Dress,পোশাক,no
+malik,49,"The Description of the Prophet, may Allah Bless Him and Grant Him Peace",নবী (ﷺ)-এর বিবরণ,no
+malik,50,The Evil Eye,বদনজর,no
+malik,51,Hair,চুল,no
+malik,52,Visions,স্বপ্ন,no
+malik,53,Greetings,সালাম,no
+malik,54,General Subjects,বিবিধ,no
+malik,55,The Oath of Allegiance,বায়‘আত,no
+malik,56,Speech,কথাবার্তা,no
+malik,57,Jahannam,জাহান্নাম,no
+malik,58,Sadaqa,সাদাকা (দান),no
+malik,59,Knowledge,ইলম (জ্ঞান),no
+malik,60,The Supplication of the Unjustly Wronged,মযলুমের দু‘আ,no
+malik,61,"The Names of the Prophet, may Allah Bless Him and Grant Him Peace",নবী (ﷺ)-এর নামসমূহ,no

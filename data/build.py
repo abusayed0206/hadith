@@ -13,7 +13,7 @@ import sys
 import time
 from collections import Counter, defaultdict
 
-from common import CORRECTIONS, HERE, LAYERS, MASTER, OUT, arabic_key, bangla_key, digest, notes, read_lines, undo, without_number
+from common import CORRECTIONS, HERE, LAYERS, MASTER, OUT, arabic_key, bangla_key, digest, notes, read_chapters, read_lines, undo, without_number
 from import_sources import companion
 
 SCHEMA = """
@@ -23,7 +23,8 @@ CREATE TABLE books (
   bangla_publisher TEXT           -- NULL: not confirmed
 ) WITHOUT ROWID;
 CREATE TABLE chapters (
-  book_id TEXT NOT NULL REFERENCES books(id), number INTEGER NOT NULL, name_en TEXT,
+  book_id TEXT NOT NULL REFERENCES books(id), number INTEGER NOT NULL, name_en TEXT NOT NULL, name_bn TEXT NOT NULL,
+  name_bn_reviewed INTEGER NOT NULL,  -- 0: a draft that no person has approved
   PRIMARY KEY (book_id, number)
 ) WITHOUT ROWID;
 CREATE TABLE hadiths (
@@ -127,7 +128,7 @@ def main():
     db.executescript(SCHEMA)
     db.executemany("INSERT INTO books VALUES (?,?,?,?,?,?)", (
         (b["id"], n, b["name_en"], b["name_ar"], b["name_bn"], b["bangla_publisher"]) for n, b in enumerate(books, 1)))
-    db.executemany("INSERT INTO chapters VALUES (:book, :number, :name_en)", read_lines(MASTER / "chapters.jsonl"))
+    db.executemany("INSERT INTO chapters VALUES (:book, :number, :name_en, :name_bn, :reviewed)", read_chapters())
     rowid = {key: n for n, key in enumerate(info, 1)}
     note_texts = json.loads((HERE / "notes.json").read_text(encoding="utf-8"))
     db.executemany("INSERT INTO note_texts VALUES (?,?,?)", ((code, t["bn"], t["en"]) for code, t in note_texts.items()))

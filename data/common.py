@@ -1,4 +1,5 @@
 """What the one-time import and the build share."""
+import csv
 import hashlib
 import json
 import re
@@ -41,6 +42,22 @@ def write_lines(path, rows):
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as file:
         file.writelines(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
+
+
+def read_chapters():
+    """All chapters with their Bangla name from chapter_names_bn.csv."""
+    lines = (HERE / "chapter_names_bn.csv").read_text(encoding="utf-8-sig").splitlines()
+    rows = csv.DictReader(lines, delimiter=";" if ";" in lines[0] else ",")  # Excel saves with ; in some countries
+    names = {(r["book"], int(r["number"])): r for r in rows}
+    chapters = read_lines(MASTER / "chapters.jsonl")
+    for c in chapters:
+        name = names.pop((c["book"], c["number"]))
+        c["name_bn"], c["reviewed"] = name["bangla"].strip(), name["reviewed"].strip().lower() == "yes"
+        if not c["name_bn"]:
+            raise ValueError(f"chapter_names_bn.csv: {c['book']} {c['number']} has no Bangla name")
+    if names:
+        raise ValueError(f"chapter_names_bn.csv: unknown chapters {list(names)[:5]}")
+    return chapters
 
 
 def digest(texts):

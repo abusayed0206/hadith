@@ -15,6 +15,7 @@ check fails, or if a letter was changed without a record.
 | `master/info/<book>.jsonl` | Chapter, status, grades, related hadiths, other numbers |
 | `corrections/<book>.jsonl` | Every change since the import, in order: where, old, new, reason, source |
 | `checksums.json` | Fingerprints of the texts as imported. Never edit this file |
+| `chapter_names_bn.csv` | Bangla chapter names. Correct them here, then write `yes` in the column `reviewed` |
 | `notes.json` | The notes that readers see, in Bangla and English |
 | `pages.py` | Writes the website into `site/` from the same files |
 | `REPORT.md` | Quality report |

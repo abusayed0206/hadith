@@ -8,7 +8,7 @@ import sys
 from collections import Counter, defaultdict
 
 from build import load_master
-from common import HERE, MASTER, notes, read_lines, without_number
+from common import HERE, notes, read_chapters, without_number
 
 SITE = HERE.parent / "site"
 PER_PAGE = 40  # fixed once the site is public: another value moves hadiths to other addresses
@@ -42,7 +42,8 @@ def main():
     if problems:
         sys.exit("\n".join(problems[:10]))
     messages = json.loads((HERE / "notes.json").read_text(encoding="utf-8"))
-    names = {(c["book"], c["number"]): c["name_en"] for c in read_lines(MASTER / "chapters.jsonl")}
+    names = {(c["book"], c["number"]): c for c in read_chapters()}
+    drafts = sum(not c["reviewed"] for c in names.values())
     arabic, english, bangla, second = (text[x] for x in ("arabic", "english", "bangla", "islamic_foundation"))
 
     # 1. The page of every hadith
@@ -95,7 +96,10 @@ def main():
     def title(book, chapter):
         if chapter is None:
             return name[book]["name_en"]
-        return names[book, chapter]
+        return f"{names[book, chapter]['name_bn']} · {names[book, chapter]['name_en'].strip()}"
+
+    def short(book, chapter):
+        return number(chapter) + names[book, chapter]["name_bn"]
 
     def number(chapter):
         return f"{chapter}. " if chapter else ""  # an introduction, or a chapter the source does not number
@@ -112,7 +116,7 @@ def main():
         part = f", part {n}" if count > 1 else ""
         head = f"{title(book, chapter)}{part}"
         about = f"{name[book]['name_en']} ({name[book]['name_bn']}), hadiths {numbers}, in Arabic, Bangla and English."
-        side = f"{n}. {numbers}" if chapter is None else f"{number(chapter)}{head}" if count == 1 else f"Part {n}: {numbers}"
+        side = f"{n}. {numbers}" if chapter is None else short(book, chapter) if count == 1 else f"Part {n}: {numbers}"
         write(SITE / f"{path}.mdx", f"---\ntitle: {quoted(head)}\nsidebarTitle: {quoted(side)}\ndescription: {quoted(about)}\n---\n\n"
               + "\n\n".join(map(hadith, keys)) + "\n")
         groups[book, chapter].append(path)
@@ -128,7 +132,7 @@ def main():
             if chapter is None or len(paths) == 1:
                 own += paths
             else:
-                own.append({"group": f"{number(chapter)}{title(book, chapter)}", "pages": paths})
+                own.append({"group": short(book, chapter), "pages": paths})
             if chapter is None:
                 rows += [f"| [Part {n}](/{p}) | {sum(x == p for x in page_of.values())} |" for n, p in enumerate(paths, 1)]
             else:
@@ -182,7 +186,11 @@ Sunan al-Daraqutni is not counted, because only its Bangla text is available.
 |---|---|
 """ + "\n".join(f"| {messages[c]['bn'].replace('{other}', '…')}<br />{messages[c]['en'].replace('{other}', 'another one')} | {n:,} |" for c, n in shown.most_common()) + """
 
-## Numbers
+""" + (f"""## Chapter names
+
+The English names come from the source. {drafts} of the {len(names)} Bangla names are our own drafts and are not reviewed yet.
+
+""" if drafts else "") + """## Numbers
 
 Sahih Muslim has more than one numbering. This site counts every narration, and also shows the number that most books cite.
 
