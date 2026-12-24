@@ -24,9 +24,9 @@
 {"id": "nasai-2226", "decision": "wrong", "why": "the text is about leasing farmland, from nasai 3857 to 3938"}
 {"id": "nasai-2227", "decision": "wrong", "why": "the text is about leasing farmland, from nasai 3857 to 3938"}
 {"id": "nasai-2634", "decision": "wrong", "why": "the text is about leasing farmland, from nasai 3857 to 3938"}
-{"id": "abudawud-1183", "decision": "doubt", "why": "the content fits, but the Bangla names Ubayy ibn Kab instead of Ibn Abbas"}
-{"id": "ibnmajah-3512", "decision": "doubt", "why": "the Bangla resembles ibnmajah-3513"}
-{"id": "ibnmajah-3709", "decision": "doubt", "why": "the content fits, but the Bangla names Ali instead of Jabir"}
+{"id": "abudawud-1183", "decision": "doubt", "why": "the content fits, but the Bangla names Ubayy ibn Kab instead of Ibn Abbas", "code": "narrator_differs"}
+{"id": "ibnmajah-3512", "decision": "doubt", "why": "the Bangla resembles ibnmajah-3513", "code": "bangla_differs"}
+{"id": "ibnmajah-3709", "decision": "doubt", "why": "the content fits, but the Bangla names Ali instead of Jabir", "code": "narrator_differs"}
 {"id": "bukhari-329", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
 {"id": "bukhari-330", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
 {"id": "bukhari-896", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}

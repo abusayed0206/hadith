@@ -54,6 +54,55 @@ def learned_words(layer, split):
     return pickle.loads(saved.read_bytes())
 
 
+# Hadiths at the edge of a chapter that the second copy, with the right name, puts into the chapter next to it.
+CHAPTERS = {"bukhari-521": 9,
+            "bukhari-2384": 42,
+            "bukhari-2516": 48,
+            "bukhari-2711": 54,
+            "bukhari-3156": 58,
+            "bukhari-4978": 66,
+            "muslim-4968": 33,
+            "muslim-4969": 33,
+            "muslim-4970": 33,
+            "muslim-4971": 33,
+            "muslim-5885": 41,
+            "muslim-5886": 41,
+            "tirmidhi-2298": 35,
+            "tirmidhi-2735": 42,
+            "tirmidhi-2795": 43,
+            "tirmidhi-3723": 49,
+            "ibnmajah-2435": 15,
+            "ibnmajah-2464": 16,
+            "ibnmajah-2476": 16,
+            "ibnmajah-2477": 16,
+            "ibnmajah-2528": 19}
+
+
+def settle_chapters(book, info):
+    """The source gives some hadiths no chapter (0). Take the one on both sides, or the one whose range has the number."""
+    ranges = load("info.min.json")[book]["metadata"]
+    rows = list(info.values())
+    start = 0  # a named chapter 0 is a real introduction at the start of the book
+    while ranges["sections"].get("0") and start < len(rows) and rows[start]["chapter"] == 0:
+        start += 1
+    before = [None] * len(rows)
+    after = [None] * len(rows)
+    for i in range(start, len(rows)):
+        before[i] = rows[i]["chapter"] or (before[i - 1] if i else None)
+    for i in range(len(rows) - 1, start - 1, -1):
+        after[i] = rows[i]["chapter"] or (after[i + 1] if i + 1 < len(rows) else None)
+    for i in range(start, len(rows)):
+        if rows[i]["chapter"] == 0:
+            number = int(float(rows[i]["id"].split("-")[1]))
+            within = [int(c) for c, x in ranges["section_details"].items() if c != "0" and x["hadithnumber_first"]
+                      and float(x["hadithnumber_first"]) <= number <= float(x["hadithnumber_last"])]
+            found = before[i] if before[i] == after[i] else within[0] if len(within) == 1 else None
+            if found:
+                rows[i]["chapter"], rows[i]["number_in_chapter"] = found, None
+    for key in CHAPTERS.keys() & info.keys():
+        info[key]["chapter"], info[key]["number_in_chapter"] = CHAPTERS[key], None
+
+
 def resolve_book(job):
     book, old_id, translations, from_english, confirmed_elsewhere, decisions = job
     foreign_rows = {str(r[0]): r[1:] for r in old_database().execute("""SELECT hadith_id, bangla_text, chapter_bn, narrator_bn,
@@ -252,11 +301,13 @@ def resolve_book(job):
             info[k]["review"] = [r for r in info[k].get("review", ()) if not r.startswith((*DOUBTS, "bangla is probably"))]
         if d["decision"] == "doubt":
             info[k]["review"].append("read: " + d["why"])
+            info[k]["doubt"] = d["code"]
 
     # 5. What is still open?
     for k in [k for k in order if not any(k in text[x] for x in LAYERS)]:
         del info[k]
     info = {k: info[k] for k in order if k in info}
+    settle_chapters(book, info)
     for k, row in info.items():
         reasons = [r for r in row.get("review", ()) if r.startswith((*DOUBTS, "bangla is probably", "damaged", "read: "))]
         reasons += [f"no {x}" for x in ("arabic", "english") if k not in text[x]]
@@ -304,6 +355,11 @@ def main():
         for number in sorted({r["chapter"] for r in info.values()}):
             if (book, number) not in known_chapters:
                 chapters.append({"book": book, "number": number, "name_en": names.get(str(number)) or None})
+    used = {(book, r["chapter"]) for book, _, info, *_ in results for r in info.values()}
+    chapters = [c for c in chapters if (c["book"], c["number"]) in used]
+    for c in chapters:  # the source has this name one chapter too early, and none for nasai 3857 to 3938
+        if c["book"] == "nasai" and c["number"] in (0, 35):
+            c["name_en"] = "The Book of Agriculture" if c["number"] == 0 else "The Book of Oaths and Vows"
     write_lines(MASTER / "chapters.jsonl", sorted(chapters, key=lambda c: ([b[0] for b in BOOKS].index(c["book"]), c["number"])))
     stats = json.loads((HERE / "import_stats.json").read_text(encoding="utf-8"))
     for book, text, info, changes, left, log in results:

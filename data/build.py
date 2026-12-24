@@ -13,7 +13,7 @@ import sys
 import time
 from collections import Counter, defaultdict
 
-from common import CORRECTIONS, HERE, LAYERS, MASTER, OUT, arabic_key, bangla_key, digest, read_lines, undo
+from common import CORRECTIONS, HERE, LAYERS, MASTER, OUT, arabic_key, bangla_key, digest, notes, read_lines, undo, without_number
 from import_sources import companion
 
 SCHEMA = """
@@ -53,6 +53,14 @@ CREATE TABLE grades (
 CREATE TABLE combined (            -- one text for two or three numbers; the Bangla may cover only a part
   hadith INTEGER NOT NULL REFERENCES hadiths(rowid), other INTEGER NOT NULL REFERENCES hadiths(rowid),
   PRIMARY KEY (hadith, other)
+) WITHOUT ROWID;
+CREATE TABLE note_texts (code TEXT PRIMARY KEY, bn TEXT NOT NULL, en TEXT NOT NULL) WITHOUT ROWID;
+CREATE TABLE notes (               -- show next to this text, never inside it
+  hadith INTEGER NOT NULL REFERENCES hadiths(rowid),
+  layer TEXT NOT NULL CHECK (layer IN ('arabic', 'english', 'bangla')),
+  code TEXT NOT NULL REFERENCES note_texts(code),
+  other TEXT NOT NULL,            -- hadith IDs that replace {other} in the text, or empty
+  PRIMARY KEY (hadith, layer, code)
 ) WITHOUT ROWID;
 CREATE TABLE related (
   hadith INTEGER NOT NULL REFERENCES hadiths(rowid), other INTEGER NOT NULL REFERENCES hadiths(rowid),
@@ -121,19 +129,22 @@ def main():
         (b["id"], n, b["name_en"], b["name_ar"], b["name_bn"], b["bangla_publisher"]) for n, b in enumerate(books, 1)))
     db.executemany("INSERT INTO chapters VALUES (:book, :number, :name_en)", read_lines(MASTER / "chapters.jsonl"))
     rowid = {key: n for n, key in enumerate(info, 1)}
+    note_texts = json.loads((HERE / "notes.json").read_text(encoding="utf-8"))
+    db.executemany("INSERT INTO note_texts VALUES (?,?,?)", ((code, t["bn"], t["en"]) for code, t in note_texts.items()))
     arabic, english, bangla, second = (text[layer] for layer in LAYERS)
     for key, row in info.items():
         book, number = key.split("-", 1)
         n = rowid[key]
         db.execute("INSERT INTO hadiths VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", (
             n, key, book, number, row.get("cited_as"), row.get("chapter"), row.get("number_in_chapter"), row["status"],
-            arabic.get(key), english.get(key), bangla.get(key), row.get("bangla_grade")))
+            arabic.get(key), english.get(key), without_number(bangla.get(key)), row.get("bangla_grade")))
+        db.executemany("INSERT INTO notes VALUES (?,?,?,?)", ((n, *note) for note in notes(row, text)))
         db.executemany("INSERT OR IGNORE INTO grades VALUES (?,?,?)", ((n, *grade) for grade in row.get("grades", ())))
         for table, others in (("related", "related"), ("combined", "combined_with")):
             db.executemany(f"INSERT INTO {table} VALUES (?,?)", ((n, rowid[other]) for other in row.get(others, ())))
         if edition := row.get("islamic_foundation"):
             db.execute("INSERT INTO islamic_foundation VALUES (?,?,?,?,?,?,?)", (
-                n, edition["number"], None if same_text(second.get(key), bangla.get(key)) else second.get(key),
+                n, edition["number"], None if same_text(second.get(key), bangla.get(key)) else without_number(second.get(key)),
                 *(edition.get(x) for x in ("heading", "narrator", "grade", "note"))))
     db.commit()
 
@@ -167,6 +178,7 @@ def main():
 
     combined = db.execute("SELECT count(DISTINCT hadith) FROM combined").fetchone()[0]
     only_second = db.execute("SELECT count(*) FROM hadiths h JOIN islamic_foundation f ON f.hadith = h.rowid WHERE bangla IS NULL").fetchone()[0]
+    noted = db.execute("SELECT code, count(*) FROM notes GROUP BY 1 ORDER BY 2 DESC").fetchall()
     related, parts = db.execute("SELECT count(*), count(DISTINCT hadith) FROM related").fetchone()
     db.execute("VACUUM")
     db.close()
@@ -212,6 +224,7 @@ def main():
              f"- Combined hadiths: {combined} numbers share one text with their neighbour. Their Bangla may cover only a part.",
              f"- {only_second} hadiths have no main Bangla but do have the Islamic Foundation text.",
              "- Numbers without any text: " + ", ".join(f"{b} {s['no_text']}" for b, s in stats.items() if s["no_text"]) + ".", "",
+             "| Note shown to readers | Hadiths |", "|---|---|", *(f"| {note_texts[c]['en']} | {n} |" for c, n in noted), "",
              "| Search | Found | Contain it |", "|---|---|---|", *searches, ""]
     if not failures:
         lines += [f"Database {mb(path)}, packed {mb(packed)}, without the search index.", ""]

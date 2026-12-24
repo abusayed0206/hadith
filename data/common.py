@@ -51,6 +51,24 @@ def digest(texts):
     return result.hexdigest()
 
 
+def without_number(text):
+    """The Islamic Foundation prints its own number in front of the text. The number has its own field."""
+    return re.sub(r"^[০-৯]+\s*(?:\([০-৯]+\)\s*)?[.।]?\s+(?=\S)", "", text) if text else text
+
+
+def notes(row, text):
+    """What a reader must know about one hadith: [(layer to show it at, code in notes.json, other hadiths)]."""
+    key, found = row["id"], []
+    found += [(layer, f"no_{layer}", "") for layer in ("arabic", "english") if key not in text[layer]]
+    if key not in text["bangla"]:
+        found.append(("bangla", "only_islamic_foundation" if key in text["islamic_foundation"] else "no_bangla", ""))
+    if "combined_with" in row:
+        found.append(("bangla", "combined", ", ".join(row["combined_with"])))
+    if "doubt" in row:
+        found.append(("bangla", row["doubt"], ""))
+    return found
+
+
 def undo(text, changes):
     """Take back the recorded changes of one text, last one first."""
     for change in reversed(changes):

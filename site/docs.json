@@ -1,0 +1,14 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "almond",
+  "name": "Hadith Bangla",
+  "description": "Hadith collections in Arabic, Bangla and English.",
+  "colors": { "primary": "#A67C00", "light": "#D4AF37", "dark": "#8A6700" },
+  "favicon": "/favicon.png",
+  "logo": { "light": "/logo/logo.png", "dark": "/logo/logo.png" },
+  "fonts": { "family": "Tiro Bangla" },
+  "search": { "prompt": "হাদিস খুঁজুন · Search hadiths" },
+  "contextual": { "options": ["copy", "view", "chatgpt", "claude", "perplexity", "mcp"] },
+  "footer": { "socials": { "website": "https://sayed.app" } },
+  "navigation": { "$ref": "./navigation.json" }
+}

@@ -63,6 +63,16 @@ Written by `data/build.py`; do not edit.
 - 82 hadiths have no main Bangla but do have the Islamic Foundation text.
 - Numbers without any text: bukhari 6, muslim 165, tirmidhi 6, ibnmajah 1, malik 20.
 
+| Note shown to readers | Hadiths |
+|---|---|
+| The English translation of this hadith is missing in our sources. | 1587 |
+| The Arabic text of this hadith is missing in our sources. | 1567 |
+| The source gives this hadith together with {other}. The Bangla may cover only a part. | 729 |
+| The Bangla translation of this hadith is missing in our sources. | 253 |
+| The main Bangla translation is missing, so the Islamic Foundation translation is shown. | 82 |
+| The Bangla names a different narrator than the Arabic. | 2 |
+| The Bangla does not fully match the Arabic. A person has not checked it yet. | 1 |
+
 | Search | Found | Contain it |
 |---|---|---|
 | রোযা | 665 | 665 |
@@ -71,4 +81,4 @@ Written by `data/build.py`; do not edit.
 | الصلاه | 1863 | 1863 |
 | رمضان | 499 | 499 |
 
-Database 193.0 MB, packed 31.2 MB, without the search index.
+Database 192.6 MB, packed 31.1 MB, without the search index.

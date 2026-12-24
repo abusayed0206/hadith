@@ -1,0 +1,30 @@
+{
+  "no_arabic": {
+    "bn": "এই হাদিসের আরবি পাঠ আমাদের উৎসে পাওয়া যায়নি।",
+    "en": "The Arabic text of this hadith is missing in our sources."
+  },
+  "no_english": {
+    "bn": "এই হাদিসের ইংরেজি অনুবাদ আমাদের উৎসে পাওয়া যায়নি।",
+    "en": "The English translation of this hadith is missing in our sources."
+  },
+  "no_bangla": {
+    "bn": "এই হাদিসের বাংলা অনুবাদ আমাদের উৎসে পাওয়া যায়নি।",
+    "en": "The Bangla translation of this hadith is missing in our sources."
+  },
+  "only_islamic_foundation": {
+    "bn": "মূল বাংলা অনুবাদটি পাওয়া যায়নি, তাই ইসলামিক ফাউন্ডেশনের অনুবাদ দেখানো হচ্ছে।",
+    "en": "The main Bangla translation is missing, so the Islamic Foundation translation is shown."
+  },
+  "combined": {
+    "bn": "উৎসে এই হাদিস ও {other} একসঙ্গে আছে। বাংলা অনুবাদে শুধু একটি অংশ থাকতে পারে।",
+    "en": "The source gives this hadith together with {other}. The Bangla may cover only a part."
+  },
+  "narrator_differs": {
+    "bn": "বাংলা অনুবাদে বর্ণনাকারীর নাম আরবি পাঠের নামের সঙ্গে মেলে না।",
+    "en": "The Bangla names a different narrator than the Arabic."
+  },
+  "bangla_differs": {
+    "bn": "বাংলা অনুবাদটি আরবি পাঠের সঙ্গে পুরোপুরি মেলে না। এটি এখনো যাচাই করা হয়নি।",
+    "en": "The Bangla does not fully match the Arabic. A person has not checked it yet."
+  }
+}

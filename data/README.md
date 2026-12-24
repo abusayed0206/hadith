@@ -15,6 +15,8 @@ check fails, or if a letter was changed without a record.
 | `master/info/<book>.jsonl` | Chapter, status, grades, related hadiths, other numbers |
 | `corrections/<book>.jsonl` | Every change since the import, in order: where, old, new, reason, source |
 | `checksums.json` | Fingerprints of the texts as imported. Never edit this file |
+| `notes.json` | The notes that readers see, in Bangla and English |
+| `pages.py` | Writes the website into `site/` from the same files |
 | `REPORT.md` | Quality report |
 | `review.csv` | Hadiths that a person must read, with the reason |
 | `unmatched.csv` | Islamic Foundation texts without a clear match |
@@ -45,6 +47,12 @@ After reading a hadith, set its `status` in `master/info` to `confirmed` and rem
 - `combined_with`: the source has one text for two or three numbers. Its Bangla may cover only a part.
 - Do not run `import_sources.py` or `resolve.py` after the data is frozen or corrected by hand: they write all master files again.
   A file named `VERSION` in this folder blocks them.
+
+## Notes for readers
+
+The database, the website and the apps show the same notes. `notes` in the database says at which text (`layer`) a note
+belongs, and `note_texts` has its wording. Show a note next to the text, never inside it. Replace `{other}` with the
+hadiths named in `other`.
 
 ## Search
 

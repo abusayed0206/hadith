@@ -1,4 +1,3 @@
-{"book": "bukhari", "number": 0, "name_en": null}
 {"book": "bukhari", "number": 1, "name_en": "Revelation"}
 {"book": "bukhari", "number": 2, "name_en": "Belief"}
 {"book": "bukhari", "number": 3, "name_en": "Knowledge"}
@@ -245,7 +244,7 @@
 {"book": "tirmidhi", "number": 47, "name_en": "Chapters on Tafsir"}
 {"book": "tirmidhi", "number": 48, "name_en": "Chapters on Supplication"}
 {"book": "tirmidhi", "number": 49, "name_en": "Chapters on Virtues"}
-{"book": "nasai", "number": 0, "name_en": null}
+{"book": "nasai", "number": 0, "name_en": "The Book of Agriculture"}
 {"book": "nasai", "number": 1, "name_en": "The Book of Purification"}
 {"book": "nasai", "number": 2, "name_en": "The Book of Water"}
 {"book": "nasai", "number": 3, "name_en": "The Book of Menstruation and Istihadah"}
@@ -280,7 +279,7 @@
 {"book": "nasai", "number": 32, "name_en": "The Book of Gifts"}
 {"book": "nasai", "number": 33, "name_en": "The Book of ar-Ruqba"}
 {"book": "nasai", "number": 34, "name_en": "The Book of 'Umra"}
-{"book": "nasai", "number": 35, "name_en": "The Book of Agriculture"}
+{"book": "nasai", "number": 35, "name_en": "The Book of Oaths and Vows"}
 {"book": "nasai", "number": 36, "name_en": "The Book of the Kind Treatment of Women"}
 {"book": "nasai", "number": 37, "name_en": "The Book of Fighting [The Prohibition of Bloodshed]"}
 {"book": "nasai", "number": 38, "name_en": "The Book of Distribution of Al-Fay'"}
