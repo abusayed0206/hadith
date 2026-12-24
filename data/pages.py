@@ -82,8 +82,7 @@ def main():
     def hadith(key):
         book, number = key.split("-", 1)
         row = info[key]
-        out = [f"## {name[book]['name_bn']} {bangla_number(number)} {{#{key}}}",
-               f'<div lang="en" className="hadith-ref">{label(key)}</div>']
+        out = [f"## {name[book]['name_bn']} {bangla_number(number)} <span lang=\"en\" className=\"second-line\">{label(key)}</span> {{#{key}}}"]  # search finds a number by its heading
         shown = notes(row, text)
         has_bangla = key in bangla or key in second
         # A lone translation is always shown, whichever language the reader chose.

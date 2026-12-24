@@ -36,7 +36,8 @@
       copy?.querySelectorAll(lang === "bn" ? ".in-english" : ".in-bangla").forEach((e) => e.remove());
       return copy?.textContent.trim();
     };
-    const bn = heading.querySelector("span").textContent.trim(), en = find(".hadith-ref").firstChild.textContent.trim();
+    const en = heading.querySelector(".second-line").textContent.trim();
+    const bn = heading.querySelector("span").textContent.replace(en, "").trim();
     const [book, number] = heading.id.split("-");
     const refs = { bn, en, ar: `${ARABIC[book]} ${number.replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d])}` };
     const cards = {};
@@ -151,6 +152,7 @@
       refresh();
       box.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
       box.querySelectorAll("[data-size]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.size === size));
+      strip.hidden = false;
       status.textContent = "…";
       try {
         const blobs = await draw(cards[lang], lang);
@@ -162,6 +164,7 @@
       } catch {
         if (mine === turn) status.textContent = say("কার্ড তৈরি করা যায়নি। লিংক শেয়ার করতে পারেন।", "The card could not be made. You can still share the link.");
       }
+      strip.hidden = !files.length;
       refresh();
     }
 
@@ -207,9 +210,20 @@
     show(cards[reading()] ? reading() : Object.keys(cards)[0]);
   }
 
+  // The headings carry the English name too, because search depends on it. The page list shows only Bangla.
+  function shortenList() {
+    for (const link of document.querySelectorAll('a[href^="#"]:not(h2 a)')) {
+      const en = document.getElementById(link.hash.slice(1))?.querySelector("h2 .second-line")?.textContent;
+      if (!en || !link.textContent.includes(en)) continue;
+      const texts = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
+      while (texts.nextNode()) texts.currentNode.nodeValue = texts.currentNode.nodeValue.replace(en, "").trimEnd();
+    }
+  }
+
   function addButtons() {
+    shortenList();
     for (const heading of document.querySelectorAll("h2[id]")) {
-      if (!/^[a-z]+-[\d.]+$/.test(heading.id) || !heading.nextElementSibling?.matches(".hadith-ref") || heading.nextElementSibling.querySelector(".hadith-tools")) continue;
+      if (!/^[a-z]+-[\d.]+$/.test(heading.id) || !heading.querySelector(".second-line") || heading.querySelector(".hadith-tools")) continue;
       const { cards } = collect(heading);
       const tools = Object.assign(document.createElement("div"), { className: "hadith-tools" });
       const choice = `<div class="read-choice" role="group" aria-label="Translation"><button type="button" data-read-in="bn" lang="bn">বাংলা</button><button type="button" data-read-in="en" lang="en">English</button></div>`;
@@ -227,7 +241,7 @@
         while (page.parentElement && !(page.scrollHeight > page.clientHeight && /auto|scroll/.test(getComputedStyle(page).overflowY))) page = page.parentElement;
         page.scrollTop += heading.getBoundingClientRect().top - before;
       });
-      heading.nextElementSibling.append(tools);
+      heading.append(tools);
     }
   }
 
