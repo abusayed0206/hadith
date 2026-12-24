@@ -1,0 +1,397 @@
+{"book": "bukhari", "number": 0, "name_en": null}
+{"book": "bukhari", "number": 1, "name_en": "Revelation"}
+{"book": "bukhari", "number": 2, "name_en": "Belief"}
+{"book": "bukhari", "number": 3, "name_en": "Knowledge"}
+{"book": "bukhari", "number": 4, "name_en": "Ablutions (Wudu')"}
+{"book": "bukhari", "number": 5, "name_en": "Bathing (Ghusl)"}
+{"book": "bukhari", "number": 6, "name_en": "Menstrual Periods"}
+{"book": "bukhari", "number": 7, "name_en": "Rubbing hands and feet with dust (Tayammum)"}
+{"book": "bukhari", "number": 8, "name_en": "Prayers (Salat)"}
+{"book": "bukhari", "number": 9, "name_en": "Times of the Prayers"}
+{"book": "bukhari", "number": 10, "name_en": "Call to Prayers (Adhaan)"}
+{"book": "bukhari", "number": 11, "name_en": "Friday Prayer"}
+{"book": "bukhari", "number": 12, "name_en": "Fear Prayer"}
+{"book": "bukhari", "number": 13, "name_en": "The Two Festivals (Eids)"}
+{"book": "bukhari", "number": 14, "name_en": "Witr Prayer"}
+{"book": "bukhari", "number": 15, "name_en": "Invoking Allah for Rain (Istisqaa)"}
+{"book": "bukhari", "number": 16, "name_en": "Eclipses"}
+{"book": "bukhari", "number": 17, "name_en": "Prostration During Recital of Qur'an"}
+{"book": "bukhari", "number": 18, "name_en": "Shortening the Prayers (At-Taqseer)"}
+{"book": "bukhari", "number": 19, "name_en": "Prayer at Night (Tahajjud)"}
+{"book": "bukhari", "number": 20, "name_en": "Virtues of Prayer at Masjid Makkah and Madinah"}
+{"book": "bukhari", "number": 21, "name_en": "Actions while Praying"}
+{"book": "bukhari", "number": 22, "name_en": "Forgetfulness in Prayer"}
+{"book": "bukhari", "number": 23, "name_en": "Funerals (Al-Janaa'iz)"}
+{"book": "bukhari", "number": 24, "name_en": "Obligatory Charity Tax (Zakat)"}
+{"book": "bukhari", "number": 25, "name_en": "Hajj (Pilgrimage)"}
+{"book": "bukhari", "number": 26, "name_en": "`Umrah (Minor pilgrimage)"}
+{"book": "bukhari", "number": 27, "name_en": "Pilgrims Prevented from Completing the Pilgrimage"}
+{"book": "bukhari", "number": 28, "name_en": "Penalty of Hunting while on Pilgrimage"}
+{"book": "bukhari", "number": 29, "name_en": "Virtues of Madinah"}
+{"book": "bukhari", "number": 30, "name_en": "Fasting"}
+{"book": "bukhari", "number": 31, "name_en": "Praying at Night in Ramadaan (Taraweeh)"}
+{"book": "bukhari", "number": 32, "name_en": "Virtues of the Night of Qadr"}
+{"book": "bukhari", "number": 33, "name_en": "Retiring to a Mosque for Remembrance of Allah (I'tikaf)"}
+{"book": "bukhari", "number": 34, "name_en": "Sales and Trade"}
+{"book": "bukhari", "number": 35, "name_en": "Sales in which a Price is paid for Goods to be Delivered Later (As-Salam)"}
+{"book": "bukhari", "number": 36, "name_en": "Shuf'a"}
+{"book": "bukhari", "number": 37, "name_en": "Hiring"}
+{"book": "bukhari", "number": 38, "name_en": "Transferance of a Debt from One Person to Another (Al-Hawaala)"}
+{"book": "bukhari", "number": 39, "name_en": "Kafalah"}
+{"book": "bukhari", "number": 40, "name_en": "Representation, Authorization, Business by Proxy"}
+{"book": "bukhari", "number": 41, "name_en": "Agriculture"}
+{"book": "bukhari", "number": 42, "name_en": "Distribution of Water"}
+{"book": "bukhari", "number": 43, "name_en": "Loans, Payment of Loans, Freezing of Property, Bankruptcy"}
+{"book": "bukhari", "number": 44, "name_en": "Khusoomaat"}
+{"book": "bukhari", "number": 45, "name_en": "Lost Things Picked up by Someone (Luqatah)"}
+{"book": "bukhari", "number": 46, "name_en": "Oppressions"}
+{"book": "bukhari", "number": 47, "name_en": "Partnership"}
+{"book": "bukhari", "number": 48, "name_en": "Mortgaging"}
+{"book": "bukhari", "number": 49, "name_en": "Manumission of Slaves"}
+{"book": "bukhari", "number": 50, "name_en": "Makaatib"}
+{"book": "bukhari", "number": 51, "name_en": "Gifts"}
+{"book": "bukhari", "number": 52, "name_en": "Witnesses"}
+{"book": "bukhari", "number": 53, "name_en": "Peacemaking"}
+{"book": "bukhari", "number": 54, "name_en": "Conditions"}
+{"book": "bukhari", "number": 55, "name_en": "Wills and Testaments (Wasaayaa)"}
+{"book": "bukhari", "number": 56, "name_en": "Fighting for the Cause of Allah (Jihaad)"}
+{"book": "bukhari", "number": 57, "name_en": "One-fifth of Booty to the Cause of Allah (Khumus)"}
+{"book": "bukhari", "number": 58, "name_en": "Jizyah and Mawaada'ah"}
+{"book": "bukhari", "number": 59, "name_en": "Beginning of Creation"}
+{"book": "bukhari", "number": 60, "name_en": "Prophets"}
+{"book": "bukhari", "number": 61, "name_en": "Virtues and Merits of the Prophet (pbuh) and his Companions"}
+{"book": "bukhari", "number": 62, "name_en": "Companions of the Prophet"}
+{"book": "bukhari", "number": 63, "name_en": "Merits of the Helpers in Madinah (Ansaar)"}
+{"book": "bukhari", "number": 64, "name_en": "Military Expeditions led by the Prophet (pbuh) (Al-Maghaazi)"}
+{"book": "bukhari", "number": 65, "name_en": "Prophetic Commentary on the Qur'an (Tafseer of the Prophet (pbuh))"}
+{"book": "bukhari", "number": 66, "name_en": "Virtues of the Qur'an"}
+{"book": "bukhari", "number": 67, "name_en": "Wedlock, Marriage (Nikaah)"}
+{"book": "bukhari", "number": 68, "name_en": "Divorce"}
+{"book": "bukhari", "number": 69, "name_en": "Supporting the Family"}
+{"book": "bukhari", "number": 70, "name_en": "Food, Meals"}
+{"book": "bukhari", "number": 71, "name_en": "Sacrifice on Occasion of Birth (`Aqiqa)"}
+{"book": "bukhari", "number": 72, "name_en": "Hunting, Slaughtering"}
+{"book": "bukhari", "number": 73, "name_en": "Al-Adha Festival Sacrifice (Adaahi)"}
+{"book": "bukhari", "number": 74, "name_en": "Drinks"}
+{"book": "bukhari", "number": 75, "name_en": "Patients"}
+{"book": "bukhari", "number": 76, "name_en": "Medicine"}
+{"book": "bukhari", "number": 77, "name_en": "Dress"}
+{"book": "bukhari", "number": 78, "name_en": "Good Manners and Form (Al-Adab)"}
+{"book": "bukhari", "number": 79, "name_en": "Asking Permission"}
+{"book": "bukhari", "number": 80, "name_en": "Invocations"}
+{"book": "bukhari", "number": 81, "name_en": "To make the Heart Tender (Ar-Riqaq)"}
+{"book": "bukhari", "number": 82, "name_en": "Divine Will (Al-Qadar)"}
+{"book": "bukhari", "number": 83, "name_en": "Oaths and Vows"}
+{"book": "bukhari", "number": 84, "name_en": "Expiation for Unfulfilled Oaths"}
+{"book": "bukhari", "number": 85, "name_en": "Laws of Inheritance (Al-Faraa'id)"}
+{"book": "bukhari", "number": 86, "name_en": "Limits and Punishments set by Allah (Hudood)"}
+{"book": "bukhari", "number": 87, "name_en": "Blood Money (Ad-Diyat)"}
+{"book": "bukhari", "number": 88, "name_en": "Apostates"}
+{"book": "bukhari", "number": 89, "name_en": "(Statements made under) Coercion"}
+{"book": "bukhari", "number": 90, "name_en": "Tricks"}
+{"book": "bukhari", "number": 91, "name_en": "Interpretation of Dreams"}
+{"book": "bukhari", "number": 92, "name_en": "Afflictions and the End of the World"}
+{"book": "bukhari", "number": 93, "name_en": "Judgments (Ahkaam)"}
+{"book": "bukhari", "number": 94, "name_en": "Wishes"}
+{"book": "bukhari", "number": 95, "name_en": "Accepting Information Given by a Truthful Person"}
+{"book": "bukhari", "number": 96, "name_en": "Holding Fast to the Qur'an and Sunnah"}
+{"book": "bukhari", "number": 97, "name_en": "Oneness, Uniqueness of Allah (Tawheed)"}
+{"book": "muslim", "number": 0, "name_en": "Introduction"}
+{"book": "muslim", "number": 1, "name_en": "The Book of Faith"}
+{"book": "muslim", "number": 2, "name_en": "The Book of Purification"}
+{"book": "muslim", "number": 3, "name_en": "The Book of Menstruation"}
+{"book": "muslim", "number": 4, "name_en": "The Book of Prayers "}
+{"book": "muslim", "number": 5, "name_en": "The Book of Mosques and Places of Prayer"}
+{"book": "muslim", "number": 6, "name_en": "The Book of Prayer - Travellers"}
+{"book": "muslim", "number": 7, "name_en": "The Book of Prayer - Friday"}
+{"book": "muslim", "number": 8, "name_en": "The Book of Prayer - Two Eids"}
+{"book": "muslim", "number": 9, "name_en": "The Book of Prayer - Rain"}
+{"book": "muslim", "number": 10, "name_en": "The Book of Prayer - Eclipses"}
+{"book": "muslim", "number": 11, "name_en": "The Book of Prayer - Funerals"}
+{"book": "muslim", "number": 12, "name_en": "The Book of Zakat"}
+{"book": "muslim", "number": 13, "name_en": "The Book of Fasting "}
+{"book": "muslim", "number": 14, "name_en": "The Book of I'tikaf"}
+{"book": "muslim", "number": 15, "name_en": "The Book of Pilgrimage"}
+{"book": "muslim", "number": 16, "name_en": "The Book of Marriage"}
+{"book": "muslim", "number": 17, "name_en": "The Book of Suckling"}
+{"book": "muslim", "number": 18, "name_en": "The Book of Divorce "}
+{"book": "muslim", "number": 19, "name_en": "The Book of Invoking Curses"}
+{"book": "muslim", "number": 20, "name_en": "The Book of Emancipating Slaves"}
+{"book": "muslim", "number": 21, "name_en": "The Book of Transactions"}
+{"book": "muslim", "number": 22, "name_en": "The Book of Musaqah"}
+{"book": "muslim", "number": 23, "name_en": "The Book of the Rules of Inheritance"}
+{"book": "muslim", "number": 24, "name_en": "The Book of Gifts"}
+{"book": "muslim", "number": 25, "name_en": "The Book of Wills"}
+{"book": "muslim", "number": 26, "name_en": "The Book of Vows"}
+{"book": "muslim", "number": 27, "name_en": "The Book of Oaths"}
+{"book": "muslim", "number": 28, "name_en": "The Book of Oaths, Muharibin, Qasas (Retaliation), and Diyat (Blood Money)"}
+{"book": "muslim", "number": 29, "name_en": "The Book of Legal Punishments"}
+{"book": "muslim", "number": 30, "name_en": "The Book of Judicial Decisions"}
+{"book": "muslim", "number": 31, "name_en": "The Book of Lost Property"}
+{"book": "muslim", "number": 32, "name_en": "The Book of Jihad and Expeditions"}
+{"book": "muslim", "number": 33, "name_en": "The Book on Government"}
+{"book": "muslim", "number": 34, "name_en": "The Book of Hunting, Slaughter, and what may be Eaten"}
+{"book": "muslim", "number": 35, "name_en": "The Book of Sacrifices"}
+{"book": "muslim", "number": 36, "name_en": "The Book of Drinks"}
+{"book": "muslim", "number": 37, "name_en": "The Book of Clothes and Adornment"}
+{"book": "muslim", "number": 38, "name_en": "The Book of Manners and Etiquette"}
+{"book": "muslim", "number": 39, "name_en": "The Book of Greetings"}
+{"book": "muslim", "number": 40, "name_en": "The Book Concerning the Use of Correct Words"}
+{"book": "muslim", "number": 41, "name_en": "The Book of Poetry"}
+{"book": "muslim", "number": 42, "name_en": "The Book of Dreams"}
+{"book": "muslim", "number": 43, "name_en": "The Book of Virtues"}
+{"book": "muslim", "number": 44, "name_en": "The Book of the Merits of the Companions"}
+{"book": "muslim", "number": 45, "name_en": "The Book of Virtue, Enjoining Good Manners, and Joining of the Ties of Kinship"}
+{"book": "muslim", "number": 46, "name_en": "The Book of Destiny"}
+{"book": "muslim", "number": 47, "name_en": "The Book of Knowledge"}
+{"book": "muslim", "number": 48, "name_en": "The Book Pertaining to the Remembrance of Allah, Supplication, Repentance and Seeking Forgiveness "}
+{"book": "muslim", "number": 49, "name_en": "The Book of Heart-Melting Traditions"}
+{"book": "muslim", "number": 50, "name_en": "The Book of Repentance"}
+{"book": "muslim", "number": 51, "name_en": "Characteristics of The Hypocrites And Rulings Concerning Them"}
+{"book": "muslim", "number": 52, "name_en": "Characteristics of the Day of Judgment, Paradise, and Hell"}
+{"book": "muslim", "number": 53, "name_en": "The Book of Paradise, its Description, its Bounties and its Inhabitants"}
+{"book": "muslim", "number": 54, "name_en": "The Book of Tribulations and Portents of the Last Hour"}
+{"book": "muslim", "number": 55, "name_en": "The Book of Zuhd and Softening of Hearts "}
+{"book": "muslim", "number": 56, "name_en": "The Book of Commentary on the Qur'an"}
+{"book": "abudawud", "number": 1, "name_en": "Purification (Kitab Al-Taharah)"}
+{"book": "abudawud", "number": 2, "name_en": "Prayer (Kitab Al-Salat)"}
+{"book": "abudawud", "number": 3, "name_en": "The Book Of The Prayer For Rain (Kitab al-Istisqa')"}
+{"book": "abudawud", "number": 4, "name_en": "Prayer (Kitab Al-Salat): Detailed Rules of Law about the Prayer during Journey"}
+{"book": "abudawud", "number": 5, "name_en": "Prayer (Kitab Al-Salat): Voluntary Prayers"}
+{"book": "abudawud", "number": 6, "name_en": "Prayer (Kitab Al-Salat): Detailed Injunctions about Ramadan"}
+{"book": "abudawud", "number": 7, "name_en": "Prayer (Kitab Al-Salat): Prostration while reciting the Qur'an"}
+{"book": "abudawud", "number": 8, "name_en": "Prayer (Kitab Al-Salat): Detailed Injunctions about Witr"}
+{"book": "abudawud", "number": 9, "name_en": "Zakat (Kitab Al-Zakat)"}
+{"book": "abudawud", "number": 10, "name_en": "The Book of Lost and Found Items"}
+{"book": "abudawud", "number": 11, "name_en": "The Rites of Hajj (Kitab Al-Manasik Wa'l-Hajj)"}
+{"book": "abudawud", "number": 12, "name_en": "Marriage (Kitab Al-Nikah)"}
+{"book": "abudawud", "number": 13, "name_en": "Divorce (Kitab Al-Talaq)"}
+{"book": "abudawud", "number": 14, "name_en": "Fasting (Kitab Al-Siyam)"}
+{"book": "abudawud", "number": 15, "name_en": "Jihad (Kitab Al-Jihad)"}
+{"book": "abudawud", "number": 16, "name_en": "Sacrifice (Kitab Al-Dahaya)"}
+{"book": "abudawud", "number": 17, "name_en": "Game (Kitab Al-Said)"}
+{"book": "abudawud", "number": 18, "name_en": "Wills (Kitab Al-Wasaya)"}
+{"book": "abudawud", "number": 19, "name_en": "Shares of Inheritance (Kitab Al-Fara'id)"}
+{"book": "abudawud", "number": 20, "name_en": "Tribute, Spoils, and Rulership (Kitab Al-Kharaj, Wal-Fai' Wal-Imarah)"}
+{"book": "abudawud", "number": 21, "name_en": "Funerals (Kitab Al-Jana'iz)"}
+{"book": "abudawud", "number": 22, "name_en": "Oaths and Vows (Kitab Al-Aiman Wa Al-Nudhur)"}
+{"book": "abudawud", "number": 23, "name_en": "Commercial Transactions (Kitab Al-Buyu)"}
+{"book": "abudawud", "number": 24, "name_en": "Wages (Kitab Al-Ijarah)"}
+{"book": "abudawud", "number": 25, "name_en": "The Office of the Judge (Kitab Al-Aqdiyah)"}
+{"book": "abudawud", "number": 26, "name_en": "Knowledge (Kitab Al-Ilm)"}
+{"book": "abudawud", "number": 27, "name_en": "Drinks (Kitab Al-Ashribah)"}
+{"book": "abudawud", "number": 28, "name_en": "Foods (Kitab Al-At'imah)"}
+{"book": "abudawud", "number": 29, "name_en": "Medicine (Kitab Al-Tibb)"}
+{"book": "abudawud", "number": 30, "name_en": "Divination and Omens (Kitab Al-Kahanah Wa Al-Tatayyur)"}
+{"book": "abudawud", "number": 31, "name_en": "The Book of Manumission of Slaves"}
+{"book": "abudawud", "number": 32, "name_en": "Dialects and Readings of the Qur'an (Kitab Al-Huruf Wa Al-Qira'at)"}
+{"book": "abudawud", "number": 33, "name_en": "Hot Baths (Kitab Al-Hammam)"}
+{"book": "abudawud", "number": 34, "name_en": "Clothing (Kitab Al-Libas)"}
+{"book": "abudawud", "number": 35, "name_en": "Combing the Hair (Kitab Al-Tarajjul)"}
+{"book": "abudawud", "number": 36, "name_en": "Signet-Rings (Kitab Al-Khatam)"}
+{"book": "abudawud", "number": 37, "name_en": "Trials and Fierce Battles (Kitab Al-Fitan Wa Al-Malahim)"}
+{"book": "abudawud", "number": 38, "name_en": "The Promised Deliverer (Kitab Al-Mahdi)"}
+{"book": "abudawud", "number": 39, "name_en": "Battles (Kitab Al-Malahim)"}
+{"book": "abudawud", "number": 40, "name_en": "Prescribed Punishments (Kitab Al-Hudud)"}
+{"book": "abudawud", "number": 41, "name_en": "Types of Blood-Wit (Kitab Al-Diyat)"}
+{"book": "abudawud", "number": 42, "name_en": "Model Behavior of the Prophet (Kitab Al-Sunnah)"}
+{"book": "abudawud", "number": 43, "name_en": "General Behavior (Kitab Al-Adab)"}
+{"book": "tirmidhi", "number": 1, "name_en": "The Book on Purification"}
+{"book": "tirmidhi", "number": 2, "name_en": "The Book on Salat (Prayer)"}
+{"book": "tirmidhi", "number": 3, "name_en": "The Book on Al-Witr"}
+{"book": "tirmidhi", "number": 4, "name_en": "The Book on the Day of Friday"}
+{"book": "tirmidhi", "number": 5, "name_en": "The Book on the Two Eids"}
+{"book": "tirmidhi", "number": 6, "name_en": "The Book on Traveling"}
+{"book": "tirmidhi", "number": 7, "name_en": "The Book on Zakat"}
+{"book": "tirmidhi", "number": 8, "name_en": "The Book on Fasting"}
+{"book": "tirmidhi", "number": 9, "name_en": "The Book on Hajj"}
+{"book": "tirmidhi", "number": 10, "name_en": "The Book on Jana''iz (Funerals)"}
+{"book": "tirmidhi", "number": 11, "name_en": "The Book on Marriage"}
+{"book": "tirmidhi", "number": 12, "name_en": "The Book on Suckling"}
+{"book": "tirmidhi", "number": 13, "name_en": "The Book on Divorce and Li'an"}
+{"book": "tirmidhi", "number": 14, "name_en": "The Book on Business"}
+{"book": "tirmidhi", "number": 15, "name_en": "The Chapters On Judgements From The Messenger of Allah"}
+{"book": "tirmidhi", "number": 16, "name_en": "The Book on Blood Money"}
+{"book": "tirmidhi", "number": 17, "name_en": "The Book on Legal Punishments (Al-Hudud)"}
+{"book": "tirmidhi", "number": 18, "name_en": "The Book on Hunting"}
+{"book": "tirmidhi", "number": 19, "name_en": "The Book on Sacrifices"}
+{"book": "tirmidhi", "number": 20, "name_en": "The Book on Vows and Oaths"}
+{"book": "tirmidhi", "number": 21, "name_en": "The Book on Military Expeditions"}
+{"book": "tirmidhi", "number": 22, "name_en": "The Book on Virtues of Jihad"}
+{"book": "tirmidhi", "number": 23, "name_en": "The Book on Jihad"}
+{"book": "tirmidhi", "number": 24, "name_en": "The Book on Clothing"}
+{"book": "tirmidhi", "number": 25, "name_en": "The Book on Food"}
+{"book": "tirmidhi", "number": 26, "name_en": "The Book on Drinks"}
+{"book": "tirmidhi", "number": 27, "name_en": "Chapters on Righteousness And Maintaining Good Relations With Relatives"}
+{"book": "tirmidhi", "number": 28, "name_en": "Chapters on Medicine"}
+{"book": "tirmidhi", "number": 29, "name_en": "Chapters On Inheritance"}
+{"book": "tirmidhi", "number": 30, "name_en": "Chapters On Wasaya (Wills and Testament)"}
+{"book": "tirmidhi", "number": 31, "name_en": "Chapters On Wala' And Gifts"}
+{"book": "tirmidhi", "number": 32, "name_en": "Chapters On Al-Qadar"}
+{"book": "tirmidhi", "number": 33, "name_en": "Chapters On Al-Fitan"}
+{"book": "tirmidhi", "number": 34, "name_en": "Chapters On Dreams"}
+{"book": "tirmidhi", "number": 35, "name_en": "Chapters On Witnesses"}
+{"book": "tirmidhi", "number": 36, "name_en": "Chapters On Zuhd"}
+{"book": "tirmidhi", "number": 37, "name_en": "Chapters on the description of the Day of Judgement, Ar-Riqaq, and Al-Wara'"}
+{"book": "tirmidhi", "number": 38, "name_en": "Chapters on the description of Paradise"}
+{"book": "tirmidhi", "number": 39, "name_en": "The Book on the Description of Hellfire"}
+{"book": "tirmidhi", "number": 40, "name_en": "The Book on Faith"}
+{"book": "tirmidhi", "number": 41, "name_en": "Chapters on Knowledge"}
+{"book": "tirmidhi", "number": 42, "name_en": "Chapters on Seeking Permission"}
+{"book": "tirmidhi", "number": 43, "name_en": "Chapters on Manners"}
+{"book": "tirmidhi", "number": 44, "name_en": "Chapters on Parables"}
+{"book": "tirmidhi", "number": 45, "name_en": "Chapters on The Virtues of the Qur'an"}
+{"book": "tirmidhi", "number": 46, "name_en": "Chapters on Recitation"}
+{"book": "tirmidhi", "number": 47, "name_en": "Chapters on Tafsir"}
+{"book": "tirmidhi", "number": 48, "name_en": "Chapters on Supplication"}
+{"book": "tirmidhi", "number": 49, "name_en": "Chapters on Virtues"}
+{"book": "nasai", "number": 1, "name_en": "The Book of Purification"}
+{"book": "nasai", "number": 2, "name_en": "The Book of Water"}
+{"book": "nasai", "number": 3, "name_en": "The Book of Menstruation and Istihadah"}
+{"book": "nasai", "number": 4, "name_en": "The Book of Ghusl and Tayammum"}
+{"book": "nasai", "number": 5, "name_en": "The Book of Salah"}
+{"book": "nasai", "number": 6, "name_en": "The Book of the Times (of Prayer)"}
+{"book": "nasai", "number": 7, "name_en": "The Book of the Adhan (The Call to Prayer)"}
+{"book": "nasai", "number": 8, "name_en": "The Book of the Masjids"}
+{"book": "nasai", "number": 9, "name_en": "The Book of the Qiblah"}
+{"book": "nasai", "number": 10, "name_en": "The Book of Leading the Prayer (Al-Imamah)"}
+{"book": "nasai", "number": 11, "name_en": "The Book of the Commencement of the Prayer"}
+{"book": "nasai", "number": 12, "name_en": "The Book of The At-Tatbiq (Clasping One's Hands Together)"}
+{"book": "nasai", "number": 13, "name_en": "The Book of Forgetfulness (In Prayer)"}
+{"book": "nasai", "number": 14, "name_en": "The Book of Jumu'ah (Friday Prayer)"}
+{"book": "nasai", "number": 15, "name_en": "The Book of Shortening the Prayer When Traveling"}
+{"book": "nasai", "number": 16, "name_en": "The Book of Eclipses"}
+{"book": "nasai", "number": 17, "name_en": "The Book of Praying for Rain (Al-Istisqa')"}
+{"book": "nasai", "number": 18, "name_en": "The Book of the Fear Prayer"}
+{"book": "nasai", "number": 19, "name_en": "The Book of the Prayer for the Two 'Eids"}
+{"book": "nasai", "number": 20, "name_en": "The Book of Qiyam Al-Lail (The Night Prayer) and Voluntary Prayers During the Day"}
+{"book": "nasai", "number": 21, "name_en": "The Book of Funerals"}
+{"book": "nasai", "number": 22, "name_en": "The Book of Fasting"}
+{"book": "nasai", "number": 23, "name_en": "The Book of Zakah"}
+{"book": "nasai", "number": 24, "name_en": "The Book of Hajj"}
+{"book": "nasai", "number": 25, "name_en": "The Book of Jihad"}
+{"book": "nasai", "number": 26, "name_en": "The Book of Marriage"}
+{"book": "nasai", "number": 27, "name_en": "The Book of Divorce"}
+{"book": "nasai", "number": 28, "name_en": "The Book of Horses, Races and Shooting"}
+{"book": "nasai", "number": 29, "name_en": "The Book of Endowments"}
+{"book": "nasai", "number": 30, "name_en": "The Book of Wills"}
+{"book": "nasai", "number": 31, "name_en": "The Book of Presents"}
+{"book": "nasai", "number": 32, "name_en": "The Book of Gifts"}
+{"book": "nasai", "number": 33, "name_en": "The Book of ar-Ruqba"}
+{"book": "nasai", "number": 34, "name_en": "The Book of 'Umra"}
+{"book": "nasai", "number": 35, "name_en": "The Book of Agriculture"}
+{"book": "nasai", "number": 36, "name_en": "The Book of the Kind Treatment of Women"}
+{"book": "nasai", "number": 37, "name_en": "The Book of Fighting [The Prohibition of Bloodshed]"}
+{"book": "nasai", "number": 38, "name_en": "The Book of Distribution of Al-Fay'"}
+{"book": "nasai", "number": 39, "name_en": "The Book of al-Bay'ah"}
+{"book": "nasai", "number": 40, "name_en": "The Book of al-'Aqiqah"}
+{"book": "nasai", "number": 41, "name_en": "The Book of al-Fara' and al-'Atirah"}
+{"book": "nasai", "number": 42, "name_en": "The Book of Hunting and Slaughtering"}
+{"book": "nasai", "number": 43, "name_en": "The Book of ad-Dahaya (Sacrifices)"}
+{"book": "nasai", "number": 44, "name_en": "The Book of Financial Transactions"}
+{"book": "nasai", "number": 45, "name_en": "The Book of Oaths (qasamah), Retaliation and Blood Money"}
+{"book": "nasai", "number": 46, "name_en": "The Book of Cutting off the Hand of the Thief"}
+{"book": "nasai", "number": 47, "name_en": "The Book Of Faith and its Signs"}
+{"book": "nasai", "number": 48, "name_en": "The Book of Adornment"}
+{"book": "nasai", "number": 49, "name_en": "The Book of the Etiquette of Judges"}
+{"book": "nasai", "number": 50, "name_en": "The Book of Seeking Refuge with Allah"}
+{"book": "nasai", "number": 51, "name_en": "The Book of Drinks"}
+{"book": "ibnmajah", "number": 0, "name_en": "The Book of the Sunnah"}
+{"book": "ibnmajah", "number": 1, "name_en": "The Book of Purification and its Sunnah"}
+{"book": "ibnmajah", "number": 2, "name_en": "The Book of the Prayer"}
+{"book": "ibnmajah", "number": 3, "name_en": "The Book of the Adhan and the Sunnah Regarding It"}
+{"book": "ibnmajah", "number": 4, "name_en": "The Book On The Mosques And The Congregations"}
+{"book": "ibnmajah", "number": 5, "name_en": "Establishing the Prayer and the Sunnah Regarding Them"}
+{"book": "ibnmajah", "number": 6, "name_en": "Chapters Regarding Funerals"}
+{"book": "ibnmajah", "number": 7, "name_en": "Fasting"}
+{"book": "ibnmajah", "number": 8, "name_en": "The Chapters Regarding Zakat"}
+{"book": "ibnmajah", "number": 9, "name_en": "The Chapters on Marriage"}
+{"book": "ibnmajah", "number": 10, "name_en": "The Chapters on Divorce"}
+{"book": "ibnmajah", "number": 11, "name_en": "The Chapters on Expiation"}
+{"book": "ibnmajah", "number": 12, "name_en": "The Chapters on Business Transactions"}
+{"book": "ibnmajah", "number": 13, "name_en": "The Chapters on Rulings"}
+{"book": "ibnmajah", "number": 14, "name_en": "The Chapters on Gifts"}
+{"book": "ibnmajah", "number": 15, "name_en": "The Chapters on Charity"}
+{"book": "ibnmajah", "number": 16, "name_en": "The Chapters on Pawning"}
+{"book": "ibnmajah", "number": 17, "name_en": "The Chapters on Pre-emption"}
+{"book": "ibnmajah", "number": 18, "name_en": "The Chapters on Lost Property"}
+{"book": "ibnmajah", "number": 19, "name_en": "The Chapters on Manumission (of Slaves)"}
+{"book": "ibnmajah", "number": 20, "name_en": "The Chapters on Legal Punishments"}
+{"book": "ibnmajah", "number": 21, "name_en": "The Chapters on Blood Money"}
+{"book": "ibnmajah", "number": 22, "name_en": "The Chapters on Wills"}
+{"book": "ibnmajah", "number": 23, "name_en": "Chapters on Shares of Inheritance"}
+{"book": "ibnmajah", "number": 24, "name_en": "The Chapters on Jihad"}
+{"book": "ibnmajah", "number": 25, "name_en": "Chapters on Hajj Rituals"}
+{"book": "ibnmajah", "number": 26, "name_en": "Chapters on Sacrifices"}
+{"book": "ibnmajah", "number": 27, "name_en": "Chapters on Slaughtering"}
+{"book": "ibnmajah", "number": 28, "name_en": "Chapters on Hunting"}
+{"book": "ibnmajah", "number": 29, "name_en": " Chapters on Food"}
+{"book": "ibnmajah", "number": 30, "name_en": "Chapters on Drinks"}
+{"book": "ibnmajah", "number": 31, "name_en": "Chapters on Medicine"}
+{"book": "ibnmajah", "number": 32, "name_en": "Chapters on Dress"}
+{"book": "ibnmajah", "number": 33, "name_en": "Etiquette"}
+{"book": "ibnmajah", "number": 34, "name_en": "Supplication"}
+{"book": "ibnmajah", "number": 35, "name_en": "Interpretation of Dreams"}
+{"book": "ibnmajah", "number": 36, "name_en": "Tribulations"}
+{"book": "ibnmajah", "number": 37, "name_en": "Zuhd"}
+{"book": "malik", "number": 1, "name_en": "The Times of Prayer"}
+{"book": "malik", "number": 2, "name_en": "Purity"}
+{"book": "malik", "number": 3, "name_en": "Prayer"}
+{"book": "malik", "number": 4, "name_en": "Forgetfulness in Prayer"}
+{"book": "malik", "number": 5, "name_en": "Jumu'a"}
+{"book": "malik", "number": 6, "name_en": "Prayer in Ramadan"}
+{"book": "malik", "number": 7, "name_en": "Tahajjud"}
+{"book": "malik", "number": 8, "name_en": "Prayer in Congregation"}
+{"book": "malik", "number": 9, "name_en": "Shortening the Prayer"}
+{"book": "malik", "number": 10, "name_en": "The Two 'Ids"}
+{"book": "malik", "number": 11, "name_en": "The Fear Prayer"}
+{"book": "malik", "number": 12, "name_en": "The Eclipse Prayer"}
+{"book": "malik", "number": 13, "name_en": "Asking for Rain"}
+{"book": "malik", "number": 14, "name_en": "The Qibla"}
+{"book": "malik", "number": 15, "name_en": "The Qur'an"}
+{"book": "malik", "number": 16, "name_en": "Burials"}
+{"book": "malik", "number": 17, "name_en": "Zakat"}
+{"book": "malik", "number": 18, "name_en": "Fasting"}
+{"book": "malik", "number": 19, "name_en": "I'tikaf in Ramadan"}
+{"book": "malik", "number": 20, "name_en": "Hajj"}
+{"book": "malik", "number": 21, "name_en": "Jihad"}
+{"book": "malik", "number": 22, "name_en": "Vows and Oaths"}
+{"book": "malik", "number": 23, "name_en": "Sacrificial Animals"}
+{"book": "malik", "number": 24, "name_en": "Slaughtering Animals"}
+{"book": "malik", "number": 25, "name_en": "Game"}
+{"book": "malik", "number": 26, "name_en": "The 'Aqiqa"}
+{"book": "malik", "number": 27, "name_en": "Fara'id"}
+{"book": "malik", "number": 28, "name_en": "Marriage"}
+{"book": "malik", "number": 29, "name_en": "Divorce"}
+{"book": "malik", "number": 30, "name_en": "Suckling"}
+{"book": "malik", "number": 31, "name_en": "Business Transactions"}
+{"book": "malik", "number": 32, "name_en": "Qirad"}
+{"book": "malik", "number": 33, "name_en": "Sharecropping"}
+{"book": "malik", "number": 34, "name_en": "Renting Land"}
+{"book": "malik", "number": 35, "name_en": "Pre-emption in Property"}
+{"book": "malik", "number": 36, "name_en": "Judgements"}
+{"book": "malik", "number": 37, "name_en": "Wills and Testaments"}
+{"book": "malik", "number": 38, "name_en": "Setting Free and Wala'"}
+{"book": "malik", "number": 39, "name_en": "The Mukatab"}
+{"book": "malik", "number": 40, "name_en": "The Mudabbar"}
+{"book": "malik", "number": 41, "name_en": "Hudud"}
+{"book": "malik", "number": 42, "name_en": "Drinks"}
+{"book": "malik", "number": 43, "name_en": "Blood-Money"}
+{"book": "malik", "number": 44, "name_en": "The Oath of Qasama"}
+{"book": "malik", "number": 45, "name_en": "Madina"}
+{"book": "malik", "number": 46, "name_en": "The Decree"}
+{"book": "malik", "number": 47, "name_en": "Good Character"}
+{"book": "malik", "number": 48, "name_en": "Dress"}
+{"book": "malik", "number": 49, "name_en": "The Description of the Prophet, may Allah Bless Him and Grant Him Peace"}
+{"book": "malik", "number": 50, "name_en": "The Evil Eye"}
+{"book": "malik", "number": 51, "name_en": "Hair"}
+{"book": "malik", "number": 52, "name_en": "Visions"}
+{"book": "malik", "number": 53, "name_en": "Greetings"}
+{"book": "malik", "number": 54, "name_en": "General Subjects"}
+{"book": "malik", "number": 55, "name_en": "The Oath of Allegiance"}
+{"book": "malik", "number": 56, "name_en": "Speech"}
+{"book": "malik", "number": 57, "name_en": "Jahannam"}
+{"book": "malik", "number": 58, "name_en": "Sadaqa"}
+{"book": "malik", "number": 59, "name_en": "Knowledge"}
+{"book": "malik", "number": 60, "name_en": "The Supplication of the Unjustly Wronged"}
+{"book": "malik", "number": 61, "name_en": "The Names of the Prophet, may Allah Bless Him and Grant Him Peace"}

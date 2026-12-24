@@ -1,0 +1,61 @@
+{
+ "bukhari": {
+  "parallels": [
+   8571,
+   9530
+  ],
+  "matching": null,
+  "no_text": 6
+ },
+ "muslim": {
+  "parallels": [
+   0,
+   0
+  ],
+  "matching": [
+   6207,
+   6224
+  ],
+  "no_text": 166
+ },
+ "abudawud": {
+  "parallels": [
+   0,
+   0
+  ],
+  "matching": null,
+  "no_text": 0
+ },
+ "tirmidhi": {
+  "parallels": [
+   0,
+   0
+  ],
+  "matching": null,
+  "no_text": 39
+ },
+ "nasai": {
+  "parallels": [
+   0,
+   0
+  ],
+  "matching": null,
+  "no_text": 83
+ },
+ "ibnmajah": {
+  "parallels": [
+   0,
+   0
+  ],
+  "matching": null,
+  "no_text": 1
+ },
+ "malik": {
+  "parallels": [
+   0,
+   0
+  ],
+  "matching": null,
+  "no_text": 20
+ }
+}
