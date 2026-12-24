@@ -653,7 +653,7 @@ body.has-global-player #screen-ack {
 .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-3); }
 .jump { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 .jump label { color: var(--color-gold); }
-.jump .input { flex: 1 1 140px; min-width: 0; }
+.jump .input { flex: 1 1 80px; min-width: 0; }
 .hadith-list { display: flex; flex-direction: column; gap: var(--space-4); }
 .load-more { display: block; margin: var(--space-8) auto; min-width: 200px; }
 .empty, .error { text-align: center; padding: var(--space-8); color: var(--color-text-muted); }
@@ -693,4 +693,6 @@ body.has-global-player #screen-ack {
 @media (max-width: 640px) {
   .panel, .hadith, .card-hover { padding: var(--space-4); }
   .site-header .header-inner { gap: var(--space-1); padding-inline: var(--space-2); }
+  /* No room beside the other buttons; the title leads home too */
+  #topbar-center { display: none !important; }
 }

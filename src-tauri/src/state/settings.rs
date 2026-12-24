@@ -4,28 +4,18 @@ use std::path::PathBuf;
 use std::sync::Mutex;
 use tauri::Manager;
 
-#[derive(Serialize, Deserialize, Clone, Debug)]
+#[derive(Serialize, Deserialize, Clone, Debug, Default)]
 pub enum Language {
     En,
+    #[default]
     Bn,
 }
 
-impl Default for Language {
-    fn default() -> Self {
-        Language::Bn
-    }
-}
-
-#[derive(Serialize, Deserialize, Clone, Debug)]
+#[derive(Serialize, Deserialize, Clone, Debug, Default)]
 pub enum Theme {
     Light,
+    #[default]
     Dark,
-}
-
-impl Default for Theme {
-    fn default() -> Self {
-        Theme::Dark
-    }
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
