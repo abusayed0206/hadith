@@ -11,6 +11,7 @@ import { renderAck } from "./pages/ack";
 import { renderDownload } from "./pages/download";
 import { t } from "./i18n";
 import { listBooks } from "./api/catalog";
+import { prepareDatabase } from "./api/hadith";
 
 // ─── Shell UI: apply state to the static HTML shell ──────────────────────────
 
@@ -191,17 +192,18 @@ function updateHomeButtonVisibility(_route: Route) {
 async function renderPage(route: Route) {
   const main = document.getElementById("app-content");
   if (!main) return;
+  window.scrollTo({ top: 0, behavior: "instant" });
 
   updateHomeButtonVisibility(route);
 
   if (route.path === "/") {
     await renderHome(main);
   } else if (route.path === "/book" && route.params.id) {
-    await renderBook(main, parseInt(route.params.id, 10));
-  } else if (route.path === "/chapter" && route.params.bookId && route.params.chapter) {
-    await renderChapter(main, parseInt(route.params.bookId, 10), decodeURIComponent(route.params.chapter));
-  } else if (route.path === "/hadith" && route.params.bookId && route.params.hadithId) {
-    await renderHadithDetail(main, parseInt(route.params.bookId, 10), parseInt(route.params.hadithId, 10));
+    await renderBook(main, route.params.id);
+  } else if (route.path === "/chapter" && route.params.bookId) {
+    await renderChapter(main, route.params.bookId, route.params.chapter ? Number(route.params.chapter) : null);
+  } else if (route.path === "/hadith" && route.params.bookId && route.params.number) {
+    await renderHadithDetail(main, route.params.bookId, route.params.number);
   } else if (route.path === "/about") {
     await renderAbout(main);
   } else if (route.path === "/ack") {
@@ -213,19 +215,41 @@ async function renderPage(route: Route) {
   }
 }
 
+async function waitForDatabase(): Promise<void> {
+  const main = document.getElementById("app-content")!;
+  const s = t(appStore.get().ui_language);
+  main.innerHTML = `<div class="container page prepare"><p>${s.loading}</p><progress max="100" value="0" hidden></progress></div>`;
+  const bar = main.querySelector("progress")!;
+  try {
+    await prepareDatabase(percent => {
+      main.querySelector("p")!.textContent = s.preparing;
+      bar.hidden = false;
+      bar.value = percent;
+    });
+    await listBooks();
+  } catch (err) {
+    console.error(err);
+    main.innerHTML = `<div class="container page prepare"><p class="error">${s.prepareError}</p><button class="btn btn-gold">${s.tryAgain}</button></div>`;
+    await new Promise(retry => main.querySelector("button")!.addEventListener("click", retry));
+    return waitForDatabase();
+  }
+}
+
 // ─── Init ─────────────────────────────────────────────────────────────────────
 
 async function init() {
   // 1. Load persisted settings from Rust before anything is rendered
   try { await fetchSettings(); } catch (e) { console.warn("Could not load settings, using defaults:", e); }
 
-  // 2. Pre-populate books cache so getBookName works on all pages
-  try { await listBooks(); } catch {}
-
-  // 3. Apply shell UI immediately (theme, labels, button states)
+  // 2. Apply shell UI immediately (theme, labels, button states)
   updateShellUI();
+  // The save dialog needs a normal file path, which phones do not give
+  if (/Android|iPhone|iPad/.test(navigator.userAgent)) document.getElementById("nav-download")!.hidden = true;
 
-  // 3. Bind permanent shell interactions
+  // 3. Unpack the database after an install or update; load the book names that all pages use
+  await waitForDatabase();
+
+  // 4. Bind permanent shell interactions
   bindShellEvents();
 
   // 4. Subscribe: updateShellUI runs on every state change (cheap DOM ops)
@@ -236,7 +260,6 @@ async function init() {
 
     const contentChanged =
       state.ui_language      !== prev.ui_language      ||
-      state.bangla_source    !== prev.bangla_source    ||
       JSON.stringify(state.content_languages) !== JSON.stringify(prev.content_languages);
 
     prev = state;

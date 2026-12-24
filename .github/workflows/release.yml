@@ -1,69 +1,415 @@
-name: Build and Release
+name: Release
+
+# A manual run builds and tests every package but publishes nothing:
+#   gh workflow run release.yml --ref <branch>
+# A tag such as v0.2.0 does the same and prepares one draft release, which only people with write access can see.
+#
+# Store uploads stay manual: the .msixbundle goes to Partner Center, the .aab to Play Console.
 
 on:
   push:
-    tags:
-      - 'v*'
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  build:
-    permissions:
-      contents: write
-    runs-on: windows-latest
-    
+  # One database for every platform. It is made from data/master, so it is not in git.
+  data:
+    runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - run: node scripts/check-version.mjs ${{ github.event_name == 'push' && '"$GITHUB_REF_NAME"' || '' }}
+      - uses: actions/setup-python@v6
         with:
-          node-version: 20
+          python-version: '3.13'
+      - run: python data/build.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: database
+          path: data/out/hadith.sqlite.gz
+          if-no-files-found: error
+          compression-level: 0
 
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@v1
-
-      - name: Setup Rust
-        uses: dtolnay/rust-toolchain@stable
+  windows:
+    needs: data
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: database
+          path: data/out
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
         with:
           targets: x86_64-pc-windows-msvc
-
-      - name: Cache dependencies
-        uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@v2
         with:
           workspaces: src-tauri
-
-      - name: Install Frontend Dependencies
-        run: bun install
-
-      - name: Build Tauri App
-        uses: tauri-apps/tauri-action@v0
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          args: --bundles nsis
-
-      - name: Build Store MSIX Bundle
-        run: bun run tauri:windows:build
-
-      - name: Find Built Artifacts
-        id: find_artifacts
+          cache-on-failure: true
+      - run: npm ci
+      # tauri.windows.conf.json keeps the ID that the Microsoft Store already knows; only the Store package may use it.
+      - run: npm run tauri -- build --ci --target x86_64-pc-windows-msvc --bundles nsis --config src-tauri/tauri.nsis.conf.json
+      - run: npm run msix:build -- --arch x64 --runner npm
+      - name: Collect and check the packages
         shell: pwsh
         run: |
-          $nsisPath = Get-ChildItem -Path src-tauri/target/release/bundle/nsis/*.exe -ErrorAction SilentlyContinue | Select-Object -First 1
-          $msixPath = Get-ChildItem -Path src-tauri/target/msix/*.msixbundle -ErrorAction SilentlyContinue | Select-Object -First 1
-          
-          if ($nsisPath) { echo "NSIS_FILE=$($nsisPath.FullName)" >> $env:GITHUB_ENV }
-          if ($msixPath) { echo "MSIX_FILE=$($msixPath.FullName)" >> $env:GITHUB_ENV }
-
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+          $nsis = @(Get-ChildItem src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe)
+          $store = @(Get-ChildItem src-tauri/target/msix/*.msixbundle)
+          if ($nsis.Count -ne 1 -or $store.Count -ne 1) {
+            throw "Expected one NSIS installer and one Store package, found $($nsis.Count) and $($store.Count)"
+          }
+          # Another ID would make the Store refuse the package as an update.
+          [xml]$manifest = Get-Content (Get-ChildItem src-tauri/target/appx/x64/AppxManifest.xml).FullName
+          if ($manifest.Package.Identity.Name -ne 'abusayed.dev.HadithBangla') {
+            throw "The Store package has the ID $($manifest.Package.Identity.Name)"
+          }
+          # Partner Center accepts only a name that is reserved for this product.
+          if ($manifest.Package.Properties.DisplayName -ne 'Hadith Bangla') {
+            throw "The Store package has the name $($manifest.Package.Properties.DisplayName)"
+          }
+          if (-not (Test-Path src-tauri/target/appx/x64/hadith.dat)) { throw 'The Store package has no database' }
+          New-Item -ItemType Directory out | Out-Null
+          $nsis + $store | Copy-Item -Destination out
+      - uses: actions/upload-artifact@v7
         with:
-          draft: false
-          prerelease: false
-          generate_release_notes: true
-          files: |
-            ${{ env.NSIS_FILE }}
-            ${{ env.MSIX_FILE }}
+          name: package-windows
+          path: out/*
+          if-no-files-found: error
+      - name: Update from 0.1.0 and use the app
+        shell: pwsh
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $exe = "$env:LOCALAPPDATA\Hadith Bangla\HadithBangla.exe"
+          $old = "$env:APPDATA\abusayed.dev.HadithBangla"
+          gh release download v0.1.0 -p '*setup.exe' -D old
+          Start-Process (Get-ChildItem old/*.exe).FullName -ArgumentList '/S' -Wait
+          $app = Start-Process $exe -PassThru
+          for ($i = 0; $i -lt 60 -and -not (Test-Path "$old\unified_hadith.sqlite"); $i++) { Start-Sleep 1 }
+          Start-Sleep 10
+          Stop-Process $app
+          if (-not (Test-Path "$old\unified_hadith.sqlite")) { throw '0.1.0 made no database, so the update test is worthless' }
+          '{"ui_language":"Bn","content_languages":["Bn"],"theme":"Light","bangla_source":"IslamicFoundation"}' | Set-Content "$old\settings.json"
+
+          Start-Process (Get-ChildItem out/*setup.exe).FullName -ArgumentList '/S' -Wait
+          # The runner is an administrator, where WebView2 may ignore the environment variable the test sets.
+          foreach ($root in 'HKCU:', 'HKLM:') {
+            $key = "$root\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments"
+            New-Item $key -Force | Out-Null
+            New-ItemProperty $key -Name HadithBangla.exe -Value '--remote-debugging-port=9333' -Force | Out-Null
+          }
+          $env:EXPECT_LIGHT = 1
+          node qa/windows_smoke.mjs $exe windows
+          if ($LASTEXITCODE) { exit 1 }
+          if (Test-Path "$old\unified_hadith.sqlite") { throw 'The old database is still there' }
+      - uses: actions/upload-artifact@v7
+        if: '!cancelled()'
+        with:
+          name: screenshots-windows
+          path: '*.png'
+          if-no-files-found: ignore
+
+  linux:
+    needs: data
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest Ubuntu with WebKitGTK 4.1, so the packages also run on older systems.
+        include:
+          - { arch: x64, runner: ubuntu-22.04 }
+          - { arch: arm64, runner: ubuntu-22.04-arm }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: database
+          path: data/out
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+          cache-on-failure: true
+      - run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy libwebkit2gtk-4.1-dev librsvg2-dev patchelf xdg-utils libfuse2
+      - run: npm ci
+      - run: npm run tauri -- build --ci --bundles deb,rpm,appimage
+      - run: |
+          mkdir out
+          cp src-tauri/target/release/bundle/{deb/*.deb,rpm/*.rpm,appimage/*.AppImage} out/
+          [ "$(ls out | wc -l)" = 3 ]
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package-linux-${{ matrix.arch }}
+          path: out/*
+          if-no-files-found: error
+
+  # The packages as people get them, on newer systems than the one they were built on.
+  linux-test:
+    needs: linux
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x64, runner: ubuntu-24.04 }
+          - { arch: arm64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    env:
+      APPIMAGE_EXTRACT_AND_RUN: 1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v8
+        with:
+          name: package-linux-${{ matrix.arch }}
+          path: out
+      - run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy webkit2gtk-driver xvfb imagemagick
+          chmod +x out/*.AppImage
+      # Before the deb, whose dependencies would hide anything missing from the AppImage.
+      - run: |
+          xvfb-run -a -s '-screen 0 1280x800x24' bash qa/linux_window.sh out/*.AppImage window-appimage.png
+          xvfb-run -a node qa/linux_smoke.mjs out/*.AppImage appimage
+      - if: '!cancelled()'
+        run: |
+          rm -rf ~/.local/share/app.sayed.hadith ~/.config/app.sayed.hadith
+          sudo apt-get install -qy ./out/*.deb
+          xvfb-run -a -s '-screen 0 1280x800x24' bash qa/linux_window.sh /usr/bin/hadith-bangla window-deb.png
+          xvfb-run -a node qa/linux_smoke.mjs /usr/bin/hadith-bangla deb
+          sudo apt-get remove -qy hadith-bangla
+          test ! -e /usr/bin/hadith-bangla
+      - name: The rpm on Fedora
+        if: '!cancelled()'
+        run: |
+          docker run --rm -v "$PWD:/work" -w /work fedora:latest sh -c \
+            'dnf install -qy ./out/*.rpm nodejs /usr/bin/WebKitWebDriver /usr/bin/xvfb-run && xvfb-run -a node qa/linux_smoke.mjs /usr/bin/hadith-bangla rpm'
+      - uses: actions/upload-artifact@v7
+        if: '!cancelled()'
+        with:
+          name: screenshots-linux-${{ matrix.arch }}
+          path: '*.png'
+          if-no-files-found: ignore
+
+  macos:
+    needs: data
+    strategy:
+      fail-fast: false
+      matrix:
+        # One .dmg for Apple Silicon and one for Intel, each built and tried on its own kind of Mac.
+        runner: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: database
+          path: data/out
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+          cache-on-failure: true
+      - run: npm ci
+      # "-" signs without an Apple account; Apple Silicon refuses to run unsigned apps.
+      - run: npm run tauri -- build --ci --bundles app,dmg
+        env:
+          APPLE_SIGNING_IDENTITY: '-'
+      - run: mkdir out && cp src-tauri/target/release/bundle/dmg/*.dmg out/
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package-${{ matrix.runner }}
+          path: out/*
+          if-no-files-found: error
+      - run: bash qa/macos_smoke.sh out/*.dmg "$(uname -m)"
+      - uses: actions/upload-artifact@v7
+        if: '!cancelled()'
+        with:
+          name: screenshots-${{ matrix.runner }}
+          path: '*.png'
+          if-no-files-found: ignore
+
+  # The phone packages, and a debug build for the emulator test, which needs an open WebView.
+  android:
+    needs: data
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [package, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      BUILD_TOOLS: 37.0.0
+      NDK: 29.0.14206865
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: database
+          path: data/out
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+          cache-dependency-path: src-tauri/Cargo.lock
+      - uses: android-actions/setup-android@v4.0.4
+        with:
+          packages: ''
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+          key: ${{ matrix.kind }}
+          cache-on-failure: true
+      - name: Install Android SDK and NDK
+        run: |
+          sdkmanager 'platforms;android-37.0' "build-tools;$BUILD_TOOLS" "ndk;$NDK"
+          echo "NDK_HOME=$ANDROID_HOME/ndk/$NDK" >> "$GITHUB_ENV"
+      - run: npm ci
+      # The Android project holds nothing hand-written, so it is generated here instead of committed.
+      - run: sh scripts/android-init.sh
+
+      - name: Build the packages
+        if: matrix.kind == 'package'
+        run: |
+          build() { npm run tauri -- android build --apk --aab --target aarch64 armv7 --ci; }
+          build || { sleep 90; build; } # Maven sometimes answers "Too Many Requests"
+      - name: Collect and check the packages
+        if: matrix.kind == 'package'
+        run: |
+          mkdir out
+          version=$(jq -r .version src-tauri/tauri.conf.json)
+          outputs=src-tauri/gen/android/app/build/outputs
+          cp "$(find $outputs/apk -name '*release*.apk')" "out/hadith-bangla-$version.apk"
+          cp "$(find $outputs/bundle -name '*.aab')" "out/hadith-bangla-$version.aab"
+          tools="$ANDROID_HOME/build-tools/$BUILD_TOOLS"
+          "$tools/zipalign" -c -P 16 4 out/*.apk
+          "$tools/aapt2" dump badging out/*.apk > badging.txt
+          grep -E "^package|^uses-permission|^targetSdk|^native-code|^application-label:" badging.txt
+          grep -q "^package: name='app.sayed.hadith'" badging.txt
+          target=$(sed -n "s/^targetSdkVersion:'\(.*\)'/\1/p" badging.txt)
+          [ "$target" -ge 36 ] # Google Play minimum since August 2026
+          unzip -l out/*.apk | grep 'assets/hadith.dat'
+      - name: Check 16 KB alignment, which Google Play requires
+        if: matrix.kind == 'package'
+        run: |
+          readelf="$NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf"
+          unzip -q out/*.aab 'base/lib/*' -d aab
+          ls aab/base/lib/armeabi-v7a/*.so
+          for library in aab/base/lib/arm64-v8a/*.so; do
+            for alignment in $("$readelf" -lW "$library" | awk '$1 == "LOAD" { print $NF }'); do
+              (( alignment >= 0x4000 )) || { echo "$library is aligned to $alignment"; exit 1; }
+            done
+          done
+      # The same key signs the APK here and, inside Play, the store version, so people can switch between them.
+      - name: Sign
+        if: matrix.kind == 'package'
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          umask 077
+          key="$RUNNER_TEMP/release.jks"
+          trap 'rm -f "$key"' EXIT
+          tools="$ANDROID_HOME/build-tools/$BUILD_TOOLS"
+          if [ -z "$KEYSTORE" ]; then
+            [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || { echo "::error::Android signing secrets are missing"; exit 1; }
+            echo "::warning::No signing secrets: the APK gets a throwaway key, only for trying it. The real app cannot update it."
+            rm out/*.aab
+            mv out/*.apk "out/TEST-ONLY-$(basename out/*.apk)"
+            export PASSWORD=throwaway ALIAS=test
+            keytool -genkeypair -keystore "$key" -storepass "$PASSWORD" -alias "$ALIAS" -keyalg RSA -keysize 2048 -validity 90 -dname CN=test
+          else
+            printf '%s' "$KEYSTORE" | base64 --decode > "$key"
+            jarsigner -keystore "$key" -storepass:env PASSWORD -keypass:env PASSWORD out/*.aab "$ALIAS"
+            jarsigner -verify out/*.aab | grep 'jar verified'
+          fi
+          "$tools/apksigner" sign --ks "$key" --ks-key-alias "$ALIAS" \
+            --ks-pass env:PASSWORD --key-pass env:PASSWORD --alignment-preserved true out/*.apk
+          "$tools/apksigner" verify --print-certs out/*.apk
+      - uses: actions/upload-artifact@v7
+        if: matrix.kind == 'package'
+        with:
+          name: package-android
+          path: |
+            out/*.apk
+            out/*.aab
+          if-no-files-found: error
+
+      - name: Build for the emulator
+        if: matrix.kind == 'test'
+        run: |
+          build() { npm run tauri -- android build --debug --apk --target x86_64 --ci; }
+          build || { sleep 90; build; }
+          cp "$(find src-tauri/gen/android/app/build/outputs/apk -name '*debug*.apk')" test.apk
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        if: matrix.kind == 'test'
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disk-size: 4G
+          script: node qa/android_smoke.mjs test.apk screenshots || (adb logcat -d | grep -iE 'panic|fatal|F DEBUG|console|rust' | tail -60; exit 1)
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && matrix.kind == 'test' }}
+        with:
+          name: screenshots-android
+          path: screenshots
+          if-no-files-found: ignore
+
+  publish:
+    if: github.event_name == 'push'
+    needs: [windows, linux-test, macos, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: package-*
+          path: files
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd files
+          ls -l
+          [ "$(ls | wc -l)" = 12 ] # 2 Windows, 6 Linux, 2 macOS, 2 Android
+          # GitHub replaces spaces in file names, which would not match the checksum list.
+          for file in *' '*; do mv "$file" "${file// /-}"; done
+          sha256sum * > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" * -R "$GITHUB_REPOSITORY" --verify-tag --generate-notes --draft

@@ -1,15 +1,5 @@
-# .cargo/config.toml
-
-[build]
-# Forces cargo to use your installed sccache binary wrapper
-rustc-wrapper = "sccache"
-
+# +crt-static: the app does not need the Visual C++ Redistributable.
+# rust-lld ships with Rust and links faster than link.exe.
 [target.x86_64-pc-windows-msvc]
-# 1. +crt-static: Statically links the Microsoft C Runtime (LIBCMT)
-# 2. -fuse-ld=lld: Replaces standard MSVC linker with LLVM's lightning-fast LLD linker
-# 3. /INCREMENTAL: Enables fast incremental linking for Windows
-rustflags = [
-    "-C", "target-feature=+crt-static",
-    "-C", "link-arg=-fuse-ld=lld",
-    "-C", "link-arg=/INCREMENTAL"
-]
+rustflags = ["-C", "target-feature=+crt-static"]
+linker = "rust-lld.exe"

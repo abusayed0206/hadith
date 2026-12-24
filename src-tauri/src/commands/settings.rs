@@ -1,6 +1,6 @@
-use tauri::State;
-use crate::state::settings::{AppSettings, AppState, save_settings};
 use crate::error::AppError;
+use crate::state::settings::{save_settings, AppSettings, AppState};
+use tauri::State;
 
 #[tauri::command]
 pub fn get_settings(state: State<AppState>) -> AppSettings {

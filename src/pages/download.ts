@@ -51,14 +51,16 @@ export async function renderDownload(container: HTMLElement) {
       statusDiv.innerHTML = `<span style="color: var(--color-text-muted);">${s.loading}</span>`;
     }
     try {
-      await invoke<string>("download_database");
+      const saved = await invoke<boolean>("download_database");
       if (statusDiv) {
-        statusDiv.innerHTML = `<span style="color: var(--color-success); font-weight: bold;">${s.downloadSuccess}</span>`;
+        statusDiv.innerHTML = saved
+          ? `<span style="color: var(--color-success); font-weight: bold;">${s.downloadSuccess}</span>`
+          : s.downloadCancelled;
       }
-    } catch (err: any) {
+    } catch (err) {
+      console.error(err);
       if (statusDiv) {
-        const msg = String(err).includes("cancelled") ? s.downloadCancelled : s.downloadError;
-        statusDiv.innerHTML = `<span style="color: var(--color-error);">${msg}</span>`;
+        statusDiv.innerHTML = `<span style="color: var(--color-error);">${s.downloadError}</span>`;
       }
     } finally {
       if (downloadBtn) downloadBtn.disabled = false;

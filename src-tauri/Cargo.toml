@@ -1,15 +1,14 @@
 [package]
 name = "hadith-bangla"
-version = "0.1.0"
-description = "A Tauri App"
-authors = ["you"]
+version = "0.2.0"
+description = "Offline hadith reader in Bangla, Arabic and English"
+authors = ["Abu Sayed"]
 edition = "2021"
 
 [lib]
 name = "hadith_bangla_lib"
-# Use 'rlib' for ultra-fast local dev checking. 
-# Use 'staticlib' to generate the static library artifact for Windows linking.
-crate-type = ["rlib", "staticlib"]
+# cdylib is what Android loads
+crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
@@ -18,14 +17,15 @@ tauri-build = { version = "2", features = [] }
 tauri = { version = "2", features = [] }
 tauri-plugin-opener = "2"
 tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-rusqlite = { version = "0.31", features = ["bundled", "functions"] }
+rusqlite = { version = "0.31", features = ["bundled", "functions", "serde_json"] }
 r2d2 = "0.8"
 r2d2_sqlite = "0.24"
 flate2 = "1"
-tokio = { version = "1", features = ["rt-multi-thread", "sync"] }
 thiserror = "1"
+unicode-normalization = "0.1"
 
 # -----------------------------------------------------------------------------
 # DEV PROFILE: Optimized for maximum iteration speed

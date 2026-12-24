@@ -1,122 +1,154 @@
-use tauri::State;
+use crate::db::keys::query_key;
+use crate::db::models::{load_all, Hadith};
 use crate::db::pool::DbPool;
-use crate::db::models::SearchResult;
 use crate::error::AppError;
+use rusqlite::{types::Value, Connection};
+use tauri::State;
 
-#[derive(serde::Deserialize, Clone)]
-pub struct AdvancedSearchParams {
-    pub query:    Option<String>,
-    pub book_id:  Option<i64>,
-    pub narrator: Option<String>,
-    pub status:   Option<String>,
-    pub chapter:  Option<String>,
-    pub limit:    Option<i64>,
-    pub offset:   Option<i64>,
+#[derive(serde::Deserialize, Default)]
+#[serde(default)]
+pub struct SearchParams {
+    pub query: String,
+    pub book_id: String,
+    pub narrator: String,
+    pub grade: String,
+    pub chapter: String,
+    pub limit: u32,
+    pub offset: u32,
 }
 
-fn build_fts_match_expr(user_query: &str) -> String {
-    if user_query.trim().is_empty() {
-        return "".to_string();
-    }
-    user_query
+/// Every word must be there; its ending may differ. None: nothing to search for.
+fn match_expression(query: &str) -> Option<String> {
+    let words: Vec<_> = query_key(query)
         .split_whitespace()
-        .map(|term| {
-            let escaped = term.replace("\"", "\"\"");
-            format!("\"{}\"", escaped)
-        })
-        .collect::<Vec<_>>()
-        .join(" ")
+        .filter(|word| word.chars().any(char::is_alphanumeric))
+        .map(|word| format!("\"{}\"*", word.replace('"', "\"\"")))
+        .collect();
+    (!words.is_empty()).then(|| words.join(" "))
 }
 
-/// Full-text + metadata search — always uses bangla_source1_if (only source after redesign).
-/// The `bangla_source` argument is accepted for IPC compatibility but ignored.
 #[tauri::command]
-pub fn search_hadiths(
-    pool: State<DbPool>,
-    params: AdvancedSearchParams,
-    _bangla_source: serde_json::Value,
-) -> Result<Vec<SearchResult>, AppError> {
-    let conn = pool.get()?;
-    let q = params.query.unwrap_or_default();
-    let match_expr = build_fts_match_expr(&q);
+pub fn search_hadiths(pool: State<DbPool>, params: SearchParams) -> Result<Vec<Hadith>, AppError> {
+    search(&*pool.get()?, params)
+}
 
+fn search(conn: &Connection, params: SearchParams) -> Result<Vec<Hadith>, AppError> {
     let mut sql = String::from(
-        "SELECT h.book_id, h.hadith_id, h.arabic_text, h.english_text, b.bangla_text, \
-         b.chapter_bn, b.chapter_ar, b.chapter_en, b.status_bn, b.narrator_bn, b.note \
-         FROM hadiths h \
-         LEFT JOIN bangla_source1_if b ON h.book_id = b.book_id AND h.hadith_id = b.hadith_id"
+        "SELECT h.rowid FROM hadiths h
+         LEFT JOIN islamic_foundation f ON f.hadith = h.rowid
+         LEFT JOIN chapters c ON c.book_id = h.book_id AND c.number = h.chapter",
     );
-
-    // Only join FTS table when there's a text query
-    if !match_expr.is_empty() {
-        sql.push_str(" JOIN hadiths_search s ON h.rowid = s.rowid");
+    let mut conditions = Vec::new();
+    let mut values = Vec::new();
+    let mut order = "h.rowid";
+    if let Some(words) = match_expression(&params.query) {
+        sql.push_str(" JOIN search s ON s.rowid = h.rowid");
+        conditions.push("search MATCH ?");
+        values.push(Value::Text(words));
+        order = "s.rank";
     }
-
-    let mut conditions: Vec<String> = Vec::new();
-    let mut sql_params: Vec<rusqlite::types::Value> = Vec::new();
-
-    if !match_expr.is_empty() {
-        conditions.push("s.hadiths_search MATCH ?".to_string());
-        sql_params.push(rusqlite::types::Value::Text(match_expr));
+    if !params.book_id.is_empty() {
+        conditions.push("h.book_id = ?");
+        values.push(Value::Text(params.book_id));
     }
-
-    if let Some(book_id) = params.book_id {
-        conditions.push("h.book_id = ?".to_string());
-        sql_params.push(rusqlite::types::Value::Integer(book_id));
-    }
-
-    if let Some(narrator) = params.narrator {
-        if !narrator.trim().is_empty() {
-            conditions.push("b.narrator_bn LIKE ?".to_string());
-            sql_params.push(rusqlite::types::Value::Text(format!("%{}%", narrator)));
+    for (filter, condition) in [
+        (&params.narrator, "instr(bangla_key(f.narrator), ?) > 0"),
+        (
+            &params.grade,
+            "instr(bangla_key(coalesce(h.bangla_grade, '') || ' ' || coalesce(f.grade, '')), ?) > 0",
+        ),
+        (
+            &params.chapter,
+            "instr(bangla_key(coalesce(c.name_bn, '') || ' ' || coalesce(c.name_en, '')), ?) > 0",
+        ),
+    ] {
+        if !filter.trim().is_empty() {
+            conditions.push(condition);
+            values.push(Value::Text(query_key(filter)));
         }
     }
-
-    if let Some(status) = params.status {
-        if !status.trim().is_empty() {
-            conditions.push("b.status_bn LIKE ?".to_string());
-            sql_params.push(rusqlite::types::Value::Text(format!("%{}%", status)));
-        }
+    if conditions.is_empty() {
+        return Ok(Vec::new());
     }
+    sql.push_str(&format!(
+        " WHERE {} ORDER BY {order} LIMIT ? OFFSET ?",
+        conditions.join(" AND ")
+    ));
+    values.push(Value::Integer(params.limit.min(100).into()));
+    values.push(Value::Integer(params.offset.into()));
+    load_all(conn, &sql, rusqlite::params_from_iter(values))
+}
 
-    if let Some(chapter) = params.chapter {
-        if !chapter.trim().is_empty() {
-            conditions.push("b.chapter_bn LIKE ?".to_string());
-            sql_params.push(rusqlite::types::Value::Text(format!("%{}%", chapter)));
-        }
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::db_setup::tests::pool;
+
+    fn found(params: SearchParams) -> Vec<Hadith> {
+        search(
+            &pool().get().unwrap(),
+            SearchParams {
+                limit: 50,
+                ..params
+            },
+        )
+        .unwrap()
     }
-
-    if !conditions.is_empty() {
-        sql.push_str(" WHERE ");
-        sql.push_str(&conditions.join(" AND "));
-    }
-
-    if conditions.iter().any(|c| c.contains("MATCH")) {
-        sql.push_str(" ORDER BY s.rank");
-    } else {
-        sql.push_str(" ORDER BY h.book_id, h.hadith_id");
-    }
-
-    sql.push_str(" LIMIT ? OFFSET ?");
-    sql_params.push(rusqlite::types::Value::Integer(params.limit.unwrap_or(20)));
-    sql_params.push(rusqlite::types::Value::Integer(params.offset.unwrap_or(0)));
-
-    let mut stmt = conn.prepare(&sql)?;
-    let rows = stmt.query_map(rusqlite::params_from_iter(sql_params), |row| {
-        Ok(SearchResult {
-            book_id:      row.get(0)?,
-            hadith_id:    row.get(1)?,
-            arabic_text:  row.get(2)?,
-            english_text: row.get(3)?,
-            bangla_text:  row.get(4)?,
-            chapter_bn:   row.get(5)?,
-            chapter_ar:   row.get(6)?,
-            chapter_en:   row.get(7)?,
-            status_bn:    row.get(8)?,
-            narrator_bn:  row.get(9)?,
-            note:         row.get(10)?,
+    fn words(query: &str) -> Vec<Hadith> {
+        found(SearchParams {
+            query: query.into(),
+            ..Default::default()
         })
-    })?;
+    }
 
-    rows.collect::<Result<Vec<_>, _>>().map_err(AppError::from)
+    #[test]
+    fn searches_three_languages() {
+        for query in ["রোযা", "যাকাত", "Fasting", "الصَّلَاة", "رمضان"]
+        {
+            assert_eq!(words(query).len(), 50, "{query}");
+        }
+        assert!(words("intentions reward emigrated")
+            .iter()
+            .any(|h| h.id == "bukhari-1"));
+    }
+
+    #[test]
+    fn any_input_is_safe() {
+        for query in [
+            "",
+            "  ",
+            "\"",
+            "!!",
+            "* OR",
+            "a\"b",
+            "NEAR(",
+            "bangla:x",
+            "'; DROP TABLE hadiths",
+        ] {
+            words(query);
+        }
+        assert!(words("!!").is_empty());
+    }
+
+    #[test]
+    fn filters_narrow_the_result() {
+        let muslim = found(SearchParams {
+            query: "fasting".into(),
+            book_id: "muslim".into(),
+            ..Default::default()
+        });
+        assert!(!muslim.is_empty() && muslim.iter().all(|h| h.book_id == "muslim"));
+        let narrator = found(SearchParams {
+            narrator: "হুরায়রা".into(),
+            ..Default::default()
+        });
+        assert_eq!(narrator.len(), 50);
+        let chapter = found(SearchParams {
+            chapter: "Belief".into(),
+            ..Default::default()
+        });
+        assert!(chapter
+            .iter()
+            .all(|h| h.chapter_en.as_ref().unwrap().contains("Belief")));
+    }
 }

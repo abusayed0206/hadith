@@ -1,29 +1,21 @@
 import { t } from "../i18n";
 import { appStore } from "../state/store";
 
-export function renderAck(container: HTMLElement) {
-  const state = appStore.get();
-  const s = t(state.ui_language);
+const repositories = ["fawazahmed0/hadith-api", "AhmedBaset/hadith-json", "mhashim6/Open-Hadith-Data"];
 
+export function renderAck(container: HTMLElement) {
+  const s = t(appStore.get().ui_language);
+  const card = (title: string, text: string) =>
+    `<div class="ack-card"><h3 class="ack-card-title">${title}</h3><p class="ack-card-desc">${text}</p></div>`;
   container.innerHTML = `
-    <div class="container" style="padding-top: var(--space-8); padding-bottom: var(--space-12);">
+    <div class="container page">
       <div class="page-container">
-        <div class="page-header">
-          <h1 class="page-title font-bengali">${s.ackTitle}</h1>
-          <p class="page-subtitle">${s.ackSubtitle}</p>
-        </div>
+        <div class="page-header"><h1 class="page-title">${s.ackTitle}</h1></div>
         <div class="content-box glass">
-          <p class="font-bengali" style="margin-bottom: var(--space-6); color: var(--color-text-muted); font-size: 1rem; line-height: 1.7;">${s.ackIntro}</p>
-          <div class="ack-card">
-            <h3 class="ack-card-title font-bengali">${s.ackIf}</h3>
-            <p class="ack-card-desc font-bengali">${s.ackIfDesc}</p>
-          </div>
-          <div class="ack-card">
-            <h3 class="ack-card-title font-bengali">${s.ackTech}</h3>
-            <p class="ack-card-desc font-bengali">${s.ackTechDesc}</p>
-          </div>
+          ${card(s.ackIf, s.ackIfDesc)}
+          ${card("GitHub", repositories.map(r => `<a href="https://github.com/${r}" target="_blank">${r}</a>`).join("<br />"))}
+          ${card(s.aboutData, `${s.aboutDataDesc} <a href="https://hadith.sayed.app/data" target="_blank">hadith.sayed.app/data</a>`)}
         </div>
       </div>
-    </div>
-  `;
+    </div>`;
 }

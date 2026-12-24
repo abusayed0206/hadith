@@ -1,185 +1,101 @@
-import { HadithDetail, BanglaIslamicFoundation } from "../api/hadith";
-import { getBookName } from "../api/catalog";
+import type { Hadith } from "../api/hadith";
+import { getBookName, hadithAddress, hadithLabel } from "../api/catalog";
 import { appStore } from "../state/store";
-import { t, formatNumber, UILang } from "../i18n";
+import { t, formatNumber } from "../i18n";
 
-function renderContentLanguageFallback(msg: string): string {
-  return `
-    <div style="margin-top: var(--space-4); padding: var(--space-4); border: 1px dashed var(--color-border-gold); border-radius: var(--radius-sm); text-align: center;">
-      <p style="color: var(--color-text-muted); font-size: 0.9rem;">${msg}</p>
-    </div>
-  `;
-}
+export const esc = (text: string) =>
+  text.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
-function renderArabicBlock(arabic_text: string | null | undefined, uiLang: UILang): string {
-  if (!arabic_text) return "";
-  return `
-    <div style="position: relative; margin-bottom: var(--space-4);">
-      <button class="copy-btn" data-copy-text="${arabic_text.replace(/"/g, '&quot;')}" style="position: absolute; top: 0; right: 0; background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 4px 8px; cursor: pointer; color: var(--color-text-muted); font-size: 0.75rem; display: flex; align-items: center; gap: 4px; transition: all 0.2s;" onmouseover="this.style.borderColor='var(--color-gold)'; this.style.color='var(--color-gold)';" onmouseout="this.style.borderColor='var(--color-border)'; this.style.color='var(--color-text-muted)';">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-        <span class="copy-label">${t(uiLang).copyBtn}</span>
-      </button>
-      <p class="font-arabic" style="font-size: 1.5rem; text-align: right; line-height: 2.4; color: var(--color-text); margin-bottom: var(--space-4); padding-top: 28px;">${arabic_text}</p>
-    </div>
-  `;
-}
+/** One hadith. `full` adds what only its own page shows: chapter, second translation, related hadiths. */
+export function renderHadith(h: Hadith, full: boolean): string {
+  const { ui_language: lang, content_languages: shown } = appStore.get();
+  const s = t(lang);
+  const second = h.islamic_foundation;
+  const bangla = h.bangla ?? second?.text;
+  const label = hadithLabel(h.id, lang);
+  const grades = [
+    ...h.grades.map(g => `${g.grade} (${g.scholar})`),
+    ...(h.bangla_grade ? [h.bangla_grade] : []),
+    ...(second?.grade && !h.bangla ? [second.grade] : []),
+  ].join(" · ");
 
-function renderIfBlock(
-  bi: BanglaIslamicFoundation,
-  s: ReturnType<typeof t>
-): string {
-  let content = "";
+  const notes = (layer: string) => h.notes.filter(n => n.layer === layer).map(n => lang === "Bn" ? n.bn : n.en);
+  const others = (layer: string) => (h.notes.find(n => n.layer === layer && n.other)?.other ?? "").split(", ").filter(Boolean);
+  const plainNotes = (layer: string) =>
+    notes(layer).map(n => n.replace("{other}", others(layer).map(id => hadithLabel(id, lang)).join(", ")));
+  const linkTo = (id: string) => `<a href="${esc(hadithAddress(id))}">${esc(hadithLabel(id, lang))}</a>`;
+  const noteHTML = (layer: string) =>
+    notes(layer).map(n => `<p class="hadith-note">${esc(n).replace("{other}", others(layer).map(linkTo).join(", "))}</p>`).join("");
 
-  // Chapter badge — always present in IF (all 3 languages)
-  if (bi.chapter_bn || bi.chapter_ar || bi.chapter_en) {
-    const chapterLabel = bi.chapter_bn ?? bi.chapter_en ?? bi.chapter_ar ?? "";
-    content += `
-      <div style="margin-bottom: var(--space-4); padding: var(--space-3) var(--space-4); background: var(--color-gold-dim); border-radius: var(--radius-sm);">
-        <span style="font-size: 0.72rem; color: var(--color-gold); font-weight: bold; text-transform: uppercase; letter-spacing: 1px;">${s.chapter}</span>
-        <p class="font-bengali-body" style="color: var(--color-text); margin-top: 4px; line-height: 1.5;">${chapterLabel}</p>
-      </div>
-    `;
+  // A copied text never travels without its source, grades and doubts.
+  const copy = (text: string, layer: string) => {
+    const all = [text, label, ...plainNotes(layer), grades && `${s.grade}: ${grades}`, h.link].filter(Boolean).join("\n\n");
+    return `<button class="copy-btn" data-copy="${esc(all)}">${s.copyBtn}</button>`;
+  };
+  const block = (text: string, layer: string, attributes: string) =>
+    `<div class="hadith-text">${copy(text, layer)}<p ${attributes}>${esc(text)}</p></div>`;
+
+  const parts: string[] = [];
+  if (full && h.chapter !== null) {
+    const name = lang === "Bn" ? h.chapter_bn : h.chapter_en;
+    parts.push(`<p class="hadith-chapter"><span>${s.chapter}</span> ${esc(name ?? "")}</p>`);
   }
-
-  // Narrator
-  if (bi.narrator_bn) {
-    content += `<p class="font-bengali-body" style="color: var(--color-text-muted); font-style: italic; margin-bottom: var(--space-3);">${bi.narrator_bn} ${s.narrator}:</p>`;
+  if (shown.includes("Ar")) {
+    parts.push((h.arabic ? block(h.arabic, "arabic", 'lang="ar" class="font-arabic hadith-arabic"') : "") + noteHTML("arabic"));
   }
-
-  // Bangla text
-  if (bi.bangla_text) {
-    content += `
-      <div style="position: relative;">
-        <button class="copy-btn" data-copy-text="${bi.bangla_text.replace(/"/g, '&quot;')}" style="position: absolute; top: -4px; right: 0; background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 4px 8px; cursor: pointer; color: var(--color-text-muted); font-size: 0.75rem; display: flex; align-items: center; gap: 4px; transition: all 0.2s;" onmouseover="this.style.borderColor='var(--color-gold)'; this.style.color='var(--color-gold)';" onmouseout="this.style.borderColor='var(--color-border)'; this.style.color='var(--color-text-muted)';">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-label">${s.copyBtn}</span>
-        </button>
-        <p class="font-bengali-body" style="font-size: 1.1rem; line-height: 2.1; color: var(--color-text); margin-bottom: var(--space-4); padding-top: 24px;">${bi.bangla_text}</p>
-      </div>
-    `;
-  } else {
-    content += renderContentLanguageFallback(s.noBangla);
+  if (bangla) parts.push(block(bangla, "bangla", 'lang="bn" class="hadith-bangla"') + noteHTML("bangla"));
+  // Without Bangla the English is always shown, whatever the reader chose.
+  if (shown.includes("En") || !bangla) {
+    parts.push((bangla ? "" : noteHTML("bangla"))
+      + (h.english ? block(h.english, "english", 'lang="en" class="hadith-english"') : "") + noteHTML("english"));
   }
-
-  // Note
-  if (bi.note) {
-    content += `
-      <div style="margin-top: var(--space-4); padding: var(--space-4); background: rgba(201,162,39,0.08); border-left: 3px solid var(--color-gold); border-radius: 0 var(--radius-sm) var(--radius-sm) 0;">
-        <strong style="color: var(--color-gold); font-size: 0.82rem;">${s.note}:</strong>
-        <p class="font-bengali-body" style="color: var(--color-text-muted); margin-top: 4px;">${bi.note}</p>
-      </div>
-    `;
-  }
-
-  return content;
-}
-
-function renderEnglishBlock(
-  core: { english_text?: string | null; english_narrator?: string | null },
-  noEnglishMsg: string,
-  copyLabel: string
-): string {
-  if (!core.english_text) return renderContentLanguageFallback(noEnglishMsg);
-  let content = "";
-  if (core.english_narrator) {
-    content += `<p style="color: var(--color-text-muted); font-style: italic; margin-bottom: var(--space-3); font-size: 0.95rem;">Narrated by <strong>${core.english_narrator}</strong>:</p>`;
-  }
-  content += `
-    <div style="position: relative;">
-      <button class="copy-btn" data-copy-text="${core.english_text.replace(/"/g, '&quot;')}" style="position: absolute; top: -4px; right: 0; background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 4px 8px; cursor: pointer; color: var(--color-text-muted); font-size: 0.75rem; display: flex; align-items: center; gap: 4px; transition: all 0.2s;" onmouseover="this.style.borderColor='var(--color-gold)'; this.style.color='var(--color-gold)';" onmouseout="this.style.borderColor='var(--color-border)'; this.style.color='var(--color-text-muted)';">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-        <span class="copy-label">${copyLabel}</span>
-      </button>
-      <p style="font-size: 1.05rem; line-height: 1.9; color: var(--color-text); padding-top: 24px;">${core.english_text}</p>
-    </div>
-  `;
-  return content;
-}
-
-function sectionDivider(label: string): string {
-  return `
-    <div style="margin-bottom: var(--space-4); display: flex; align-items: center; gap: var(--space-3);">
-      <div style="height: 1px; flex: 1; background: var(--color-border);"></div>
-      <span style="font-size: 0.72rem; color: var(--color-text-dimmed); text-transform: uppercase; letter-spacing: 1px;">${label}</span>
-      <div style="height: 1px; flex: 1; background: var(--color-border);"></div>
-    </div>
-  `;
-}
-
-export function renderHadithDetailHTML(detail: HadithDetail): string {
-  const state = appStore.get();
-  const s = t(state.ui_language);
-  const showAr = state.content_languages.includes("Ar");
-  const showBn = state.content_languages.includes("Bn");
-  const showEn = state.content_languages.includes("En");
-  const { core, bangla_if } = detail;
-
-  let html = `
-    <div class="glass-strong" style="border-radius: var(--radius); border: 1px solid var(--color-border); overflow: hidden; margin-bottom: var(--space-6);">
-      <div style="background: var(--color-surface-2); padding: var(--space-4) var(--space-6); display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--color-border);">
-        <span style="font-size: 0.78rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 1px;">${getBookName(core.book_id, state.ui_language)}</span>
-        <div style="display: flex; gap: var(--space-2); align-items: center;">
-          ${bangla_if?.status_bn ? `<span style="display: inline-block; background: var(--color-green-dim); color: var(--color-green-light); font-size: 0.72rem; padding: 2px 10px; border-radius: var(--radius-full); font-weight: bold;">${bangla_if.status_bn}</span>` : ""}
-          <span style="font-size: 0.88rem; font-weight: bold; color: var(--color-gold); background: var(--color-gold-dim); padding: 4px 16px; border-radius: var(--radius-full);">${s.hadith} ${formatNumber(core.hadith_id, state.ui_language)}</span>
-        </div>
-      </div>
-      <div style="padding: var(--space-8);">
-  `;
-
-  const sections: string[] = [];
-
-  // Bangla (Islamic Foundation only) - always first
-  if (showBn) {
-    let bnContent: string;
-    if (bangla_if) {
-      bnContent = renderIfBlock(bangla_if, s);
-    } else {
-      bnContent = renderContentLanguageFallback(s.noBangla);
+  if (grades) parts.push(`<p class="hadith-more"><strong>${s.grade}:</strong> ${esc(grades)}</p>`);
+  if (full && second) {
+    const note = second.note?.replace(/<br\s*\/?>/g, "");
+    const rows = [
+      second.heading && `<p>${esc(second.heading)}</p>`,
+      second.narrator && `<p>${s.narrator}: ${esc(second.narrator)}</p>`,
+      h.bangla && second.text && `<p lang="bn" class="hadith-bangla">${esc(second.text)}</p>`,
+      h.bangla && second.grade && `<p><strong>${s.grade}:</strong> ${esc(second.grade)}</p>`,
+      note && `<p><strong>${s.note}:</strong> ${esc(note)}</p>`,
+    ].filter(Boolean).join("");
+    if (rows) {
+      parts.push(`<details class="hadith-second" open>
+        <summary>${s.secondTranslation} (${s.number} ${formatNumber(second.number, lang)})</summary>${rows}</details>`);
     }
-
-    sections.push(showAr
-      ? `<div>${sectionDivider(s.banglaLabel)}${bnContent}</div>`
-      : bnContent
-    );
   }
-
-  // Arabic - after Bangla
-  if (showAr || (!showAr && !showBn && !showEn)) {
-    sections.push(renderArabicBlock(core.arabic_text, state.ui_language));
+  if (full && h.related.length) {
+    parts.push(`<p class="hadith-more"><strong>${s.related}:</strong> ${h.related.map(linkTo).join(", ")}</p>`);
   }
+  if (full) parts.push(`<button class="copy-btn copy-link" data-copy="${esc(h.link)}">${s.copyLink}</button>`);
 
-  // ── English ───────────────────────────────────────────────────────────────
-  if (showEn) {
-    const enContent = renderEnglishBlock(core, s.noEnglish, s.copyBtn);
-    sections.push((showAr || showBn)
-      ? `<div>${sectionDivider(s.englishLabel)}${enContent}</div>`
-      : enContent
-    );
-  }
-
-  html += sections.join(`<div style="margin: var(--space-6) 0;"></div>`);
-  html += `</div></div>`;
-  return html;
+  const cited = h.cited_as ? `<span class="hadith-cited">${s.citedAs} ${formatNumber(h.cited_as.split(".")[0], lang)}</span>` : "";
+  return `
+    <article class="glass-strong hadith ${full ? "" : "card-hover"}" data-hadith="${h.id}">
+      <header class="hadith-head">
+        <span>${esc(getBookName(h.book_id, lang))}</span>
+        ${cited}
+        <a class="hadith-number" href="${esc(hadithAddress(h.id))}">${s.hadith} ${formatNumber(h.number, lang)}</a>
+      </header>
+      ${parts.join("")}
+    </article>`;
 }
 
-export function attachCopyButtons(container: HTMLElement): void {
-  container.querySelectorAll<HTMLButtonElement>(".copy-btn").forEach(btn => {
-    btn.addEventListener("click", async (e) => {
-      e.stopPropagation();
-      const text = btn.getAttribute("data-copy-text");
-      if (!text) return;
-      try {
-        await navigator.clipboard.writeText(text);
-        const label = btn.querySelector(".copy-label");
-        if (label) {
-          const original = label.textContent;
-          const state = appStore.get();
-          label.textContent = t(state.ui_language).copied;
-          setTimeout(() => { if (label) label.textContent = original; }, 2000);
-        }
-      } catch (err) {
-        console.error("Copy failed:", err);
-      }
-    });
+/** Copy buttons, and cards in a list that open their hadith. Call once per container. */
+export function bindHadiths(container: HTMLElement): void {
+  container.addEventListener("click", async e => {
+    const target = e.target as HTMLElement;
+    const button = target.closest<HTMLElement>("[data-copy]");
+    if (button) {
+      const s = t(appStore.get().ui_language);
+      const before = button.textContent;
+      const ok = await navigator.clipboard.writeText(button.dataset.copy!).then(() => true, () => false);
+      button.textContent = ok ? s.copied : s.copyFailed;
+      setTimeout(() => { button.textContent = before; }, 2000);
+      return;
+    }
+    if (target.closest("a, button, summary") || getSelection()?.toString()) return;
+    const card = target.closest<HTMLElement>(".card-hover[data-hadith]");
+    if (card) location.hash = hadithAddress(card.dataset.hadith!);
   });
 }

@@ -1,76 +1,51 @@
 import { invoke } from "@tauri-apps/api/core";
-import type { SearchResult } from "./hadith";
+import { formatNumber, type UILang } from "../i18n";
+import type { Hadith } from "./hadith";
 
-export interface BookSummary {
-  id:             number;
-  title:          string;   // Bangla title
-  slug:           string;
-  name_en:        string;
-  name_ar:        string;
-  has_bangla_if:  boolean;  // always true after DB redesign
-  has_english:    boolean;
-}
-
-let booksCache: BookSummary[] | null = null;
-
-export async function listBooks(): Promise<BookSummary[]> {
-  if (booksCache) return booksCache;
-  booksCache = await invoke<BookSummary[]>("list_books");
-  return booksCache;
-}
-
-export function getBookName(bookId: number, uiLang: "En" | "Bn"): string {
-  if (!booksCache) return `${uiLang === "Bn" ? "বই" : "Book"} ${bookId}`;
-  const book = booksCache.find(b => b.id === bookId);
-  if (!book) return `${uiLang === "Bn" ? "বই" : "Book"} ${bookId}`;
-  return uiLang === "Bn" ? (book.title || book.name_en) : (book.name_en || book.title);
-}
-
-export async function getBookHadiths(
-  bookId: number,
-  banglaSource: string,
-  limit: number,
-  offset: number
-): Promise<SearchResult[]> {
-  return invoke<SearchResult[]>("get_book_hadiths", {
-    bookId,
-    banglaSource,
-    limit,
-    offset,
-  });
-}
-
-export interface ChapterIndex {
-  chapter_bn:   string | null;
-  chapter_ar:   string | null;
-  chapter_en:   string | null;
-  hadith_start: number;
-  hadith_end:   number;
+export interface Book {
+  id:           string;
+  name_bn:      string;
+  name_en:      string;
+  name_ar:      string;
   hadith_count: number;
 }
 
-export async function getBookChapters(bookId: number): Promise<ChapterIndex[]> {
-  return invoke<ChapterIndex[]>("get_book_chapters", { bookId });
+let books: Book[] = [];
+
+export async function listBooks(): Promise<Book[]> {
+  if (!books.length) books = await invoke<Book[]>("list_books");
+  return books;
 }
 
-export async function getChapterHadiths(
-  bookId: number,
-  chapterBn: string,
-  limit: number,
-  offset: number
-): Promise<SearchResult[]> {
-  return invoke<SearchResult[]>("get_chapter_hadiths", {
-    bookId,
-    chapterBn,
-    limit,
-    offset,
-  });
+export function getBookName(bookId: string, lang: UILang): string {
+  const book = books.find(b => b.id === bookId);
+  return (lang === "Bn" ? book?.name_bn : book?.name_en) ?? bookId;
 }
 
-export async function getDistinctStatuses(): Promise<string[]> {
-  return invoke<string[]>("get_distinct_statuses");
+/** "bukhari-52" as people write it */
+export function hadithLabel(id: string, lang: UILang): string {
+  const [book, number] = id.split("-");
+  return `${getBookName(book, lang)} ${formatNumber(number, lang)}`;
 }
 
-export async function getBookHadithIds(bookId: number): Promise<number[]> {
-  return invoke<number[]>("get_book_hadith_ids", { bookId });
+export function hadithAddress(id: string): string {
+  const [bookId, number] = id.split("-");
+  return `#/hadith?${new URLSearchParams({ bookId, number })}`;
 }
+
+export interface Chapter {
+  /** null: the book has no chapters */
+  number:       number | null;
+  name_bn:      string | null;
+  name_en:      string | null;
+  first:        string;
+  last:         string;
+  hadith_count: number;
+}
+
+export const getBookChapters = (bookId: string) => invoke<Chapter[]>("get_book_chapters", { bookId });
+
+export const getChapterHadiths = (bookId: string, chapter: number | null, limit: number, offset: number) =>
+  invoke<Hadith[]>("get_chapter_hadiths", { bookId, chapter, limit, offset });
+
+export const listGrades = () => invoke<string[]>("list_grades");

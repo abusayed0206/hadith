@@ -1,71 +1,52 @@
-import { invoke } from "@tauri-apps/api/core";
-import { appStore } from "../state/store";
+import { Channel, invoke } from "@tauri-apps/api/core";
 
-export interface SearchResult {
-  book_id:      number;
-  hadith_id:    number;
-  arabic_text:  string | null;
-  english_text: string | null;
-  bangla_text:  string | null;
-  chapter_bn:  string | null;
-  chapter_ar:  string | null;
-  chapter_en:  string | null;
-  status_bn:    string | null;
-  narrator_bn:  string | null;
-  note:         string | null;
+/** The second Bangla translation, with its own numbers */
+export interface IslamicFoundation {
+  number:   string;
+  /** null: the same text as Hadith.bangla */
+  text:     string | null;
+  heading:  string | null;
+  narrator: string | null;
+  grade:    string | null;
+  note:     string | null;
 }
 
-export interface HadithCore {
-  book_id:          number;
-  hadith_id:        number;
-  arabic_text:      string | null;
-  english_text:     string | null;
-  english_narrator: string | null;
+export interface Hadith {
+  id:           string;
+  book_id:      string;
+  number:       string;
+  cited_as:     string | null;
+  chapter:      number | null;
+  chapter_bn:   string | null;
+  chapter_en:   string | null;
+  arabic:       string | null;
+  english:      string | null;
+  bangla:       string | null;
+  bangla_grade: string | null;
+  islamic_foundation: IslamicFoundation | null;
+  grades:       { scholar: string; grade: string }[];
+  notes:        { layer: "arabic" | "english" | "bangla"; bn: string; en: string; other: string }[];
+  related:      string[];
+  link:         string;
 }
 
-/** Islamic Foundation translation + chapter metadata */
-export interface BanglaIslamicFoundation {
-  chapter_bn:  string | null;
-  chapter_ar:  string | null;
-  chapter_en:  string | null;
-  bangla_text: string | null;
-  narrator_bn: string | null;
-  status_bn:   string | null;
-  note:        string | null;
-}
-
-/** Full hadith detail — bangla_if is null when IF has no entry for this hadith */
-export interface HadithDetail {
-  core:      HadithCore;
-  bangla_if: BanglaIslamicFoundation | null;
-}
-
-export async function getHadithDetail(
-  bookId: number,
-  hadithId: number
-): Promise<HadithDetail> {
-  const state = appStore.get();
-  return invoke<HadithDetail>("get_hadith_detail", {
-    bookId,
-    hadithId,
-    banglaSource: state.bangla_source,
-  });
-}
-
-export interface AdvancedSearchParams {
+export interface SearchParams {
   query?:    string;
-  book_id?:  number;
+  book_id?:  string;
   narrator?: string;
-  status?:   string;
+  grade?:    string;
   chapter?:  string;
-  limit?:    number;
-  offset?:   number;
+  limit:     number;
+  offset:    number;
 }
 
-export async function searchHadiths(params: AdvancedSearchParams): Promise<SearchResult[]> {
-  const state = appStore.get();
-  return invoke<SearchResult[]>("search_hadiths", {
-    params,
-    banglaSource: state.bangla_source,
-  });
+/** Unpacks the database if needed. Must finish before any other database call. */
+export function prepareDatabase(onProgress: (percent: number) => void): Promise<void> {
+  const progress = new Channel<number>();
+  progress.onmessage = onProgress;
+  return invoke("prepare_database", { progress });
 }
+
+export const getHadith = (bookId: string, number: string) => invoke<Hadith>("get_hadith", { bookId, number });
+
+export const searchHadiths = (params: SearchParams) => invoke<Hadith[]>("search_hadiths", { params });

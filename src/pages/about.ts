@@ -15,7 +15,7 @@ export function renderAbout(container: HTMLElement) {
         <div class="content-box glass">
           <div style="display: flex; flex-direction: column; align-items: center; text-align: center;">
             <div style="width: 100px; height: 100px; border-radius: 50%; background: var(--color-gold-dim); display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-4); border: 2px solid var(--color-gold); overflow: hidden; box-shadow: var(--shadow-glow);">
-              <img src="/images/sayed.avif" alt="Sayed" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' viewBox=\\'0 0 24 24\\' fill=\\'none\\' stroke=\\'%23c9a227\\' stroke-width=\\'2\\'><path d=\\'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\\'/><circle cx=\\'12\\' cy=\\'7\\' r=\\'4\\'/></svg>'">
+              <img src="/images/sayed.avif" alt="Sayed" style="width: 100%; height: 100%; object-fit: cover;">
             </div>
             <h2 style="font-size: 1.15rem; font-weight: 700; color: var(--color-text);">${s.devName}</h2>
             <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: var(--space-6);">${s.devRole}</p>

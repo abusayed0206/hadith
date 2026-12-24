@@ -17,8 +17,6 @@ export function createStore<T>(initial: T) {
   };
 }
 
-/** After DB redesign, only IslamicFoundation is valid. Kept as a union for future extensibility. */
-export type BanglaSource = "IslamicFoundation";
 export type Language = "En" | "Bn";
 export type Theme = "Light" | "Dark";
 
@@ -26,12 +24,10 @@ export interface AppState {
   ui_language:       Language;
   content_languages: string[];
   theme:             Theme;
-  bangla_source:     BanglaSource;
 }
 
 export const appStore = createStore<AppState>({
   ui_language:       "Bn",
   content_languages: ["Ar", "Bn"],
   theme:             "Dark",
-  bangla_source:     "IslamicFoundation",
 });
