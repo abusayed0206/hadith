@@ -29,6 +29,15 @@ def quoted(text):
     return json.dumps(text, ensure_ascii=False)
 
 
+def bangla_number(value):
+    return (f"{value:,}" if isinstance(value, int) else value).translate(BANGLA_DIGITS)
+
+
+def both(bn, en):
+    """The same words in both languages. style.css shows the one the reader chose."""
+    return f'<span className="in-bangla">{bn}</span><span className="in-english">{en}</span>'
+
+
 def write(path, text):
     """Leaves an unchanged file alone, so that a running preview reloads only what is new."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -63,46 +72,51 @@ def main():
         book, number = key.split("-", 1)
         return f"{SHORT[book]} {number}"
 
-    def link(key):
-        return f"[{label(key)}](/{page_of[key]}#{key})"
+    def bangla_label(key):
+        book, number = key.split("-", 1)
+        return f"{TABS[book]} {bangla_number(number)}"
+
+    def link(key, words):
+        return f"[{words}](/{page_of[key]}#{key})"
 
     def hadith(key):
         book, number = key.split("-", 1)
         row = info[key]
-        out = [f"## {name[book]['name_bn']} {number.translate(BANGLA_DIGITS)} · {label(key)} {{#{key}}}"]
+        out = [f"## {name[book]['name_bn']} {bangla_number(number)} {{#{key}}}",
+               f'<div lang="en" className="hadith-ref">{label(key)}</div>']
         shown = notes(row, text)
+        has_bangla = key in bangla or key in second
+        # A lone translation is always shown, whichever language the reader chose.
+        only = " only" if has_bangla != (key in english) else ""
 
         def note(layer):
             for _, code, other in (x for x in shown if x[0] == layer):
-                other = ", ".join(map(link, other.split(", "))) if other else ""
-                out.append("<Note>\n" + "\n\n".join(messages[code][x].replace("{other}", other) for x in ("bn", "en")) + "\n</Note>")
+                others = other.split(", ") if other else []
+                linked = {"bn": ", ".join(link(k, bangla_label(k)) for k in others), "en": ", ".join(link(k, label(k)) for k in others)}
+                out.append(f'<Note className="about-{layer}{only}">\n' + both(*(messages[code][x].replace("{other}", linked[x]) for x in ("bn", "en"))) + "\n</Note>")
         if "cited_as" in row:
-            out.append(f"Also cited as {SHORT[book]} {row['cited_as'].split('.')[0]}.")
+            cited = row["cited_as"].split(".")[0]
+            out.append(f'<div className="hadith-more cited">{both(f"অন্য গণনায় {TABS[book]} {bangla_number(cited)}", f"Also cited as {SHORT[book]} {cited}")}</div>')
         if key in arabic:
             out.append(f'<div dir="rtl" lang="ar" className="hadith-arabic">{plain(arabic[key])}</div>')
         note("arabic")
-        if key in bangla or key in second:
-            out.append(f'<div lang="bn" className="hadith-bangla">{plain(without_number(bangla.get(key) or second[key]))}</div>')
+        if has_bangla:
+            out.append(f'<div lang="bn" className="hadith-bangla{only}">{plain(without_number(bangla.get(key) or second[key]))}</div>')
         note("bangla")
         if key in english:
-            out.append(f'<div lang="en" className="hadith-english">{plain(english[key])}</div>')
+            out.append(f'<div lang="en" className="hadith-english{only}">{plain(english[key])}</div>')
         note("english")
         if grades := row.get("grades"):
-            out.append("**Grades:** " + " · ".join(f"{plain(grade)} ({plain(scholar)})" for scholar, grade in grades))
+            out.append(f'<div className="hadith-more grades">{both("মান", "Grades")}: ' + " · ".join(f"{plain(grade)} ({plain(scholar)})" for scholar, grade in grades) + "</div>")
         if related := row.get("related"):
-            out.append("**Related:** " + ", ".join(map(link, related)))
+            out.append(both("সম্পর্কিত", "Related") + ": " + ", ".join(link(k, both(bangla_label(k), label(k))) for k in related))
         return "\n\n".join(out)
-
-    def title(book, chapter):
-        if chapter is None:
-            return name[book]["name_en"]
-        return f"{names[book, chapter]['name_bn']} · {names[book, chapter]['name_en'].strip()}"
 
     def short(book, chapter):
         return number(chapter) + names[book, chapter]["name_bn"]
 
     def number(chapter):
-        return f"{chapter}. " if chapter else ""  # an introduction, or a chapter the source does not number
+        return f"{bangla_number(str(chapter))}. " if chapter else ""  # an introduction, or a chapter the source does not number
 
     # 2. Write them, after removing pages that no longer exist
     wanted = {f"{path}.mdx" for path, *_ in pages} | {f"{b['id']}/index.mdx" for b in books}
@@ -112,18 +126,20 @@ def main():
                 file.unlink()
     groups = defaultdict(list)
     for path, book, chapter, n, count, keys in pages:
-        numbers = f"{keys[0].split('-', 1)[1]} to {keys[-1].split('-', 1)[1]}"
-        part = f", part {n}" if count > 1 else ""
-        head = f"{title(book, chapter)}{part}"
-        about = f"{name[book]['name_en']} ({name[book]['name_bn']}), hadiths {numbers}, in Arabic, Bangla and English."
-        side = f"{n}. {numbers}" if chapter is None else short(book, chapter) if count == 1 else f"Part {n}: {numbers}"
+        first, last = (keys[x].split("-", 1)[1] for x in (0, -1))
+        numbers = f"{bangla_number(first)}–{bangla_number(last)}"
+        # Bangla leads; the English name is the line below it.
+        head = (name[book] if chapter is None else names[book, chapter])["name_bn"] + (f", অংশ {bangla_number(n)}" if count > 1 else "")
+        english_name = "" if chapter is None else names[book, chapter]["name_en"].strip() + ". "
+        about = f"{english_name}{name[book]['name_en']}, hadiths {first} to {last}."
+        side = short(book, chapter) if count == 1 and chapter is not None else f"হাদিস {numbers}"
         write(SITE / f"{path}.mdx", f"---\ntitle: {quoted(head)}\nsidebarTitle: {quoted(side)}\ndescription: {quoted(about)}\n---\n\n"
               + "\n\n".join(map(hadith, keys)) + "\n")
         groups[book, chapter].append(path)
 
     # 3. One page per book, the navigation, and the two general pages
     count = Counter(k.split("-")[0] for k in info)
-    tabs = [{"tab": "Home", "pages": ["index", "data"]}]
+    tabs = [{"tab": "হোম", "pages": ["index", "data"]}]
     for b in books:
         own, rows = [], []
         for (book, chapter), paths in groups.items():
@@ -134,31 +150,32 @@ def main():
             else:
                 own.append({"group": short(book, chapter), "pages": paths})
             if chapter is None:
-                rows += [f"| [Part {n}](/{p}) | {sum(x == p for x in page_of.values())} |" for n, p in enumerate(paths, 1)]
+                rows += [f"| [অংশ {bangla_number(n)}](/{p}) | {bangla_number(sum(x == p for x in page_of.values()))} |" for n, p in enumerate(paths, 1)]
             else:
-                rows.append(f"| {number(chapter)}[{plain(title(book, chapter))}](/{paths[0]}) | {len(chapters[book, chapter])} |")
-        write(SITE / b["id"] / "index.mdx", f"---\ntitle: {quoted(b['name_bn'] + ' · ' + b['name_en'])}\nsidebarTitle: \"All chapters\"\n"
-              f"description: {quoted(f'All chapters of {b["name_en"]} ({b["name_ar"]}): {count[b["id"]]:,} hadiths in Arabic, Bangla and English.')}\n---\n\n"
-              "| Chapter | Hadiths |\n|---|---|\n" + "\n".join(rows) + "\n")
-        tabs.append({"tab": TABS[b["id"]], "groups": [{"group": b["name_en"], "pages": [f"{b['id']}/index", *own]}]})
+                rows.append(f"| {number(chapter)}[{plain(names[book, chapter]['name_bn'])}](/{paths[0]})"
+                            f'<span lang="en" className="second-line">{plain(names[book, chapter]["name_en"])}</span> | {bangla_number(len(chapters[book, chapter]))} |')
+        write(SITE / b["id"] / "index.mdx", f"---\ntitle: {quoted(b['name_bn'])}\nsidebarTitle: \"সব অধ্যায়\"\n"
+              f"description: {quoted(f'{b["name_en"]}, {count[b["id"]]:,} hadiths in Arabic, Bangla and English.')}\n---\n\n"
+              "| অধ্যায় | হাদিস |\n|---|---|\n" + "\n".join(rows) + "\n")
+        tabs.append({"tab": TABS[b["id"]], "groups": [{"group": b["name_bn"], "pages": [f"{b['id']}/index", *own]}]})
     write(SITE / "navigation.json", json.dumps({"tabs": tabs}, ensure_ascii=False, indent=1) + "\n")
 
-    cards = "\n".join(f'  <Card title={quoted(b["name_bn"])} href="/{b["id"]}/index">\n    {b["name_en"]}, {count[b["id"]]:,} hadiths\n  </Card>' for b in books)
+    cards = "\n".join(f'  <Card title={quoted(b["name_bn"])} href="/{b["id"]}/index">\n    <span lang="en">{b["name_en"]}</span><span className="second-line">{bangla_number(count[b["id"]])}টি হাদিস</span>\n  </Card>' for b in books)
     write(SITE / "index.mdx", f"""---
 title: "হাদিস বাংলা"
-sidebarTitle: "Home"
-description: "Read and search {len(info):,} hadiths from {len(books)} collections in Arabic, Bangla and English."
+sidebarTitle: "হোম"
+description: "{bangla_number(len(books))}টি গ্রন্থের {bangla_number(len(info))}টি হাদিস, আরবি, বাংলা ও ইংরেজিতে।"
 ---
 
-আরবি, বাংলা ও ইংরেজিতে হাদিস পড়ুন ও খুঁজুন।
-
-To open one hadith, search for its book and number, such as "Bukhari 52".
+একটি হাদিস সরাসরি খুলতে গ্রন্থের নাম ও নম্বর লিখে খুঁজুন, যেমন "সহিহ বুখারী ৫২"।
 
 <Columns cols={{2}}>
 {cards}
 </Columns>
 
-Some hadiths have a note about a missing or doubtful text. [About the data](/data) explains what was checked.
+কিছু হাদিসে অনুপস্থিত বা সন্দেহজনক পাঠ নিয়ে টীকা আছে। কী কী যাচাই করা হয়েছে, তা [এখানে](/data) দেখুন।
+
+<div lang="en" className="hadith-ref">Hadith in Arabic, Bangla and English. To open one, search for its book and number, such as "Bukhari 52". [About the data](/data)</div>
 """)
     status = Counter(r["status"] for k, r in info.items() if not k.startswith("daraqutni"))
     total = sum(status.values())

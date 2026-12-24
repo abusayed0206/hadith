@@ -179,7 +179,57 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-.hadith-arabic { font-family: "Noto Naskh Arabic", serif; font-size: 1.6rem; line-height: 2; text-align: right; }
-.hadith-bangla { font-family: "Tiro Bangla", "Noto Naskh Arabic", serif; font-size: 1.1rem; line-height: 1.9; }
-.hadith-english { line-height: 1.75; }
-.hadith-arabic, .hadith-bangla, .hadith-english { margin: 1rem 0; overflow-wrap: anywhere; }
+/* Bangla leads. English is a quiet line of its own, never on the same line. */
+:root { --ink: #16241d; --quiet: #5a6b62; --line: #d9e2dc; --leaf: #1b6b4c; --leaf-soft: #e6f0ea; }
+html.dark { --ink: #e8efea; --quiet: #9db0a5; --line: #26382f; --leaf: #86c9a9; --leaf-soft: #1a2d24; }
+html:root { background-color: #edf3ef !important; }
+html:root.dark { background-color: #08100c !important; }
+
+.hadith-arabic, .hadith-bangla, .hadith-english { margin: 1rem 0; overflow-wrap: anywhere; color: var(--ink); }
+.hadith-arabic { font-family: "Noto Naskh Arabic", serif; font-size: 1.65rem; line-height: 2.05; text-align: right; }
+.hadith-bangla { font-size: 1.1rem; line-height: 1.95; }
+.hadith-english { font-size: 1.05rem; line-height: 1.8; }
+.hadith-ref, .hadith-more, .second-line { color: var(--quiet); font-size: 0.875rem; line-height: 1.6; }
+.hadith-more { margin: 0.25rem 0; }
+.second-line { display: block; }
+h2[id] + .hadith-ref { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1rem; min-height: 2.25rem; }
+#content h2[id*="-"] { margin-top: 3.5rem; padding-top: 1.75rem; border-top: 1px solid var(--line); margin-bottom: 0; }
+#content h2[id*="-"]:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* One translation at a time; "only" marks a hadith that has just one. */
+html:not([data-read="en"]) :is(.hadith-english:not(.only), .about-english, .in-english),
+html[data-read="en"] :is(.hadith-bangla:not(.only), .about-bangla:not(.only), .in-bangla) { display: none; }
+
+/* A doubt about the text: amber, so that it is noticed */
+[class*="about-"] { background: #fbf4e2 !important; border-color: #ead9ac !important; border-radius: 6px !important; }
+[class*="about-"] * { color: #664b10 !important; }
+html.dark [class*="about-"] { background: #2a2414 !important; border-color: #4a3f20 !important; }
+html.dark [class*="about-"] * { color: #e6cf94 !important; }
+
+.hadith-tools { display: flex; gap: 0.5rem; font-size: 0.875rem; line-height: 1.2; }
+.hadith-tools button { min-height: 2.25rem; padding: 0.35rem 0.75rem; border: 1px solid var(--line); border-radius: 6px; color: var(--quiet); white-space: nowrap; }
+.hadith-tools button:hover { color: var(--leaf); border-color: var(--leaf); }
+.read-choice { display: flex; }
+.read-choice button:first-child { border-start-end-radius: 0; border-end-end-radius: 0; }
+.read-choice button:last-child { border-start-start-radius: 0; border-end-start-radius: 0; margin-inline-start: -1px; }
+.read-choice button[aria-pressed="true"] { background: var(--leaf-soft); color: var(--leaf); }
+@media (max-width: 640px) { .hadith-tools button { min-height: 2.75rem; } }
+
+/* Share cards, see share.js */
+@font-face { font-family: "Hadith Card"; font-display: swap; src: url('/fonts/NotoSerifBengali.woff2') format('woff2'); }
+.share-box { margin: auto; width: min(27rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 1.5rem); padding: 1rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); overflow: auto; }
+.dark .share-box { background: #13221b; }
+.share-box::backdrop { background: rgb(0 0 0 / 0.6); }
+.share-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.share-row + .share-row { margin-top: 0.5rem; }
+.share-row button { flex: 1 1 auto; min-height: 2.75rem; padding: 0.4rem 0.8rem; border: 1px solid var(--line); border-radius: 6px; }
+.share-row button:hover { border-color: var(--leaf); }
+.share-row button[aria-pressed="true"] { background: var(--leaf-soft); color: var(--leaf); border-color: var(--leaf); }
+.share-row .share-main { flex-basis: 100%; background: #0f3d2e; border-color: #0f3d2e; color: #fff; }
+.dark .share-row .share-main { background: #86c9a9; border-color: #86c9a9; color: #0e1a15; }
+.share-row button:disabled { opacity: 0.5; }
+.share-row button[hidden] { display: none; }
+.share-cards { display: flex; gap: 0.5rem; margin: 0.75rem 0 0.25rem; overflow-x: auto; scroll-snap-type: x mandatory; }
+.share-cards img { flex: 0 0 100%; width: 100%; height: min(32rem, calc(100dvh - 22rem)); object-fit: contain; scroll-snap-align: center; scroll-snap-stop: always; margin: 0; }
+.share-status { min-height: 1.5rem; margin: 0 0 0.5rem; color: var(--quiet); font-size: 0.875rem; text-align: center; }
+:is(.hadith-tools, .share-row) button:focus-visible, .share-cards:focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; }

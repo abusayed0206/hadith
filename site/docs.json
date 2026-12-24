@@ -3,12 +3,14 @@
   "theme": "almond",
   "name": "Hadith Bangla",
   "description": "Hadith collections in Arabic, Bangla and English.",
-  "colors": { "primary": "#A67C00", "light": "#D4AF37", "dark": "#8A6700" },
+  "colors": { "primary": "#1B6B4C", "light": "#86C9A9", "dark": "#0F3D2E" },
   "favicon": "/favicon.png",
   "logo": { "light": "/logo/logo.png", "dark": "/logo/logo.png" },
-  "fonts": { "family": "Tiro Bangla" },
-  "search": { "prompt": "হাদিস খুঁজুন · Search hadiths" },
-  "contextual": { "options": ["copy", "view", "chatgpt", "claude", "perplexity", "mcp"] },
+  "background": { "color": { "light": "#FFFFFF", "dark": "#0E1A15" } },
+  "fonts": { "family": "Noto Serif Bengali" },
+  "search": { "prompt": "হাদিস খুঁজুন" },
+  "contextual": { "options": ["copy", "mcp"], "display": "toc" },
+  "seo": { "metatags": { "canonical": "https://hadith.sayed.app" } },
   "footer": { "socials": { "website": "https://sayed.app" } },
   "navigation": { "$ref": "./navigation.json" }
 }
