@@ -7,6 +7,7 @@ Bangla editions follow the paper edition, which drifts from this one, so they on
 import math
 import re
 import statistics
+import sys
 import unicodedata
 from bisect import bisect_left
 from collections import Counter, defaultdict
@@ -29,7 +30,8 @@ def clean(text):
 @lru_cache(None)
 def words(text):
     # Five letters absorb most case endings and spelling differences between publishers.
-    return {w[:5] for w in re.findall("[\u0980-\u09ff]{3,}", SOURCES.sub("", clean(text)).translate(FOLD))}
+    # intern: the same word in thousands of texts is stored once.
+    return {sys.intern(w[:5]) for w in re.findall("[\u0980-\u09ff]{3,}", SOURCES.sub("", clean(text)).translate(FOLD))}
 
 
 def printed_numbers(texts):

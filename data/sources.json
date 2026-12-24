@@ -4,7 +4,8 @@
   "checks": {
     "open": "mhashim6/Open-Hadith-Data, Arabic (ODbL). Only compared, never copied.",
     "json": "AhmedBaset/hadith-json, Arabic and English from sunnah.com. Fills gaps and repairs damaged letters.",
-    "hf": "nahinfarhan/hadith-vectors-db, another Bangla translation. Only compared, never copied. Its tirmidhi file contains Nasai."
+    "hf": "nahinfarhan/hadith-vectors-db, another Bangla translation. Only compared, never copied. Its tirmidhi file contains Nasai.",
+    "arbml": "arbml/Hadith, 124,338 Arabic texts from many collections. Only compared, never copied."
   },
   "files": {
     "info.min.json": {
@@ -162,6 +163,10 @@
     "hf/tirmidhi_hadiths.json": {
       "url": "https://huggingface.co/datasets/nahinfarhan/hadith-vectors-db/resolve/260fe69947a8930809f18fd59dcbc9ef5098e2b5/tirmidhi_hadiths.json",
       "sha256": "8dccb923e78d49c9f5d98c4bc277e988260ea7c7bb046a8722334dba97126b92"
+    },
+    "arbml/hadith.parquet": {
+      "url": "https://huggingface.co/datasets/arbml/Hadith/resolve/44ebe1a07005ee6afd1b0fa316522b18e05a3be1/data/train-00000-of-00001-5cba54149aa546fc.parquet",
+      "sha256": "71ddf45a317ba4f4a04aee913ffefe89f0cc6338e619ec8d9523dba8380420f1"
     }
   }
 }

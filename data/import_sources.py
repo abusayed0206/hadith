@@ -82,7 +82,7 @@ def load(name):
 
 
 def lexicon_words(text):
-    return {(w[2:] if w.startswith("ال") and len(w) > 4 else w)[:6] for w in arabic_words(text)}
+    return {sys.intern((w[2:] if w.startswith("ال") and len(w) > 4 else w)[:6]) for w in arabic_words(text)}
 
 
 def companion(english, bangla):

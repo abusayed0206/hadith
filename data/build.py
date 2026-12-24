@@ -50,6 +50,10 @@ CREATE TABLE grades (
   hadith INTEGER NOT NULL REFERENCES hadiths(rowid), scholar TEXT NOT NULL, grade TEXT NOT NULL,
   PRIMARY KEY (hadith, scholar, grade)
 ) WITHOUT ROWID;
+CREATE TABLE combined (            -- one text for two or three numbers; the Bangla may cover only a part
+  hadith INTEGER NOT NULL REFERENCES hadiths(rowid), other INTEGER NOT NULL REFERENCES hadiths(rowid),
+  PRIMARY KEY (hadith, other)
+) WITHOUT ROWID;
 CREATE TABLE related (
   hadith INTEGER NOT NULL REFERENCES hadiths(rowid), other INTEGER NOT NULL REFERENCES hadiths(rowid),
   PRIMARY KEY (hadith, other)
@@ -125,7 +129,8 @@ def main():
             n, key, book, number, row.get("cited_as"), row.get("chapter"), row.get("number_in_chapter"), row["status"],
             arabic.get(key), english.get(key), bangla.get(key), row.get("bangla_grade")))
         db.executemany("INSERT OR IGNORE INTO grades VALUES (?,?,?)", ((n, *grade) for grade in row.get("grades", ())))
-        db.executemany("INSERT INTO related VALUES (?,?)", ((n, rowid[other]) for other in row.get("related", ())))
+        for table, others in (("related", "related"), ("combined", "combined_with")):
+            db.executemany(f"INSERT INTO {table} VALUES (?,?)", ((n, rowid[other]) for other in row.get(others, ())))
         if edition := row.get("islamic_foundation"):
             db.execute("INSERT INTO islamic_foundation VALUES (?,?,?,?,?,?,?)", (
                 n, edition["number"], None if same_text(second.get(key), bangla.get(key)) else second.get(key),
@@ -134,7 +139,7 @@ def main():
 
     if db.execute("PRAGMA integrity_check").fetchone()[0] != "ok" or db.execute("PRAGMA foreign_key_check").fetchall():
         fail("the database is not consistent")
-    table = []
+    overview = []
     for b in books:
         keys = [k for k in info if k.startswith(b["id"] + "-")]
         named = [x for k in keys if (x := companion(english.get(k), bangla.get(k))) is not None]
@@ -142,7 +147,7 @@ def main():
             fail(f"{b['id']}: the Bangla names the right companion in only {sum(named)} of {len(named)}")
         status = Counter(info[k]["status"] for k in keys)
         full = sum(k in arabic and k in english and k in bangla for k in keys)
-        table.append(f"| {b['name_en']} | {len(keys)} | {full} | {status['checked']} | {status['partly checked']} | {status['review']} | {status['confirmed']} |")
+        overview.append(f"| {b['name_en']} | {len(keys)} | {full} | {status['checked']} | {status['partly checked']} | {status['review']} | {status['confirmed']} |")
 
     # The search index is only tried here: the app creates its own on first launch.
     index = sqlite3.connect(":memory:")
@@ -160,6 +165,8 @@ def main():
             fail(f"search for {word}: found {len(found)}, expected {len(expected)}")
     index.close()
 
+    combined = db.execute("SELECT count(DISTINCT hadith) FROM combined").fetchone()[0]
+    only_second = db.execute("SELECT count(*) FROM hadiths h JOIN islamic_foundation f ON f.hadith = h.rowid WHERE bangla IS NULL").fetchone()[0]
     related, parts = db.execute("SELECT count(*), count(DISTINCT hadith) FROM related").fetchone()
     db.execute("VACUUM")
     db.close()
@@ -176,7 +183,7 @@ def main():
                          for k, r in waiting)
     reasons = Counter(re.sub(r"(bukhari|muslim|abudawud|tirmidhi|nasai|ibnmajah|malik)-\S+", "another hadith", reason)
                       for _, r in waiting for reason in r["review"])
-    fixes = Counter((c["layer"], c["reason"]) for f in sorted(CORRECTIONS.glob("*.jsonl")) for c in read_lines(f))
+    fixes = Counter((c["layer"], re.sub(r"^(wrong text|moved to|moved from).*", r"\1", c["reason"])) for f in sorted(CORRECTIONS.glob("*.jsonl")) for c in read_lines(f))
     stats = json.loads((HERE / "import_stats.json").read_text(encoding="utf-8"))
     correct, tested = stats["muslim"]["matching"]
     random.seed(1)
@@ -184,7 +191,7 @@ def main():
     with open(HERE / "SAMPLE.md", "w", encoding="utf-8", newline="\n") as sample:
         sample.write("# Random sample to read\n\nIn every entry, all texts should be the same hadith.\n")
         for b in books[:-1]:
-            keys = [k for k, r in info.items() if k.startswith(b["id"] + "-") and r["status"] != "review" and len(bangla[k]) < 700]
+            keys = [k for k, r in info.items() if k.startswith(b["id"] + "-") and r["status"] != "review" and k in english and k in arabic and len(bangla.get(k, "x" * 700)) < 700]
             for k in sorted(random.sample(keys, 5), key=rowid.get):
                 sample.write(f"\n## {k} ({info[k]['status']})\n\n- **Arabic:** {flat(arabic[k])}\n- **English:** {flat(english[k])}\n- **Bangla:** {flat(bangla[k])}\n")
                 if k in second and not same_text(second[k], bangla[k]):
@@ -192,9 +199,9 @@ def main():
     mb = lambda file: f"{file.stat().st_size / 1e6:.1f} MB"
     lines = ["# Data quality report", "", "Written by `data/build.py`; do not edit.", "",
              "**Result: all checks passed.**" if not failures else "**FAILED:** " + "; ".join(failures), "",
-             "| Book | Hadiths | All 3 languages | Checked | Partly checked | Review | Confirmed by a person |", "|---|---|---|---|---|---|---|", *table, "",
+             "| Book | Hadiths | All 3 languages | Checked | Partly checked | Review | Confirmed by a person |", "|---|---|---|---|---|---|---|", *overview, "",
              "- **Checked:** the Arabic agrees with an independent copy, and the Bangla is confirmed by another translation or by its words.",
-             "- **Partly checked:** nothing looks wrong, but one of the two has no second witness.",
+             "- **Partly checked:** nothing looks wrong, but one of the two has no second witness, or only the Islamic Foundation text is there.",
              "- **Review:** something is missing or looks wrong. A person must read it.",
              "- These are checks by a computer. They find mixed-up texts, not mistakes in a translation.", "",
              "## Why hadiths need a review", "", "| Reason | Hadiths |", "|---|---|", *(f"| {r} | {n} |" for r, n in reasons.most_common()), "",
@@ -202,6 +209,8 @@ def main():
              "## More", "",
              f"- Islamic Foundation texts: {len(second)} matched ({correct} of {tested} correct in a test on Sahih Muslim). The rest is in `unmatched.csv`.",
              f"- Related hadiths: {related} links from {parts} hadiths, all in Sahih al-Bukhari.",
+             f"- Combined hadiths: {combined} numbers share one text with their neighbour. Their Bangla may cover only a part.",
+             f"- {only_second} hadiths have no main Bangla but do have the Islamic Foundation text.",
              "- Numbers without any text: " + ", ".join(f"{b} {s['no_text']}" for b, s in stats.items() if s["no_text"]) + ".", "",
              "| Search | Found | Contain it |", "|---|---|---|", *searches, ""]
     if not failures:

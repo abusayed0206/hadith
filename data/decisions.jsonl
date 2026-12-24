@@ -1,0 +1,416 @@
+{"id": "abudawud-1987", "decision": "wrong", "why": "a second translation of abudawud-1988"}
+{"id": "abudawud-1986", "decision": "move", "to": "abudawud-1987", "why": "the text of Ibn Abbas is hadith 1987"}
+{"id": "bukhari-200", "decision": "move", "to": "bukhari-183", "why": "narrator and content are those of bukhari-183, which had no Bangla"}
+{"id": "bukhari-220", "decision": "move", "to": "bukhari-221", "why": "narrator and content are those of bukhari-221, which had no Bangla"}
+{"id": "bukhari-1270", "decision": "move", "to": "bukhari-1246", "why": "narrator and content are those of bukhari-1246, which had no Bangla"}
+{"id": "bukhari-4483", "decision": "move", "to": "bukhari-4485", "why": "narrator and content are those of bukhari-4485, which had no Bangla"}
+{"id": "bukhari-4493", "decision": "move", "to": "bukhari-4472", "why": "narrator and content are those of bukhari-4472, which had no Bangla"}
+{"id": "bukhari-4494", "decision": "move", "to": "bukhari-4473", "why": "narrator and content are those of bukhari-4473, which had no Bangla"}
+{"id": "bukhari-6149", "decision": "move", "to": "bukhari-6150", "why": "narrator and content are those of bukhari-6150, which had no Bangla"}
+{"id": "muslim-137", "decision": "move", "to": "muslim-136", "why": "narrator and content are those of muslim-136, which had no Bangla", "keep_edition": true}
+{"id": "muslim-390", "decision": "move", "to": "muslim-389", "why": "narrator and content are those of muslim-389, which had no Bangla", "keep_edition": true}
+{"id": "muslim-1427", "decision": "move", "to": "muslim-1428", "why": "narrator and content are those of muslim-1428, which had no Bangla"}
+{"id": "muslim-1468", "decision": "move", "to": "muslim-1454", "why": "narrator and content are those of muslim-1454, which had no Bangla"}
+{"id": "muslim-1469", "decision": "move", "to": "muslim-1455", "why": "narrator and content are those of muslim-1455, which had no Bangla"}
+{"id": "abudawud-299", "decision": "move", "to": "abudawud-300", "why": "narrator and content are those of abudawud-300, which had no Bangla"}
+{"id": "tirmidhi-1559", "decision": "move", "to": "tirmidhi-1558", "why": "narrator and content are those of tirmidhi-1558, which had no Bangla"}
+{"id": "nasai-259", "decision": "move", "to": "nasai-260", "why": "narrator and content are those of nasai-260, which had no Bangla"}
+{"id": "nasai-4356", "decision": "move", "to": "nasai-4357", "why": "narrator and content are those of nasai-4357, which had no Bangla"}
+{"id": "ibnmajah-19", "decision": "move", "to": "ibnmajah-20", "why": "narrator and content are those of ibnmajah-20, which had no Bangla"}
+{"id": "nasai-311", "decision": "wrong", "why": "the text is about leasing farmland, from nasai 3857 to 3938"}
+{"id": "nasai-404", "decision": "wrong", "why": "the text is about leasing farmland, from nasai 3857 to 3938"}
+{"id": "nasai-1457", "decision": "wrong", "why": "the text is about leasing farmland, from nasai 3857 to 3938"}
+{"id": "nasai-2184", "decision": "wrong", "why": "the text is about leasing farmland, from nasai 3857 to 3938"}
+{"id": "nasai-2226", "decision": "wrong", "why": "the text is about leasing farmland, from nasai 3857 to 3938"}
+{"id": "nasai-2227", "decision": "wrong", "why": "the text is about leasing farmland, from nasai 3857 to 3938"}
+{"id": "nasai-2634", "decision": "wrong", "why": "the text is about leasing farmland, from nasai 3857 to 3938"}
+{"id": "abudawud-1183", "decision": "doubt", "why": "the content fits, but the Bangla names Ubayy ibn Kab instead of Ibn Abbas"}
+{"id": "ibnmajah-3512", "decision": "doubt", "why": "the Bangla resembles ibnmajah-3513"}
+{"id": "ibnmajah-3709", "decision": "doubt", "why": "the content fits, but the Bangla names Ali instead of Jabir"}
+{"id": "bukhari-329", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-330", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-896", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-897", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-1427", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-1428", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-1743", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-1760", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-1761", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-1918", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-1919", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-1931", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-1932", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-1991", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-1992", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-2178", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-2179", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-2184", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-2346", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-2347", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-3027", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-3028", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-3156", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-3157", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-3272", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-3273", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-3310", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-3311", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-3312", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-3313", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-3414", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-3415", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-3493", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-3494", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-3669", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-3670", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-3740", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-3741", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-4246", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-4247", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-4402", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-4403", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-4931", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-4967", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-5143", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-5144", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-6599", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-6600", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-7036", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-7037", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-7258", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-7259", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-7495", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "bukhari-7496", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-1644", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-1677", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-1692", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-2093", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-2094", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-2100", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-2101", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-2104", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-2105", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-2149", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-3087", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-3092", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-3108", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-3792", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-3793", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-4251", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-4747", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-4748", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-5120", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-5204", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-5521", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-5522", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-5556", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-5557", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-5569", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-5570", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-5571", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-5572", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-6544", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-6545", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-6625", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-6626", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-6773", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-6855", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-6856", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-6939", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "muslim-7368", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-629", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-703", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-721", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-748", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-1213", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-1224", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-1345", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-1596", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-1740", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-1825", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-1826", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-1875", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-1890", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-2066", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-2067", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-2378", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-2431", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-2498", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-3030", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-3278", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-3433", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-3438", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-3498", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-3693", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-3771", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-3947", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-4041", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-4339", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-4365", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-4405", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-4516", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-4572", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-4707", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-4792", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "abudawud-5109", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "tirmidhi-1233", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "tirmidhi-1574", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "tirmidhi-1595", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "tirmidhi-1842", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "tirmidhi-2371", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "tirmidhi-2776", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "tirmidhi-2804", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "tirmidhi-3782", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-56", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-278", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-900", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-962", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-1165", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-1637", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-1767", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-2008", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-2024", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-2126", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-2259", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-2336", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-2338", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-2339", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-2340", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-2498", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-2512", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-2836", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-3703", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-3742", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-4064", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-4247", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-4674", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-4786", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-4950", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-4974", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-5045", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-5167", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-5168", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-5177", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-5179", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-5185", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-5199", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-5273", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-5586", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-5626", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-5631", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-5636", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "nasai-5639", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-40", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-164", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-319", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-320", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-321", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-368", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-403", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-427", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-428", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-452", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-454", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-463", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-530", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-532", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-585", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-722", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-732", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-776", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-787", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-892", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-894", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-907", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-1009", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-1036", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-1121", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-1123", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-1183", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-1192", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-1230", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-1260", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-1290", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-1302", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-1309", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-1406", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-1516", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-1557", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-1648", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-1693", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-1736", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-1767", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-1768", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-1823", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-1928", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-2111", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-2112", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-2278", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-2346", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-2370", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-2422", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-2441", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-2468", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-2481", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-2495", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-2498", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-2548", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-2581", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-2754", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-2967", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-2968", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-2969", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-2973", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-2999", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-3069", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-3169", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-3211", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-3215", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-3230", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-3248", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-3320", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-3348", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-3388", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-3404", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-3421", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-3465", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-3514", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-3538", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-3560", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-3561", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-3633", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-3635", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-3643", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-3694", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-3739", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-3741", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-3767", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-3775", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-3977", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-3990", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-4031", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-4051", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-4057", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "ibnmajah-4233", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-77", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-125", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-162", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-204", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-217", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-248", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-271", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-273", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-616", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-656", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-702", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-761", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-769", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-810", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-811", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-816", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-868", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-902", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-911", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-912", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-914", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-967", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-1109", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-1113", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-1236", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-1258", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-1259", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-1302", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-1367", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-1396", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-1477", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-1622", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-1638", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-1852", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-17", "decision": "place", "number": "17", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-153", "decision": "place", "number": "152", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-154", "decision": "place", "number": "153", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-293", "decision": "place", "number": "287", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-371", "decision": "place", "number": "359", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-578", "decision": "place", "number": "562", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-579", "decision": "place", "number": "563", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-595", "decision": "place", "number": "580", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-600", "decision": "place", "number": "585", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-603", "decision": "place", "number": "589", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-625", "decision": "place", "number": "613", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-635", "decision": "place", "number": "623", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-729", "decision": "place", "number": "720", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-734", "decision": "place", "number": "726", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-737", "decision": "place", "number": "729", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-765", "decision": "place", "number": "760", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-787", "decision": "place", "number": "783", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-794", "decision": "place", "number": "793", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-847", "decision": "place", "number": "844", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-852", "decision": "place", "number": "845", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-856", "decision": "place", "number": "847", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-857", "decision": "place", "number": "848", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-874", "decision": "place", "number": "865", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-915", "decision": "place", "number": "909", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-916", "decision": "place", "number": "910", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-917", "decision": "place", "number": "912", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1047", "decision": "place", "number": "1044", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1053", "decision": "place", "number": "1050", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1063", "decision": "place", "number": "1061", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1080", "decision": "place", "number": "1086", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1127", "decision": "place", "number": "1134", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1165", "decision": "place", "number": "1172", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1170", "decision": "place", "number": "1175", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1186", "decision": "place", "number": "1190", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1200", "decision": "place", "number": "1202", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1253", "decision": "place", "number": "1249", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1264", "decision": "place", "number": "1260", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1266", "decision": "place", "number": "1262", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1282", "decision": "place", "number": "1278", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1309", "decision": "place", "number": "1303", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1322", "decision": "place", "number": "1318", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1323", "decision": "place", "number": "1319", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1342", "decision": "place", "number": "1337", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1344", "decision": "place", "number": "1340", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1350", "decision": "place", "number": "1346", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1358", "decision": "place", "number": "1355", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1365", "decision": "place", "number": "1365", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1386", "decision": "place", "number": "1387", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1387", "decision": "place", "number": "1388", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1408", "decision": "place", "number": "1422", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1415", "decision": "place", "number": "1435", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1454", "decision": "place", "number": "1482", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1464", "decision": "place", "number": "1498", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1484", "decision": "place", "number": "1518", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1494", "decision": "place", "number": "1530", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1495", "decision": "place", "number": "1531", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1499", "decision": "place", "number": "1544", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1579", "decision": "place", "number": "1614", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1584", "decision": "place", "number": "1615", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1589", "decision": "place", "number": "1619", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1592", "decision": "place", "number": "1622", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1596", "decision": "place", "number": "1627", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1705", "decision": "place", "number": "1739", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1753", "decision": "place", "number": "1785", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1761", "decision": "place", "number": "1792", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-1819", "decision": "place", "number": "1849", "why": "aligned with the Arabic in the order of the book"}
+{"id": "malik-238", "decision": "wrong", "layers": ["english"], "why": "the English is a comment by Malik, not this narration"}
+{"id": "malik-602", "decision": "wrong", "layers": ["english"], "why": "the English is a comment by Malik, not this narration"}
+{"id": "malik-661", "decision": "wrong", "layers": ["english"], "why": "the English is a comment by Malik, not this narration"}
+{"id": "malik-975", "decision": "wrong", "layers": ["english"], "why": "the English is a comment by Malik, not this narration"}
+{"id": "malik-1131", "decision": "wrong", "layers": ["english"], "why": "the English is a comment by Malik, not this narration"}
+{"id": "malik-1209", "decision": "wrong", "layers": ["english"], "why": "the English is a comment by Malik, not this narration"}
+{"id": "malik-1316", "decision": "wrong", "layers": ["english"], "why": "the English is a comment by Malik, not this narration"}
+{"id": "malik-1425", "decision": "wrong", "layers": ["english"], "why": "the English is a comment by Malik, not this narration"}
+{"id": "malik-1443", "decision": "wrong", "layers": ["english"], "why": "the English is a comment by Malik, not this narration"}
+{"id": "malik-1497", "decision": "wrong", "layers": ["english"], "why": "the English is a comment by Malik, not this narration"}
+{"id": "malik-1520", "decision": "wrong", "layers": ["english"], "why": "the English is a comment by Malik, not this narration"}
+{"id": "malik-237", "decision": "wrong", "layers": ["english"], "why": "the English is a comment by Malik, not this narration"}
+{"id": "malik-629", "decision": "wrong", "layers": ["english"], "why": "the English is a comment by Malik, not this narration"}
+{"id": "malik-767", "decision": "wrong", "layers": ["english"], "why": "the English is a comment by Malik, not this narration"}
+{"id": "malik-1227", "decision": "wrong", "layers": ["english"], "why": "the English is a comment by Malik, not this narration"}
+{"id": "malik-36", "decision": "wrong", "why": "the Bangla is about another subject than the Arabic"}
+{"id": "malik-685", "decision": "wrong", "why": "the Bangla is about another subject than the Arabic"}
+{"id": "malik-1056", "decision": "wrong", "why": "the Bangla is about another subject than the Arabic"}
+{"id": "malik-1590", "decision": "wrong", "why": "the Bangla is about another subject than the Arabic"}
+{"id": "malik-1595", "decision": "wrong", "layers": ["bangla", "english"], "why": "both are comments by Malik, not this narration"}
+{"id": "ibnmajah-2078", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}
+{"id": "malik-649", "decision": "ok", "why": "read: the same hadith in Arabic, English and Bangla"}

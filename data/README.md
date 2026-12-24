@@ -19,7 +19,9 @@ check fails, or if a letter was changed without a record.
 | `review.csv` | Hadiths that a person must read, with the reason |
 | `unmatched.csv` | Islamic Foundation texts without a clear match |
 | `SAMPLE.md` | Random hadiths to read and compare |
-| `import_sources.py`, `match.py`, `sources.json` | The one-time import, with the exact source versions |
+| `import_sources.py`, then `resolve.py` | The one-time import. The second step settles what the first left open |
+| `decisions.jsonl` | Cases settled by reading the Arabic, English and Bangla, with the reason |
+| `match.py`, `align.py`, `sources.json` | How texts are matched and placed, and the exact source versions |
 | `out/` | The database (not in git) |
 
 ## Correcting a text
@@ -39,8 +41,10 @@ After reading a hadith, set its `status` in `master/info` to `confirmed` and rem
   Bangla beside most hadiths in version 0.1.
 - Sahih Muslim is usually cited by another number, `cited_as`: `muslim-1000` is Muslim 445 (second narration).
 - Missing text stays missing. Never guess.
-- Do not run `import_sources.py` after the data is frozen or corrected by hand: it writes all master files again.
-  A file named `VERSION` in this folder blocks it.
+- The Arabic is the reference. In Muwatta Malik the English is sometimes a comment by Malik instead of the narration.
+- `combined_with`: the source has one text for two or three numbers. Its Bangla may cover only a part.
+- Do not run `import_sources.py` or `resolve.py` after the data is frozen or corrected by hand: they write all master files again.
+  A file named `VERSION` in this folder blocks them.
 
 ## Search
 
@@ -54,6 +58,7 @@ prefix (`"রোযা"*`) so that words with endings are found too.
 - Islamic Foundation texts and Sunan al-Daraqutni: the first database of this app.
 - Gaps and damaged letters: [AhmedBaset/hadith-json](https://github.com/AhmedBaset/hadith-json).
 - Only compared, never copied: [Open-Hadith-Data](https://github.com/mhashim6/Open-Hadith-Data) (Arabic) and
-  [hadith-vectors-db](https://huggingface.co/datasets/nahinfarhan/hadith-vectors-db) (another Bangla translation).
+  [hadith-vectors-db](https://huggingface.co/datasets/nahinfarhan/hadith-vectors-db) (another Bangla translation) and
+  [arbml/Hadith](https://huggingface.co/datasets/arbml/Hadith) (Arabic).
 
 The rights to the translations are not confirmed.

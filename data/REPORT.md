@@ -6,17 +6,17 @@ Written by `data/build.py`; do not edit.
 
 | Book | Hadiths | All 3 languages | Checked | Partly checked | Review | Confirmed by a person |
 |---|---|---|---|---|---|---|
-| Sahih al-Bukhari | 7583 | 7526 | 7248 | 123 | 212 | 0 |
-| Sahih Muslim | 7397 | 7327 | 7138 | 114 | 145 | 0 |
-| Sunan Abi Dawud | 5274 | 5268 | 4138 | 900 | 236 | 0 |
-| Jami' al-Tirmidhi | 3959 | 3869 | 3483 | 315 | 161 | 0 |
-| Sunan al-Nasa'i | 5682 | 5653 | 5250 | 343 | 89 | 0 |
-| Sunan Ibn Majah | 4342 | 4335 | 2322 | 1836 | 184 | 0 |
-| Muwatta Malik | 1838 | 1739 | 859 | 591 | 388 | 0 |
+| Sahih al-Bukhari | 7583 | 7526 | 7234 | 311 | 38 | 0 |
+| Sahih Muslim | 7398 | 7344 | 6934 | 426 | 38 | 0 |
+| Sunan Abi Dawud | 5274 | 5268 | 4131 | 1139 | 4 | 0 |
+| Jami' al-Tirmidhi | 3992 | 3893 | 3479 | 458 | 55 | 0 |
+| Sunan al-Nasa'i | 5765 | 5722 | 5241 | 481 | 43 | 0 |
+| Sunan Ibn Majah | 4342 | 4336 | 2320 | 2014 | 8 | 0 |
+| Muwatta Malik | 1838 | 1727 | 757 | 970 | 111 | 0 |
 | Sunan al-Daraqutni | 1543 | 0 | 0 | 0 | 1543 | 0 |
 
 - **Checked:** the Arabic agrees with an independent copy, and the Bangla is confirmed by another translation or by its words.
-- **Partly checked:** nothing looks wrong, but one of the two has no second witness.
+- **Partly checked:** nothing looks wrong, but one of the two has no second witness, or only the Islamic Foundation text is there.
 - **Review:** something is missing or looks wrong. A person must read it.
 - These are checks by a computer. They find mixed-up texts, not mistakes in a translation.
 
@@ -24,14 +24,12 @@ Written by `data/build.py`; do not edit.
 
 | Reason | Hadiths |
 |---|---|
-| words of the bangla fit another hadith better | 579 |
-| arabic not confirmed | 344 |
-| no bangla | 280 |
-| english names a companion that the bangla does not | 142 |
-| no english | 78 |
-| no arabic | 77 |
-| filled from another copy | 26 |
-| bangla may belong to another hadith | 24 |
+| no bangla | 253 |
+| no english | 44 |
+| no arabic | 24 |
+| read: the content fits, but the Bangla names Ubayy ibn Kab instead of Ibn Abbas | 1 |
+| read: the Bangla resembles another hadith | 1 |
+| read: the content fits, but the Bangla names Ali instead of Jabir | 1 |
 
 ## Recorded corrections
 
@@ -41,22 +39,36 @@ Written by `data/build.py`; do not edit.
 | bangla | broken publisher reference | 14884 |
 | bangla | footnote mark without a footnote | 4727 |
 | bangla | grade moved to its own field | 3459 |
+| islamic_foundation | placed by position and content | 2973 |
+| english | missing | 192 |
+| arabic | missing | 186 |
+| bangla | book aligned again | 131 |
+| islamic_foundation | book aligned again | 118 |
 | arabic | damaged letters | 76 |
-| english | missing | 22 |
-| arabic | missing | 16 |
+| bangla | missing | 75 |
+| bangla | moved to | 18 |
+| bangla | moved from | 18 |
+| english | wrong text | 16 |
+| bangla | wrong text | 13 |
+| islamic_foundation | moved to | 6 |
+| islamic_foundation | moved from | 6 |
+| islamic_foundation | wrong text | 6 |
+| english | not a translation | 3 |
 
 ## More
 
-- Islamic Foundation texts: 26776 matched (6207 of 6224 correct in a test on Sahih Muslim). The rest is in `unmatched.csv`.
+- Islamic Foundation texts: 29757 matched (6207 of 6224 correct in a test on Sahih Muslim). The rest is in `unmatched.csv`.
 - Related hadiths: 8571 links from 5840 hadiths, all in Sahih al-Bukhari.
-- Numbers without any text: bukhari 6, muslim 166, tirmidhi 39, nasai 83, ibnmajah 1, malik 20.
+- Combined hadiths: 729 numbers share one text with their neighbour. Their Bangla may cover only a part.
+- 82 hadiths have no main Bangla but do have the Islamic Foundation text.
+- Numbers without any text: bukhari 6, muslim 165, tirmidhi 6, ibnmajah 1, malik 20.
 
 | Search | Found | Contain it |
 |---|---|---|
-| রোযা | 663 | 663 |
-| যাকাত | 509 | 509 |
+| রোযা | 665 | 665 |
+| যাকাত | 510 | 510 |
 | fasting | 677 | 677 |
-| الصلاه | 1861 | 1861 |
+| الصلاه | 1863 | 1863 |
 | رمضان | 499 | 499 |
 
-Database 187.8 MB, packed 30.6 MB, without the search index.
+Database 193.0 MB, packed 31.2 MB, without the search index.

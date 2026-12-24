@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import sys
 from functools import lru_cache
 from pathlib import Path
 
@@ -23,7 +24,7 @@ def arabic_key(text):
 
 @lru_cache(None)
 def arabic_words(text):
-    return set(re.findall("[\u0621-\u064a]{3,}", arabic_key(text)))
+    return {sys.intern(w) for w in re.findall("[\u0621-\u064a]{3,}", arabic_key(text))}
 
 
 def overlap(a, b):
