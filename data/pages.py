@@ -194,12 +194,12 @@ The English names come from the source. {drafts} of the {len(names)} Bangla name
 
 Sahih Muslim has more than one numbering. This site counts every narration, and also shows the number that most books cite.
 
-## Sources
+## Credits
 
-- Arabic, English, Bangla and grades: [hadith-api](https://github.com/fawazahmed0/hadith-api)
-- Missing texts: [hadith-json](https://github.com/AhmedBaset/hadith-json)
-- Checks: [Open-Hadith-Data](https://github.com/mhashim6/Open-Hadith-Data), [hadith-vectors-db](https://huggingface.co/datasets/nahinfarhan/hadith-vectors-db) and [arbml/Hadith](https://huggingface.co/datasets/arbml/Hadith)
-- The Islamic Foundation translation is used where the main Bangla translation is missing, and for Sunan al-Daraqutni.
+- **Islamic Foundation Bangladesh:** the Bangla text of Sunan al-Nasa'i, Muwatta Malik and Sunan al-Daraqutni, and of hadiths whose main Bangla translation is missing
+- [fawazahmed0/hadith-api](https://github.com/fawazahmed0/hadith-api): Arabic, English and Bangla texts, and grades
+- [AhmedBaset/hadith-json](https://github.com/AhmedBaset/hadith-json): texts that were missing
+- [mhashim6/Open-Hadith-Data](https://github.com/mhashim6/Open-Hadith-Data): used to check the Arabic
 """)
 
     # 4. Every hadith is on exactly one page, under its own permanent link
