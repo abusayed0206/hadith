@@ -27,8 +27,8 @@
   --color-border: rgba(255, 255, 255, 0.06);
   --color-border-gold: rgba(201, 162, 39, 0.2);
 
-  --font-sans: 'BCC Purno Black', sans-serif;
-  --font-bengali: 'BCC Purno Black', sans-serif;
+  --font-sans: 'BCC Purno Black', 'Noto Naskh Arabic', sans-serif;
+  --font-bengali: 'BCC Purno Black', 'Noto Naskh Arabic', sans-serif;
   --font-arabic: 'Noto Naskh Arabic', 'Amiri', serif;
 }
 
@@ -80,10 +80,10 @@
   --radius-full:  9999px;
 
   /* Typography */
-  --font-bengali: 'BCC Purno Black', sans-serif;
-  --font-bengali-body: 'BCC Purno Black', sans-serif;
+  --font-bengali: 'BCC Purno Black', 'Noto Naskh Arabic', sans-serif;
+  --font-bengali-body: 'BCC Purno Black', 'Noto Naskh Arabic', sans-serif;
   --font-arabic:  'Noto Naskh Arabic', 'Amiri', serif;
-  --font-ui:      'BCC Purno Black', sans-serif;
+  --font-ui:      'BCC Purno Black', 'Noto Naskh Arabic', sans-serif;
 
   /* Spacing */
   --space-1:  0.25rem;

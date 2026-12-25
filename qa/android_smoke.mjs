@@ -26,6 +26,7 @@ async function until(what, seconds, check) {
     await sleep(1000);
   }
   shot("failed");
+  console.log("last tap:", await js("window.lastTap + ' now at ' + scrollY").catch(String));
   throw new Error(`Timed out waiting for: ${what}`);
 }
 
@@ -60,11 +61,19 @@ const js = (expression) =>
 // Real taps, not click(): the WebView skips history entries that were made without one.
 async function tap(selector) {
   await js(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({ block: "center", behavior: "instant" })`);
-  await sleep(300);
-  const point = await js(`{
-    const box = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect();
-    [(box.x + box.width / 2) * devicePixelRatio, (box.y + box.height / 2) * devicePixelRatio].join(" ");
+  // Where a tap would land, or "" while something else is there
+  const target = () => js(`{
+    const element = document.querySelector(${JSON.stringify(selector)});
+    const box = element.getBoundingClientRect();
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    element.contains(document.elementFromPoint(x, y)) ? [x * devicePixelRatio, y * devicePixelRatio].join(" ") : "";
   }`);
+  let point = "";
+  await until(`${selector} is still`, 15, async () => {
+    const before = point;
+    point = await target();
+    return point && point === before;
+  });
   adb("shell", "input", "tap", ...point.split(" ").map((n) => String(Math.round(Number(n)))));
 }
 const count = (selector) => `document.querySelectorAll(${JSON.stringify(selector)}).length`;
@@ -74,6 +83,7 @@ const fits = async (where) => {
   if (overflow > 0) throw new Error(`${where} is ${overflow}px wider than the screen`);
 };
 
+await js(`addEventListener("pointerdown", (e) => { window.lastTap = [e.clientX, e.clientY, scrollY, e.target.outerHTML.slice(0, 120)].join(" "); }, true)`);
 shot("1-first-launch");
 const started = Date.now();
 await until("the books", 420, () => js(`${count(".book-card")} === 8`));

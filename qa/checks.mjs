@@ -52,7 +52,7 @@ export async function checkApp({ js, shot }) {
   await until("one hadith", 15, `${count(".hadith")} === 1 && ${count(".copy-link")} === 1`);
 
   await jump("bukhari", "১");
-  await until("Bukhari 1 with its second translation", 15, `${count("#hadith .hadith-second")} === 1 && ${has("নিয়ত".normalize("NFC"))}`);
+  await until("Bukhari 1 with its second translation", 15, `${count("#hadith .hadith-second")} === 1 && ${has("হিজরত")}`);
   await until("Arabic font", 15, `[...document.fonts].some((f) => f.family.includes("Noto Naskh Arabic") && f.status === "loaded") || !${count(".hadith-arabic")}`);
   await shot("4-hadith");
   await jump("daraqutni", "1");
