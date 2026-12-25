@@ -18,6 +18,6 @@
 
 ## In the app
 
-`src-tauri/src/db_setup.rs` unpacks the file into the app's data folder as `hadith-<checksum>-<index version>.sqlite`, adds the search index `search` (FTS5: `bangla`, `english`, `arabic`), and removes older databases. It happens in a temporary file that is renamed at the end. The app only reads it afterwards.
+`src-tauri/src/db_setup.rs` unpacks the file into the app's data folder as `hadith-<checksum>-<index version>.sqlite`, and removes older databases. The search index `search` (FTS5: `bangla`, `english`, `arabic`) goes into its own file, `….sqlite.search`, while people can already read; queries reach it as `found.search`. Both are made as temporary files that are renamed at the end. The app only reads it afterwards.
 
 Texts and queries pass through the same steps, in `src-tauri/src/db/keys.rs` and `data/common.py`. After a change there or to `SEARCH`, raise the index version in `db_setup.rs`.
