@@ -85,6 +85,7 @@ Then:
 ## 5. Making a release
 
 1. Set the same version in `package.json`, `package-lock.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` and `src-tauri/Cargo.lock`.
+2. Set `RELEASED` in `src/release.ts` to the day of publishing. The six-month update reminder counts from it.
 2. Set `versionCode` in `src-tauri/tauri.android.conf.json`: major × 1000000 + minor × 1000 + patch, so 0.2.0 is `2000`.
 3. Write `fastlane/metadata/android/{en-US,bn}/changelogs/<versionCode>.txt`, at most 500 characters.
 4. Run the check:

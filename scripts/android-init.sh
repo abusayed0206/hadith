@@ -34,3 +34,7 @@ sed -i.bak 's|</application>|  <provider android:name="androidx.startup.Initiali
     </application>|' $manifest
 rm -f $manifest.bak
 grep -q 'EmojiCompatInitializer' $manifest
+# The app never goes online, so Android may as well forbid it
+sed -i.bak 's|<uses-permission android:name="android.permission.INTERNET" */>|<uses-permission android:name="android.permission.INTERNET" tools:node="remove" />|' $manifest
+rm -f $manifest.bak
+grep -q 'INTERNET" tools:node="remove"' $manifest

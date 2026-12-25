@@ -316,6 +316,7 @@ jobs:
           "$tools/aapt2" dump badging out/*.apk > badging.txt
           grep -E "^package|^uses-permission|^targetSdk|^native-code|^application-label:" badging.txt
           grep -q "^package: name='app.sayed.hadith'" badging.txt
+          ! grep 'android.permission.INTERNET' badging.txt # offline, and Android enforces it
           target=$(sed -n "s/^targetSdkVersion:'\(.*\)'/\1/p" badging.txt)
           [ "$target" -ge 36 ] # Google Play minimum since August 2026
           unzip -l out/*.apk | grep 'assets/hadith.dat'

@@ -30,6 +30,8 @@ export interface AppState {
   saved:             string[];
   /** ID of the hadith that was read last */
   last:              string | null;
+  /** The version whose update reminder the reader closed */
+  reminder_closed:   string | null;
 }
 
 export const appStore = createStore<AppState>({
@@ -39,4 +41,5 @@ export const appStore = createStore<AppState>({
   text_size:         100,
   saved:             [],
   last:              null,
+  reminder_closed:   null,
 });

@@ -19,6 +19,10 @@ const code = major * 1000000 + minor * 1000 + patch;
 const androidCode = json("src-tauri/tauri.android.conf.json").bundle.android.versionCode;
 if (androidCode !== code) wrong.push(["Android versionCode", `${androidCode} (expected ${code})`]);
 
+// The update reminder in the app counts from this day
+const released = text("src/release.ts").match(/RELEASED = "(.+)"/)[1];
+if (process.argv[2] && Math.abs(Date.now() - new Date(released)) > 21 * 86400000) wrong.push(["RELEASED in src/release.ts", `${released} (expected about today)`]);
+
 if (wrong.length) {
   console.error(`tauri.conf.json has ${version}, but:`);
   for (const [file, value] of wrong) console.error(`  ${file}: ${value}`);

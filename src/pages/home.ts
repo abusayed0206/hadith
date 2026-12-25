@@ -4,6 +4,8 @@ import { bookCover } from "../components/book-cover";
 import { bindHadiths, esc, keepButton } from "../components/hadith-card";
 import { icon } from "../components/icons";
 import { t, formatNumber } from "../i18n";
+import { changeSettings } from "../api/settings";
+import { updateReminder, version } from "../release";
 import { openQuery, showTitle } from "../shell";
 import { appStore } from "../state/store";
 
@@ -35,6 +37,7 @@ export async function renderHome(container: HTMLElement) {
         </section>` : ""}
       </div>
       <div class="page books">
+        ${updateReminder()}
         ${last ? `<a id="continue" href="${esc(hadithAddress(last))}">${icon("bookmark")}
           <span><small>${s.continueReading}</small>${esc(hadithLabel(last, lang))}</span>${icon("forward")}</a>` : ""}
         <h2 class="sr-only">${s.booksHeading}</h2>
@@ -50,6 +53,11 @@ export async function renderHome(container: HTMLElement) {
       openQuery(new FormData(e.target as HTMLFormElement));
     });
     bindHadiths(container);
+    const reminder = container.querySelector("#reminder");
+    reminder?.querySelector("button")!.addEventListener("click", () => {
+      changeSettings({ reminder_closed: version });
+      reminder.remove();
+    });
   } catch (err) {
     console.error(err);
     container.innerHTML = `<div class="page"><p class="error" role="alert">${s.loadBooksError}</p></div>`;

@@ -164,6 +164,8 @@ for (let i = 0; i < 10; i++) {
 const used = adb("shell", "dumpsys", "activity", "processes", APP).toString();
 if (/com\.google\.android\.gms\/\.fonts/.test(used)) throw new Error("The app uses the font service of Google Play services");
 
+if (/permission\.INTERNET/.test(adb("shell", "dumpsys", "package", APP).toString())) throw new Error("The app may go online");
+
 await tap("#nav-settings");
 await until("settings", 15, () => js(`${count(".settings")} === 1`));
 await tap("[name=theme][value=Light]");

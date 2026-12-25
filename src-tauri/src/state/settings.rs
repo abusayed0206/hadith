@@ -30,6 +30,8 @@ pub struct AppSettings {
     pub saved: Vec<String>,
     /// ID of the hadith that was read last
     pub last: Option<String>,
+    /// The version whose update reminder the reader closed
+    pub reminder_closed: Option<String>,
 }
 
 impl Default for AppSettings {
@@ -41,6 +43,7 @@ impl Default for AppSettings {
             text_size: 100,
             saved: Vec::new(),
             last: None,
+            reminder_closed: None,
         }
     }
 }

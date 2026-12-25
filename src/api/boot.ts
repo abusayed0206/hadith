@@ -5,7 +5,7 @@ import type { Hadith } from "./hadith";
 declare global {
   interface Window {
     /** Put there by src-tauri/src/boot.rs before the page loads */
-    __BOOT__?: { settings: AppState; books: Book[]; today: Hadith | null };
+    __BOOT__?: { settings: AppState; books: Book[]; today: Hadith | null; store: boolean };
   }
 }
 

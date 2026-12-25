@@ -105,6 +105,7 @@ export async function checkApp({ js, shot }) {
   await until("the list of kept hadiths", 10, `${count("#kept .hadith")} === 1`);
   await js(go("#/settings"));
   await until("settings", 10, `${count(".settings")} === 1`);
+  await until("the version and the update button", 5, `${count("#version a[href$=latest]")} === 1`);
   await js(click("[name=theme][value=Dark]"));
   await until("dark theme", 10, `${theme} === "dark"`);
   await shot("7-dark");

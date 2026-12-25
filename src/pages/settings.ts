@@ -1,6 +1,7 @@
 import { changeSettings } from "../api/settings";
 import { icon } from "../components/icons";
 import { t } from "../i18n";
+import { versionLine } from "../release";
 import { showTitle } from "../shell";
 import { appStore, type AppState } from "../state/store";
 
@@ -26,6 +27,7 @@ export function renderSettings(container: HTMLElement) {
       </form>
       <a id="to-ai" class="more" href="#/ai">${icon("ai")}<span>${s.aiTitle}</span>${icon("forward")}</a>
       <a id="to-about" class="more" href="#/about">${icon("about")}<span>${s.aboutTitle}</span>${icon("forward")}</a>
+      ${versionLine()}
     </div>`;
   container.querySelector("form")!.addEventListener("change", e => {
     const { name, value, checked } = e.target as HTMLInputElement;

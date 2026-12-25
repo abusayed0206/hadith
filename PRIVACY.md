@@ -7,7 +7,7 @@ This policy covers the Hadith Bangla app on Windows, Linux, macOS and Android. T
 *Last updated: 25 December 2026*
 
 - **On your device:** the app stores the hadith database and your choices: language, theme, text size, the hadiths you keep, and the last hadith you read. What you search for is not saved.
-- **Internet:** all hadiths are inside the app, so reading and searching work without internet. A link opens in your browser only when you choose it; that website has its own policy.
+- **Internet:** all hadiths are inside the app, so reading and searching work without internet. The app never connects by itself, not even to look for updates. On Android it does not have permission to use the internet. A link opens in your browser only when you choose it; that website has its own policy.
 - **Ask AI:** this opens [hadith.sayed.app](https://hadith.sayed.app) in your browser. If you open it from a search, the address contains your search words. The app itself sends nothing.
 - **Children:** the app is for a general audience and collects no data from anyone.
 - **Deleting:** uninstall the app. On Windows (installer version), Linux and macOS, also delete its data folder, `app.sayed.hadith`.

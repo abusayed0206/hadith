@@ -121,6 +121,9 @@ const strings = {
     mcpChatGpt: "Turn on developer mode in the settings for apps and connectors, then create a connector with the address above.",
     mcpEditors: "Run this command in a terminal and choose your app.",
     openPage: "Open the page",
+    version: "Version",
+    seeUpdate: "See the newest version",
+    oldVersion: "This version is more than six months old. There may be a newer one.",
   },
   Bn: {
     appTitle: "হাদিস বাংলা",
@@ -239,6 +242,9 @@ const strings = {
     mcpChatGpt: "অ্যাপ ও কানেক্টরের সেটিংসে developer mode চালু করুন। তারপর ওপরের ঠিকানা দিয়ে একটি connector তৈরি করুন।",
     mcpEditors: "টার্মিনালে এই কমান্ডটি চালিয়ে আপনার অ্যাপটি বেছে নিন।",
     openPage: "পাতাটি খুলুন",
+    version: "সংস্করণ",
+    seeUpdate: "নতুন সংস্করণ দেখুন",
+    oldVersion: "এই সংস্করণটি ছয় মাসের বেশি পুরোনো। নতুন সংস্করণ থাকতে পারে।",
   },
 } as const;
 
