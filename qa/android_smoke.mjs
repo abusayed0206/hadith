@@ -73,7 +73,9 @@ async function tap(selector) {
   await until(`${selector} is still`, 15, async () => {
     const before = point;
     point = await target();
-    return point && point === before;
+    // Not while the system shows its own animation: it would swallow the tap
+    const front = /topResumedActivity.*app\.sayed\.hadith/.test(adb("shell", "dumpsys", "activity", "activities").toString());
+    return front && point && point === before;
   });
   adb("shell", "input", "tap", ...point.split(" ").map((n) => String(Math.round(Number(n)))));
 }
