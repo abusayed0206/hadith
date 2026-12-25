@@ -113,23 +113,26 @@ await tap("#results .hadith-number");
 await until("a hadith from the results", 30, () => js(`${count(".copy-link")} === 1`));
 shot("4-hadith");
 await fits("A hadith");
-await tap("[data-picture]");
-await until("a picture", 5, () => js(`document.querySelector(".picture img")?.naturalWidth === 1080 && !document.querySelector("[data-do=share]").disabled`));
-await sleep(3000); // the emulator paints it late
-shot("4-picture");
 const activities = () => adb("shell", "dumpsys", "activity", "activities").toString();
-await tap("[data-do=share]");
-await until("the share window of Android", 30, () => /topResumedActivity.*(chooser|resolver|intentresolver)/i.test(activities()));
-await sleep(1500);
-shot("4-share");
-back();
-await until("the app after sharing", 15, () => /topResumedActivity.*app\.sayed\.hadith/.test(activities()));
-const shared = adb("shell", "run-as", APP, "sh", "-c", "'wc -c cache/*.png cache/pictures/*.png'").toString();
-console.log(shared);
-if ([...shared.matchAll(/(\d+) cache/g)].some(([, bytes]) => Number(bytes) < 10000)) throw new Error("The shared picture is empty");
-if (await js(`document.querySelector(".picture [role=status]").textContent`)) throw new Error("Sharing showed an error");
-back();
-await until("the hadith after Back from the picture", 15, () => js(`${count("dialog")} === 0 && ${count(".copy-link")} === 1`));
+// Back once closed the whole app here, one time in four
+for (let round = 1; round <= 5; round++) {
+  await tap("[data-picture]");
+  await until("a picture", 5, () => js(`document.querySelector(".picture img")?.naturalWidth === 1080 && !document.querySelector("[data-do=share]").disabled`));
+  await sleep(3000); // the emulator paints it late
+  if (round === 1) shot("4-picture");
+  await tap("[data-do=share]");
+  await until("the share window of Android", 30, () => /topResumedActivity.*(chooser|resolver|intentresolver)/i.test(activities()));
+  await sleep(1500);
+  if (round === 1) shot("4-share");
+  back();
+  await until("the app after sharing", 15, () => /topResumedActivity.*app\.sayed\.hadith/.test(activities()));
+  const shared = adb("shell", "run-as", APP, "sh", "-c", "'wc -c cache/*.png cache/pictures/*.png'").toString();
+  console.log(shared);
+  if ([...shared.matchAll(/(\d+) cache/g)].some(([, bytes]) => Number(bytes) < 10000)) throw new Error("The shared picture is empty");
+  if (await js(`document.querySelector(".picture [role=status]").textContent`)) throw new Error("Sharing showed an error");
+  back();
+  await until("the hadith after Back from the picture", 15, () => js(`${count("dialog")} === 0 && ${count(".copy-link")} === 1`));
+}
 back();
 await until("the results after Back", 30, () => js(`${count("#results .hadith")} === 20`));
 back();

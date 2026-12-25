@@ -12,11 +12,45 @@ android {
     }
 }
 E
-# Both system bars lie on the app's dark green, so their icons must be light in every theme.
+# Our own main window. Both system bars lie on the app's dark green, so their icons must be light in every theme.
+# Back goes straight to the page: through Tauri's listener it sometimes closed the app after a picture was shared.
 activity=$(find src-tauri/gen/android/app/src/main/java -name MainActivity.kt)
-bars='androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)'
-sed -i.bak "s/enableEdgeToEdge()/enableEdgeToEdge($bars, $bars)/" "$activity" && rm "$activity.bak"
-grep -q 'SystemBarStyle' "$activity"
+cat > "$activity" <<'E'
+package app.sayed.hadith
+
+import android.annotation.SuppressLint
+import android.graphics.Color
+import android.os.Bundle
+import android.webkit.WebView
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
+
+class MainActivity : TauriActivity() {
+  private var page: WebView? = null
+
+  override fun onCreate(savedInstanceState: Bundle?) {
+    enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))
+    super.onCreate(savedInstanceState)
+  }
+
+  override fun onWebViewCreate(webView: WebView) {
+    page = webView
+  }
+
+  @SuppressLint("MissingSuperCall")
+  @Deprecated("Android 16 has a newer way, which the manifest turns off so that all versions behave the same")
+  override fun onBackPressed() {
+    val view = page
+    if (view == null) {
+      moveTaskToBack(true)
+      return
+    }
+    view.evaluateJavascript("window.goBack ? window.goBack() : false") { wentBack ->
+      if (wentBack != "true") moveTaskToBack(true)
+    }
+  }
+}
+E
 # The app's green from the first moment, instead of a white screen
 themes=$(find src-tauri/gen/android/app/src/main/res -name 'themes.xml')
 sed -i.bak 's|</style>|  <item name="android:windowBackground">#0c3b38</item>\
@@ -38,3 +72,6 @@ grep -q 'EmojiCompatInitializer' $manifest
 sed -i.bak 's|<uses-permission android:name="android.permission.INTERNET" */>|<uses-permission android:name="android.permission.INTERNET" tools:node="remove" />|' $manifest
 rm -f $manifest.bak
 grep -q 'INTERNET" tools:node="remove"' $manifest
+sed -i.bak 's|<application|<application android:enableOnBackInvokedCallback="false"|' $manifest
+rm -f $manifest.bak
+grep -q 'enableOnBackInvokedCallback="false"' $manifest

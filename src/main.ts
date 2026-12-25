@@ -1,7 +1,7 @@
 import { listen } from "@tauri-apps/api/event";
 import { listBooks } from "./api/catalog";
 import { boot } from "./api/boot";
-import { followBack } from "./back";
+import { answerBack } from "./back";
 import { prepareDatabase, prepareSearch } from "./api/hadith";
 import { changeSettings } from "./api/settings";
 import { showRows } from "./components/hadith-list";
@@ -143,6 +143,7 @@ async function init() {
   // Rust sent the books with the page, unless this is the first start after an install or update
   if (!boot?.books.length) await waitForDatabase();
   delete document.body.dataset.preparing;
+  answerBack();
   bindKeys();
   rememberPlace();
 
@@ -155,7 +156,6 @@ async function init() {
   });
   router.subscribe(() => {
     if (drawn) places.set(shown, here());
-    followBack(router.canGoBack);
     renderPage(router.returning ? places.get(router.position) : undefined);
     main.focus({ preventScroll: true });
   });

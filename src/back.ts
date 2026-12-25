@@ -1,20 +1,17 @@
-import { onBackButtonPress } from "@tauri-apps/api/app";
-import type { PluginListener } from "@tauri-apps/api/core";
-import { isPhone } from "./platform";
+import { router } from "./router";
 
-let listener: Promise<PluginListener> | undefined;
+declare global {
+  interface Window { goBack?: () => boolean }
+}
 
 /**
- * Android's Back button. While there is something to go back to, we do it ourselves: the WebView forgets
- * pages that it believes were opened without a tap, says it cannot go back, and Android closes the app.
- * On the first page Android decides, and leaves the app.
+ * Android's Back button: MainActivity (scripts/android-init.sh) calls this, and leaves the app on false.
+ * The WebView's own "can go back" is no help. It forgets pages that it believes were opened without a tap.
  */
-export function followBack(inside: boolean) {
-  if (!isPhone) return;
-  if (inside) {
-    listener ??= onBackButtonPress(() => { history.back(); });
-  } else {
-    listener?.then(l => l.unregister()).catch(console.error);
-    listener = undefined;
-  }
+export function answerBack() {
+  window.goBack = () => {
+    const inside = router.canGoBack || document.querySelector("dialog[open]") !== null;
+    if (inside) history.back();
+    return inside;
+  };
 }
