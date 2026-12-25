@@ -5,11 +5,11 @@
   const WIDTH = 1080, EDGE = 84, MOST = 10;
   // Feeds show 4:5 in full. Stories are 9:16, and the apps cover their top and bottom with their own buttons.
   const SIZES = { post: { height: 1350, top: 62, bottom: 84 }, story: { height: 1920, top: 270, bottom: 400 } };
-  const SERIF = '"Hadith Card", "Noto Naskh Arabic", serif';
+  const SERIF = '"Hadith Card", "Scheherazade New", serif';
   const LANGS = {
     bn: { name: "বাংলা", text: ".hadith-bangla", note: ".about-bangla", font: SERIF, line: 1.65 },
     en: { name: "English", text: ".hadith-english", note: ".about-english", font: SERIF, line: 1.5 },
-    ar: { name: "العربية", text: ".hadith-arabic", note: ".about-arabic", font: '"Noto Naskh Arabic", serif', line: 1.9 },
+    ar: { name: "العربية", text: ".hadith-arabic", note: ".about-arabic", font: '"Scheherazade New", serif', line: 1.9 },
   };
   const ARABIC = {
     bukhari: "صحيح البخاري", muslim: "صحيح مسلم", abudawud: "سنن أبي داود", tirmidhi: "جامع الترمذي",
@@ -67,6 +67,13 @@
       }
       if (line) lines.push(line);
     }
+    // Each line is drawn alone. Where Arabic goes on over a break, a direction mark on both sides
+    // keeps brackets and full stops in their place. The same as in the app.
+    const rtl = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/;
+    for (let i = 1; i < lines.length; i++) {
+      const before = lines[i - 1].match(/\p{L}(?=\P{L}*$)/u)?.[0], after = lines[i].match(/\p{L}/u)?.[0];
+      if (before && after && rtl.test(before) && rtl.test(after)) { lines[i - 1] += "\u200f"; lines[i] = `\u200f${lines[i]}`; }
+    }
     return lines;
   }
 
@@ -103,20 +110,20 @@
         Object.assign(p, { font: `${points}px ${face}`, fillStyle: color, textAlign: align, direction, textBaseline: "middle" });
         p.fillText(words, x, y, wide);
       };
-      p.fillStyle = "#0f3d2e";
+      p.fillStyle = "#0c3b38";
       p.fillRect(0, 0, WIDTH, HEIGHT);
       p.drawImage(logo, EDGE, HEAD, 104, 104);
-      put("হাদিস বাংলা", EDGE + 128, HEAD + 54, 44, "#e3c982");
-      if (count > 1) put(`${n + 1} / ${count}`, WIDTH - EDGE, HEAD + 54, 34, "#e3c982", SERIF, "right");
+      put("হাদিস বাংলা", EDGE + 128, HEAD + 54, 44, "#ecd08c");
+      if (count > 1) put(`${n + 1} / ${count}`, WIDTH - EDGE, HEAD + 54, 34, "#ecd08c", SERIF, "right");
       const own = lines.slice(n * each, (n + 1) * each), step = px * line;
       const start = TOP + (count > 1 ? 0 : (room - own.length * step) / 2) + step / 2;
       const rtl = lang === "ar";
-      own.forEach((x, i) => put(x, rtl ? WIDTH - EDGE : EDGE, start + i * step, px, "#f6f1e4", font, rtl ? "right" : "left", rtl ? "rtl" : "ltr"));
-      p.fillStyle = "#c9a24a";
+      own.forEach((x, i) => put(x, rtl ? WIDTH - EDGE : EDGE, start + i * step, px, "#ffffff", font, rtl ? "right" : "left", rtl ? "rtl" : "ltr"));
+      p.fillStyle = "#7fa8a1";
       p.fillRect(EDGE, bottom, wide, 2);
-      small.forEach((x, i) => put(x, EDGE, bottom + 40 + i * 45, 31, "#cfd8cf"));
-      put(ref, EDGE, HEIGHT - FOOT - 14, 44, "#e3c982", font);
-      put(SITE.replace("https://", ""), WIDTH - EDGE, HEIGHT - FOOT - 14, 36, "#f6f1e4", SERIF, "right");
+      small.forEach((x, i) => put(x, EDGE, bottom + 40 + i * 45, 31, "#bcd6d1"));
+      put(ref, EDGE, HEIGHT - FOOT - 14, 44, "#ecd08c", font);
+      put(SITE.replace("https://", ""), WIDTH - EDGE, HEIGHT - FOOT - 14, 36, "#ffffff", SERIF, "right");
       return new Promise((done, fail) => canvas.toBlob((blob) => (blob ? done(blob) : fail(new Error("no image"))), "image/png"));
     }));
   }

@@ -19,11 +19,11 @@ TABS = {"bukhari": "বুখারী", "muslim": "মুসলিম", "abudaw
         "ibnmajah": "ইবনে মাজাহ", "malik": "মালিক", "daraqutni": "দারাকুতনী"}
 MCP = "https://hadith.sayed.app/mcp"
 STORE = "https://apps.microsoft.com/detail/9p7l7bvszjq3"
-# The version of the apps to link to, such as "0.2.0". None: not published yet, so the home page says "soon".
-# 0.1.0 must not be linked: most of its Bangla texts stand beside the wrong hadith.
+# The version whose files the home page offers, such as "0.2.0". None: its cards lead to the page of all releases.
 RELEASE = None
 # True once the assistant is on at app.mintlify.com/products/assistant. It needs a paid plan.
 ASSISTANT = False
+RELEASES = "https://github.com/abusayed0206/hadith/releases"
 BANGLA_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
 
 
@@ -171,18 +171,26 @@ def main():
         tabs.append({"tab": TABS[b["id"]], "groups": [{"group": b["name_bn"], "pages": [f"{b['id']}/index", *own]}]})
     write(SITE / "navigation.json", json.dumps({"tabs": tabs}, ensure_ascii=False, indent=1) + "\n")
 
-    cards = "\n".join(f'  <Card title={quoted(b["name_bn"])} href="/{b["id"]}/index">\n    <span lang="en">{b["name_en"]}</span><span className="second-line">{bangla_number(count[b["id"]])}টি হাদিস</span>\n  </Card>' for b in books)
-    # A card without a link is an app that is not published yet
-    def app(title, icon, note, url):
-        link = f' href="{url}"' if url else ""
-        return f'  <Card title="{title}" icon="{icon}"{link}>\n    {note if url else "শীঘ্রই আসছে"}\n  </Card>'
+    shelf = "\n".join(f"""  <a className="shelf-book" href="/{b['id']}/index">
+    <span className="binding binding-{b['id']}" lang="ar">{b['name_ar']}</span>
+    <span className="shelf-name">{b['name_bn']}</span>
+    <span className="second-line">{bangla_number(count[b['id']])}টি হাদিস</span>
+  </a>""" for b in books)
 
-    release = f"https://github.com/abusayed0206/hadith/releases/tag/v{RELEASE}" if RELEASE else None
+    def app(title, icon, note, file):
+        """`file`: its name in the release, a whole address, or "" for an app that is not published yet."""
+        url = file if "/" in file else f"{RELEASES}/download/v{RELEASE}/{file.format(RELEASE)}" if RELEASE else RELEASES
+        return f'  <Card title="{title}" icon="{icon}"' + (f' href="{url}"' if file else "") + f">\n    {note}\n  </Card>"
+
     apps = "\n".join(app(*a) for a in (
-        ("Microsoft Store", "microsoft", "Windows 10 ও 11", STORE if RELEASE else None),
-        ("Windows", "windows", "ইনস্টলার (.exe)", release),
-        ("macOS", "apple", "Apple Silicon ও Intel (.dmg)", release),
-        ("Android", "android", "APK", release)))
+        ("Microsoft Store", "microsoft", "Windows 10 ও 11, নিজে নিজে আপডেট হয়", STORE),
+        ("Windows", "windows", "ইনস্টলার (.exe)", "Hadith-Bangla_{}_x64-setup.exe"),
+        ("Android", "android", "APK", "hadith-bangla-{}.apk"),
+        ("F-Droid", "box-open", "শীঘ্রই আসছে", ""),
+        ("Mac, Apple Silicon", "apple", "M1 বা নতুন (.dmg)", "Hadith-Bangla_{}_aarch64.dmg"),
+        ("Mac, Intel", "apple", "পুরোনো Mac (.dmg)", "Hadith-Bangla_{}_x64.dmg"),
+        ("Linux", "linux", "deb, rpm ও AppImage", f"{RELEASES}/latest"),
+        ("সোর্স কোড", "github", "GitHub", "https://github.com/abusayed0206/hadith")))
     write(SITE / "index.mdx", f"""---
 title: "হাদিস বাংলা"
 sidebarTitle: "গ্রন্থসমূহ"
@@ -191,13 +199,13 @@ description: "{bangla_number(len(books))}টি গ্রন্থের {bangla
 
 একটি হাদিস সরাসরি খুলতে গ্রন্থের নাম ও নম্বর লিখে খুঁজুন, যেমন "সহিহ বুখারী ৫২"। প্রশ্ন থাকলে [AI-কে জিজ্ঞাসা করুন](/ai)।
 
-<Columns cols={{2}}>
-{cards}
-</Columns>
+<div className="shelf">
+{shelf}
+</div>
 
 ## অ্যাপ
 
-সব হাদিস অ্যাপের ভেতরেই থাকে, তাই ইন্টারনেট ছাড়াই পড়া ও খোঁজা যায়।
+সব হাদিস অ্যাপের ভেতরেই থাকে, তাই ইন্টারনেট ছাড়াই পড়া ও খোঁজা যায়।{"" if RELEASE else " নতুন সংস্করণ ০.২.০ শীঘ্রই আসছে।"}
 
 <Columns cols={{2}}>
 {apps}
