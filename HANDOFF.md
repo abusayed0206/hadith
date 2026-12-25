@@ -4,6 +4,8 @@ Written 24 December 2026. It explains how to turn this Windows app into one rele
 
 **Template:** [`lawsofbangladesh/apps`](https://github.com/lawsofbangladesh/apps) (your Laws app). Its release 0.2.0 went through this whole pipeline on 24 December 2026, in about 15 minutes. Copy from there first. The Quran app ([`abusayed0206/banglaquran-apps`](https://github.com/abusayed0206/banglaquran-apps)) is the second example, mainly for F-Droid.
 
+> **Update, 25 December 2026.** Section 3 is done except the share card (point 10), and the pipeline in section 4 is in place except F-Droid, the store texts and `check-listings.mjs`. The repository is public. The Release workflow builds and tests Windows, Linux, macOS and Android ([first complete run](https://github.com/abusayed0206/hadith/actions/runs/51690538528)). The database is made by `python data/build.py` in the workflow, not committed. Without the signing secrets a manual run gives a `TEST-ONLY` APK with a throwaway key, and a tag stops. Sections 1, 3 and 12 describe the state before this.
+
 **Rule:** never build Android, Windows or Rust on the PC without asking Abu Sayed first. Use GitHub Actions. Never tag, release or submit to a store until they ask.
 
 ## 1. Where things stand
@@ -228,11 +230,11 @@ One text for all stores, in `fastlane/metadata/android/en-US` and `bn`:
 
 ## 9. Order of work
 
-- [ ] Licence, notice and README, then make the repository public
+- [x] Licence, notice and README, then make the repository public
 - [ ] Android key made and backed up twice (section 7)
-- [ ] Section 3, points 1 to 3: names repaired, new database, safe update. Test an update over 0.1.0
-- [ ] Section 4: pipeline copied, Windows and Linux building
-- [ ] macOS
+- [x] Section 3, points 1 to 3: names repaired, new database, safe update. Test an update over 0.1.0
+- [x] Section 4: pipeline copied, Windows and Linux building
+- [x] macOS
 - [ ] Android: packed database, phone screens, signing key
 - [ ] Privacy page, store texts and screenshots
 - [ ] Trial run of the whole release, then the tag
