@@ -66,7 +66,7 @@ fn add_go_menu(app: &tauri::AppHandle) -> tauri::Result<()> {
         ],
     )?;
     let menu = Menu::default(app)?;
-    menu.append(&go)?;
+    menu.insert(&go, 4)?; // after View
     app.set_menu(menu)?;
     app.on_menu_event(|app, event| {
         let _ = app.emit("menu", event.id().as_ref());

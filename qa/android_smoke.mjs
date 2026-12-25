@@ -112,7 +112,7 @@ shot("4-hadith");
 await fits("A hadith");
 await tap("[data-picture]");
 await until("a picture", 30, () => js(`document.querySelector(".picture img")?.naturalWidth === 1080 && !document.querySelector("[data-do=share]").disabled`));
-await sleep(500);
+await sleep(3000); // the emulator paints it late
 shot("4-picture");
 const activities = () => adb("shell", "dumpsys", "activity", "activities").toString();
 await tap("[data-do=share]");

@@ -10,6 +10,7 @@ export async function renderChapter(container: HTMLElement, bookId: string, chap
   const lang = appStore.get().ui_language;
   const s = t(lang);
   const chapters = await getBookChapters(bookId).catch(err => { console.error(err); return [] as Chapter[]; });
+  if (!container.isConnected) return; // the reader went on
   const at = chapters.findIndex(c => c.number === chapter);
   const name = (c?: Chapter) => (lang === "Bn" ? c?.name_bn : c?.name_en) ?? s.allHadiths;
   const book = getBookName(bookId, lang);

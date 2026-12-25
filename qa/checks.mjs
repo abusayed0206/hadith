@@ -39,7 +39,7 @@ export async function checkApp({ js, shot }) {
   for (const query of ["রোযা", "fasting", "الصَّلَاة"]) {
     await js(fill("#search [name=query]", query));
     await js(click("#search button"));
-    await until(`search for ${query}`, 20, `document.querySelector("#results")?.previousElementSibling.elements.query.value === ${JSON.stringify(query)} && ${count("#results .hadith")} === 20`);
+    await until(`search for ${query}`, 20, `document.querySelector("#results")?.previousElementSibling.elements.query.defaultValue === ${JSON.stringify(query)} && ${count("#results .hadith")} === 20`);
   }
   await js(click("#results .load-more"));
   await until("more results", 20, `${count("#results .hadith")} === 40`);

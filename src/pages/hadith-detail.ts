@@ -15,6 +15,7 @@ export async function renderHadithDetail(container: HTMLElement, bookId: string,
     const chapter = lang === "Bn" ? hadith.chapter_bn : hadith.chapter_en;
     if (chapter) up.push({ name: chapter, href: chapterAddress(bookId, hadith.chapter) });
     const [previous, next] = await getAround(hadith.id);
+    if (!container.isConnected) return; // the reader went on
     container.innerHTML = `
       <div class="page">
         ${showTitle(chapter ?? book, up)}
@@ -28,6 +29,7 @@ export async function renderHadithDetail(container: HTMLElement, bookId: string,
     showContents(bookId, hadith.chapter).catch(console.error);
   } catch (err) {
     console.error(err);
+    if (!container.isConnected) return; // the reader went on
     const missing = String(err).includes("not found");
     showContents();
     container.innerHTML = `<div class="page">${showTitle(book, up)}<div id="hadith"><p class="error" role="alert">${missing ? s.notFound : s.loadError}<br />

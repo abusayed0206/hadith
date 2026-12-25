@@ -17,6 +17,7 @@ export async function renderSearch(container: HTMLElement, params: Record<string
   const value = (name: string) => `value="${esc(params[name] ?? "")}"`;
   const narrowed = ["book_id", "narrator", "grade", "chapter"].some(name => params[name]);
   const [books, grades] = await Promise.all([listBooks(), listGrades().catch(() => [])]);
+  if (!container.isConnected) return; // the reader went on
   container.innerHTML = `
     <div class="page">
       <h1>${s.searchBtn}</h1>

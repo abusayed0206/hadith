@@ -11,6 +11,7 @@ export async function renderBook(container: HTMLElement, bookId: string) {
   const s = t(lang);
   try {
     const chapters = await getBookChapters(bookId);
+    if (!container.isConnected) return; // the reader went on
     // The Mac window has the chapters in their own column, so a book opens at its first text
     if (isMac && chapters.length) return renderChapter(container, bookId, chapters[0].number);
     showContents();

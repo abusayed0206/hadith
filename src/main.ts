@@ -23,29 +23,37 @@ interface Place { top: number; rows: number }
 /** Where the reader was on each page of the history, so that Back returns to the same line. */
 const places = new Map<number, Place>();
 let shown = router.position;
+let drawn = false;
 const here = (): Place => ({ top: main.scrollTop, rows: main.querySelectorAll(".hadith").length });
 
 async function renderPage(place?: Place) {
   const { path, params } = router.currentRoute;
   const position = (shown = router.position);
+  drawn = false;
   showRows(place?.rows ?? 0);
   await renderShell();
   if (!["/book", "/chapter", "/hadith"].includes(path)) showContents();
+  // Its own box for every page: one that is still loading when the reader goes on never draws over the next
+  if (position !== router.position) return;
+  const page = document.createElement("div");
+  main.replaceChildren(page);
   main.scrollTop = 0;
 
-  if (path === "/") await renderHome(main);
-  else if (path === "/book" && params.id) await renderBook(main, params.id);
-  else if (path === "/chapter" && params.bookId) await renderChapter(main, params.bookId, params.chapter ? Number(params.chapter) : null);
-  else if (path === "/hadith" && params.bookId && params.number) await renderHadithDetail(main, params.bookId, params.number);
-  else if (path === "/search") await renderSearch(main, params);
-  else if (path === "/settings") renderSettings(main);
-  else if (path === "/about") renderAbout(main);
+  if (path === "/") await renderHome(page);
+  else if (path === "/book" && params.id) await renderBook(page, params.id);
+  else if (path === "/chapter" && params.bookId) await renderChapter(page, params.bookId, params.chapter ? Number(params.chapter) : null);
+  else if (path === "/hadith" && params.bookId && params.number) await renderHadithDetail(page, params.bookId, params.number);
+  else if (path === "/search") await renderSearch(page, params);
+  else if (path === "/settings") renderSettings(page);
+  else if (path === "/about") renderAbout(page);
   else {
     const s = t(appStore.get().ui_language);
     showTitle(s.appTitle);
-    main.innerHTML = `<div class="page"><p class="empty">${s.pageMissing}</p><a class="button" href="#/">${s.booksHeading}</a></div>`;
+    page.innerHTML = `<div class="page"><p class="empty">${s.pageMissing}</p><a class="button" href="#/">${s.booksHeading}</a></div>`;
   }
-  if (place && position === router.position) main.scrollTop = place.top;
+  if (!page.isConnected) return;
+  if (place) main.scrollTop = place.top;
+  drawn = true;
 }
 
 async function waitForDatabase(): Promise<void> {
@@ -122,7 +130,7 @@ async function init() {
     else document.documentElement.dataset.theme = state.theme.toLowerCase();
   });
   router.subscribe(() => {
-    places.set(shown, here());
+    if (drawn) places.set(shown, here());
     renderPage(router.returning ? places.get(router.position) : undefined);
     main.focus({ preventScroll: true });
   });
