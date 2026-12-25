@@ -145,7 +145,19 @@ back();
 await until("chapters after Back", 15, () => js(`${count(".chapter-card")} > 50`));
 back();
 await until("home after Back from a book", 15, () => js(`${count(".book-card")} === 8`));
-if (!running()) throw new Error("Back closed the app");
+// Quick readers: Back must never leave the app from inside a book
+for (let i = 0; i < 10; i++) {
+  await tap(".book-card");
+  await until(`chapters, round ${i + 1}`, 30, () => js(`${count(".chapter-card")} > 50`));
+  await tap(".chapter-card");
+  await until("hadiths", 30, () => js(`${count(".hadith")} > 5`));
+  back();
+  await until("chapters", 15, () => js(`${count(".chapter-card")} > 50`));
+  back();
+  await until("home", 15, () => js(`${count(".book-card")} === 8`));
+  await sleep(500);
+  if (!/topResumedActivity.*app\.sayed\.hadith/.test(activities())) throw new Error("Back closed the app");
+}
 
 await tap("#nav-settings");
 await until("settings", 15, () => js(`${count(".settings")} === 1`));

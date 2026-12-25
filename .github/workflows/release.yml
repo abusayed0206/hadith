@@ -383,7 +383,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disk-size: 4G
-          script: node qa/android_smoke.mjs test.apk screenshots || (adb logcat -d | grep -iE 'panic|fatal|F DEBUG|console|rust' | tail -60; exit 1)
+          script: node qa/android_smoke.mjs test.apk screenshots || (adb logcat -d -b all > screenshots/logcat.txt; adb logcat -d | grep -iE 'panic|fatal|F DEBUG|console|rust' | tail -60; exit 1)
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() && matrix.kind == 'test' }}
         with:
