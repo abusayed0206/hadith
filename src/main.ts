@@ -5,6 +5,7 @@ import { prepareDatabase, prepareSearch } from "./api/hadith";
 import { changeSettings } from "./api/settings";
 import { showRows } from "./components/hadith-list";
 import { t } from "./i18n";
+import { renderAi } from "./pages/ai";
 import { renderAbout } from "./pages/about";
 import { renderBook } from "./pages/book";
 import { renderChapter } from "./pages/chapter";
@@ -49,6 +50,7 @@ async function renderPage(place?: Place) {
   else if (path === "/kept") await renderKept(page);
   else if (path === "/settings") renderSettings(page);
   else if (path === "/about") renderAbout(page);
+  else if (path === "/ai") renderAi(page);
   else {
     const s = t(appStore.get().ui_language);
     showTitle(s.appTitle);

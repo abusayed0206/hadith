@@ -76,11 +76,11 @@ export async function checkApp({ js, shot }) {
   await until("the hadith is kept", 5, `document.querySelector("[data-keep]").ariaPressed === "true"`);
   await js(click("[data-picture]"));
   const drawn = `document.querySelector(".picture img")?.naturalWidth === 1080 && !document.querySelector(".picture [data-do=save]").disabled`;
-  await until("a picture of the hadith", 20, drawn);
+  await until("a picture of the hadith", 5, drawn);
   await shot("5-picture");
   await js(click(".picture [name=card][value=both]"));
   await js(click(".picture [name=shape][value=story]"));
-  await until("a tall picture in Arabic and Bangla", 20, `${drawn} && document.querySelector(".picture img").naturalHeight === 1920`);
+  await until("a tall picture in Arabic and Bangla", 5, `${drawn} && document.querySelector(".picture img").naturalHeight === 1920`);
   await shot("5-picture-story");
   await js(click(".picture [data-do=close]"));
   await until("the hadith after closing the picture", 10, `${count("dialog")} === 0 && ${count(".copy-link")} === 1`);
@@ -94,6 +94,8 @@ export async function checkApp({ js, shot }) {
   await until("a clear message for a wrong number", 15, has("এই হাদিসটি পাওয়া যায়নি".normalize("NFC")) + ` || ${count("#hadith .error")} === 1`);
   await until("no empty values", 5, `!/undefined|null|NaN/.test(${main}.innerText)`);
 
+  await js(go("#/ai"));
+  await until("AI and MCP", 10, has("https://hadith.sayed.app/mcp"));
   await js(go("#/about"));
   await until("credits", 10, has("fawazahmed0/hadith-api"));
   await shot("6-about");

@@ -109,7 +109,7 @@ git tag v0.2.0
 git push origin v0.2.0
 ```
 
-7. Try the draft files, publish the release on GitHub, then upload to the stores.
+7. Try the draft files, publish the release on GitHub, then upload to the stores. Then set `RELEASE` in `data/pages.py` and publish the website, so that its home page links to the apps.
 
 The release should hold 12 files plus checksums:
 

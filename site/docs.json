@@ -9,7 +9,7 @@
   "background": { "color": { "light": "#FFFFFF", "dark": "#0E1A15" } },
   "fonts": { "family": "Noto Serif Bengali" },
   "search": { "prompt": "হাদিস খুঁজুন" },
-  "contextual": { "options": ["copy", "mcp"], "display": "toc" },
+  "contextual": { "options": ["assistant", "copy", "chatgpt", "claude", "mcp"], "display": "toc" },
   "seo": { "metatags": { "canonical": "https://hadith.sayed.app" } },
   "footer": { "socials": { "website": "https://sayed.app" } },
   "navigation": { "$ref": "./navigation.json" }

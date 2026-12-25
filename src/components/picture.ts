@@ -122,7 +122,7 @@ async function draw({ texts, ref, extra, numberFont, lang }: Card): Promise<Blob
   }
   if (pages.length > MOST) return [];
 
-  return Promise.all(pages.map((page, n) => {
+  return pages.map((page, n) => {
     const canvas = Object.assign(document.createElement("canvas"), { width: WIDTH, height });
     const p = canvas.getContext("2d")!;
     const put = (words: string, y: number, font: string, fillStyle: string, right = false, rtl = false) => {
@@ -147,8 +147,10 @@ async function draw({ texts, ref, extra, numberFont, lang }: Card): Promise<Blob
     small.forEach((x, i) => put(x, bottom + 40 + i * 45, `31px ${BANGLA}`, quiet));
     put(ref, height - foot - 14, `46px ${numberFont}`, accent);
     put("hadith.sayed.app", height - foot - 14, `34px ${LAYERS.english.font}`, quiet, true);
-    return new Promise<Blob>((done, fail) => canvas.toBlob(b => (b ? done(b) : fail(new Error("no picture"))), "image/png"));
-  }));
+    // Not toBlob: it waits for an idle moment, and a Pixel needed 13 seconds to find one
+    const png = atob(canvas.toDataURL("image/png").split(",")[1]);
+    return new Blob([Uint8Array.from(png, c => c.charCodeAt(0))], { type: "image/png" });
+  });
 }
 
 export async function openPicture(id: string) {
@@ -169,8 +171,8 @@ export async function openPicture(id: string) {
   box.innerHTML = `
     <header><h2>${s.pictureTitle}</h2><button class="tool" data-do="close" aria-label="${s.close}">${icon("close")}</button></header>
     <div class="preview">
-      <img alt="" />
-      <div class="turn"><button class="tool" data-do="previous" aria-label="${s.previousPicture}">${icon("back")}</button>
+      <img alt="" hidden />
+      <div class="turn" hidden><button class="tool" data-do="previous" aria-label="${s.previousPicture}">${icon("back")}</button>
         <span></span><button class="tool" data-do="next" aria-label="${s.nextPicture}">${icon("forward")}</button></div>
     </div>
     <form>

@@ -19,7 +19,8 @@ pub struct SearchParams {
 
 /// Every word must be there; its ending may differ. None: nothing to search for.
 fn match_expression(query: &str) -> Option<String> {
-    let words: Vec<_> = query_key(query)
+    // SQLite ends a search text at a null character
+    let words: Vec<_> = query_key(&query.replace(char::is_control, " "))
         .split_whitespace()
         .filter(|word| word.chars().any(char::is_alphanumeric))
         .map(|word| format!("\"{}\"*", word.replace('"', "\"\"")))
@@ -121,6 +122,7 @@ mod tests {
             "",
             "  ",
             "\"",
+            "\0fasting",
             "!!",
             "* OR",
             "a\"b",

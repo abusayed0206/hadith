@@ -1,5 +1,6 @@
 import { listBooks, listGrades } from "../api/catalog";
 import { prepareSearch, searchHadiths } from "../api/hadith";
+import { askLink } from "../components/ask-ai";
 import { esc } from "../components/hadith-card";
 import { renderHadithList } from "../components/hadith-list";
 import { icon } from "../components/icons";
@@ -12,19 +13,18 @@ import { appStore } from "../state/store";
 export async function renderSearch(container: HTMLElement, params: Record<string, string>) {
   const lang = appStore.get().ui_language;
   const s = t(lang);
-  showTitle(s.searchBtn);
+  showTitle(s.appTitle);
   const value = (name: string) => `value="${esc(params[name] ?? "")}"`;
   const narrowed = ["book_id", "narrator", "grade", "chapter"].some(name => params[name]);
   const [books, grades] = await Promise.all([listBooks(), listGrades().catch(() => [])]);
   if (!container.isConnected) return; // the reader went on
   container.innerHTML = `
     <div class="page">
-      <h1>${s.searchBtn}</h1>
+      <h1 class="sr-only">${s.searchBtn}</h1>
       <form id="search" class="search" role="search">
         <div class="big-search">
-          ${icon("search")}
           <input name="query" type="search" autocomplete="off" ${value("query")} placeholder="${s.queryPlaceholder}" aria-label="${s.queryPlaceholder}" />
-          <button class="button">${s.searchBtn}</button>
+          <button class="button" aria-label="${s.searchBtn}">${icon("search")}</button>
         </div>
         <details ${narrowed ? "open" : ""}>
           <summary>${s.filters}</summary>
@@ -38,6 +38,7 @@ export async function renderSearch(container: HTMLElement, params: Record<string
           </div>
         </details>
       </form>
+      ${params.query ? `<p class="ask">${askLink(params.query)}</p>` : ""}
       <div id="results"><p class="empty">${s.searchHint}</p></div>
     </div>`;
 

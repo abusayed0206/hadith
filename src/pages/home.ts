@@ -17,9 +17,8 @@ export async function renderHome(container: HTMLElement) {
       <h1 class="sr-only">${s.appTitle}</h1>
       <div class="cover">
         <form id="search" class="big-search" role="search">
-          ${icon("search")}
           <input name="query" type="search" autocomplete="off" required placeholder="${s.queryPlaceholder}" aria-label="${s.queryPlaceholder}" />
-          <button class="button">${s.searchBtn}</button>
+          <button class="button" aria-label="${s.searchBtn}">${icon("search")}</button>
         </form>
         ${today ? `
         <section id="today" aria-labelledby="today-title">
@@ -38,7 +37,7 @@ export async function renderHome(container: HTMLElement) {
       <div class="page books">
         ${last ? `<a id="continue" href="${esc(hadithAddress(last))}">${icon("bookmark")}
           <span><small>${s.continueReading}</small>${esc(hadithLabel(last, lang))}</span>${icon("forward")}</a>` : ""}
-        <h2>${s.booksHeading}</h2>
+        <h2 class="sr-only">${s.booksHeading}</h2>
         <div id="books-grid">${books.map(b => `
           <a class="book-card" href="#/book?id=${b.id}">
             ${bookCover(b)}

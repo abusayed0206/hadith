@@ -25,7 +25,7 @@ export async function renderShell() {
     ["/", "books", s.booksHeading, reading],
     ["/search", "search", s.searchBtn, path === "/search"],
     ["/kept", "bookmark", s.keptHadiths, path === "/kept"],
-    ["/settings", "settings", s.settings, path === "/settings" || path === "/about"],
+    ["/settings", "settings", s.settings, ["/settings", "/about", "/ai"].includes(path)],
   ] as const;
   const links = (from: number) => places.slice(from).map(([to, name, label, here]) =>
     `<a href="#${to}" id="nav-${name}" ${here ? 'aria-current="page"' : ""}>${icon(name)}<span>${label}</span></a>`).join("");
@@ -113,7 +113,7 @@ export function jumpForm(bookId: string): string {
   return `
     <form class="jump" data-book="${bookId}">
       <input name="number" inputmode="decimal" autocomplete="off" required placeholder="${s.hadithNumberPH}" aria-label="${s.jumpToHadith}: ${s.hadithNumberPH}" />
-      <button class="button">${s.goBtn}</button>
+      <button class="button" aria-label="${s.goBtn}">${icon("forward")}</button>
     </form>`;
 }
 

@@ -111,7 +111,7 @@ await until("a hadith from the results", 30, () => js(`${count(".copy-link")} ==
 shot("4-hadith");
 await fits("A hadith");
 await tap("[data-picture]");
-await until("a picture", 30, () => js(`document.querySelector(".picture img")?.naturalWidth === 1080 && !document.querySelector("[data-do=share]").disabled`));
+await until("a picture", 5, () => js(`document.querySelector(".picture img")?.naturalWidth === 1080 && !document.querySelector("[data-do=share]").disabled`));
 await sleep(3000); // the emulator paints it late
 shot("4-picture");
 const activities = () => adb("shell", "dumpsys", "activity", "activities").toString();

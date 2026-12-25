@@ -17,7 +17,7 @@ export async function renderChapter(container: HTMLElement, bookId: string, chap
   container.innerHTML = `
     <div class="page">
       ${showTitle(name(chapters[at]), [{ name: s.booksHeading, href: "#/" }, { name: book, href: `#/book?id=${bookId}` }])}
-      <h1 class="chapter-title">${chapter ? `<span class="number">${formatNumber(chapter, lang)}</span> ` : ""}${esc(name(chapters[at]))}</h1>
+      <h1 class="chapter-title in-bar">${chapter ? `<span class="number">${formatNumber(chapter, lang)}</span> ` : ""}${esc(name(chapters[at]))}</h1>
       <div id="hadiths"></div>
       <div id="around"></div>
     </div>`;

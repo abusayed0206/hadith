@@ -3,6 +3,7 @@ import { keep } from "../api/settings";
 import { getBookName, hadithAddress, hadithLabel } from "../api/catalog";
 import { appStore } from "../state/store";
 import { t, formatNumber } from "../i18n";
+import { askLink } from "./ask-ai";
 import { icon } from "./icons";
 import { openPicture } from "./picture";
 
@@ -84,7 +85,7 @@ export function renderHadith(h: Hadith, full: boolean, withBook = full): string 
     ${keepButton(h.id)}
     ${full ? "" : `<button class="quiet" data-copy="${esc(all)}">${icon("copy")}<span>${s.copyBtn}</span></button>`}
     <button class="quiet" data-picture="${h.id}">${icon("picture")}<span>${s.picture}</span></button>
-    ${full ? `<button class="quiet copy-link" data-copy="${esc(h.link)}">${icon("link")}<span>${s.copyLink}</span></button>` : ""}
+    ${full ? `<button class="quiet copy-link" data-copy="${esc(h.link)}">${icon("link")}<span>${s.copyLink}</span></button>${askLink("", h.link)}` : ""}
   </div>`);
 
   const cited = h.cited_as ? `<span class="hadith-cited">${s.citedAs} ${formatNumber(h.cited_as.split(".")[0], lang)}</span>` : "";

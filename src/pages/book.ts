@@ -20,7 +20,7 @@ export async function renderBook(container: HTMLElement, bookId: string) {
     container.innerHTML = `
       <div class="page">
         ${showTitle(name, [{ name: s.booksHeading, href: "#/" }])}
-        <header class="book-head"><h1>${esc(name)}</h1><p class="arabic-name" lang="ar">${esc(arabic)}</p>
+        <header class="book-head"><h1 class="in-bar">${esc(name)}</h1><p class="arabic-name" lang="ar">${esc(arabic)}</p>
           <div class="jump-line"><span>${s.jumpToHadith}</span>${jumpForm(bookId)}</div></header>
         <h2>${s.chaptersHeading}</h2>
         <div id="chapters">${chapters.map(c => {

@@ -6,6 +6,7 @@ import json
 import re
 import sys
 from collections import Counter, defaultdict
+from urllib.parse import quote
 
 from build import load_master
 from common import HERE, notes, read_chapters, without_number
@@ -16,6 +17,13 @@ SHORT = {"bukhari": "Bukhari", "muslim": "Muslim", "abudawud": "Abu Dawud", "tir
          "ibnmajah": "Ibn Majah", "malik": "Malik", "daraqutni": "Daraqutni"}
 TABS = {"bukhari": "বুখারী", "muslim": "মুসলিম", "abudawud": "আবু দাউদ", "tirmidhi": "তিরমিযী", "nasai": "নাসাঈ",
         "ibnmajah": "ইবনে মাজাহ", "malik": "মালিক", "daraqutni": "দারাকুতনী"}
+MCP = "https://hadith.sayed.app/mcp"
+STORE = "https://apps.microsoft.com/detail/9p7l7bvszjq3"
+# The version of the apps to link to, such as "0.2.0". None: not published yet, so the home page says "soon".
+# 0.1.0 must not be linked: most of its Bangla texts stand beside the wrong hadith.
+RELEASE = None
+# True once the assistant is on at app.mintlify.com/products/assistant. It needs a paid plan.
+ASSISTANT = False
 BANGLA_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
 
 
@@ -138,7 +146,11 @@ def main():
 
     # 3. One page per book, the navigation, and the two general pages
     count = Counter(k.split("-")[0] for k in info)
-    tabs = [{"tab": "হোম", "pages": ["index", "data"]}]
+    # The home tab lists the books in its sidebar. They are links, because a page belongs to one tab only.
+    tabs = [{"tab": "হোম", "anchors": [
+        {"anchor": "হোম", "icon": "house", "pages": ["index", "ai", "data"]},
+        *({"anchor": b["name_bn"], "icon": "book-open", "href": f"/{b['id']}/index"} for b in books),
+    ]}]
     for b in books:
         own, rows = [], []
         for (book, chapter), paths in groups.items():
@@ -160,21 +172,101 @@ def main():
     write(SITE / "navigation.json", json.dumps({"tabs": tabs}, ensure_ascii=False, indent=1) + "\n")
 
     cards = "\n".join(f'  <Card title={quoted(b["name_bn"])} href="/{b["id"]}/index">\n    <span lang="en">{b["name_en"]}</span><span className="second-line">{bangla_number(count[b["id"]])}টি হাদিস</span>\n  </Card>' for b in books)
+    # A card without a link is an app that is not published yet
+    def app(title, icon, note, url):
+        link = f' href="{url}"' if url else ""
+        return f'  <Card title="{title}" icon="{icon}"{link}>\n    {note if url else "শীঘ্রই আসছে"}\n  </Card>'
+
+    release = f"https://github.com/abusayed0206/hadith/releases/tag/v{RELEASE}" if RELEASE else None
+    apps = "\n".join(app(*a) for a in (
+        ("Microsoft Store", "microsoft", "Windows 10 ও 11", STORE if RELEASE else None),
+        ("Windows", "windows", "ইনস্টলার (.exe)", release),
+        ("macOS", "apple", "Apple Silicon ও Intel (.dmg)", release),
+        ("Android", "android", "APK", release)))
     write(SITE / "index.mdx", f"""---
 title: "হাদিস বাংলা"
-sidebarTitle: "হোম"
+sidebarTitle: "গ্রন্থসমূহ"
 description: "{bangla_number(len(books))}টি গ্রন্থের {bangla_number(len(info))}টি হাদিস, আরবি, বাংলা ও ইংরেজিতে।"
 ---
 
-একটি হাদিস সরাসরি খুলতে গ্রন্থের নাম ও নম্বর লিখে খুঁজুন, যেমন "সহিহ বুখারী ৫২"।
+একটি হাদিস সরাসরি খুলতে গ্রন্থের নাম ও নম্বর লিখে খুঁজুন, যেমন "সহিহ বুখারী ৫২"। প্রশ্ন থাকলে [AI-কে জিজ্ঞাসা করুন](/ai)।
 
 <Columns cols={{2}}>
 {cards}
 </Columns>
 
+## অ্যাপ
+
+সব হাদিস অ্যাপের ভেতরেই থাকে, তাই ইন্টারনেট ছাড়াই পড়া ও খোঁজা যায়।
+
+<Columns cols={{2}}>
+{apps}
+</Columns>
+
 কিছু হাদিসে অনুপস্থিত বা সন্দেহজনক পাঠ নিয়ে টীকা আছে। কী কী যাচাই করা হয়েছে, তা [এখানে](/data) দেখুন।
 
 <div lang="en" className="hadith-ref">Hadith in Arabic, Bangla and English. To open one, search for its book and number, such as "Bukhari 52". [About the data](/data)</div>
+""")
+    question = quote("আমি hadith.sayed.app-এর হাদিস সম্পর্কে জানতে চাই। শুধু ওই সাইটের হাদিস থেকে উত্তর দিন এবং উৎসের লিংক দিন। আমার প্রশ্ন: ")
+    own = """
+  <Card title="এই সাইটের AI" icon="sparkles" href="/ai?assistant">
+    এই সাইটের হাদিস থেকে উত্তর দেয়
+  </Card>""" if ASSISTANT else ""
+    write(SITE / "ai.mdx", f"""---
+title: "AI ও MCP"
+description: "Ask AI about these hadiths, or add them to Claude, ChatGPT and other AI apps."
+---
+
+<Warning>AI ভুল করতে পারে। মূল হাদিসটি নিজে পড়ে নিন, আর মাসআলার জন্য আলেমকে জিজ্ঞাসা করুন।</Warning>
+
+## AI-কে জিজ্ঞাসা করুন
+
+<Columns cols={{2}}>{own}
+  <Card title="Claude" icon="comment" href="https://claude.ai/new?q={question}">
+    প্রশ্ন লেখার জায়গা খুলবে
+  </Card>
+  <Card title="ChatGPT" icon="openai" href="https://chatgpt.com/?q={question}">
+    প্রশ্ন লেখার জায়গা খুলবে
+  </Card>
+</Columns>
+
+একটি নির্দিষ্ট পাতা নিয়ে প্রশ্ন করতে সেই পাতার মেনু থেকে **Open in ChatGPT** বা **Open in Claude** বেছে নিন।
+
+<div lang="en" className="hadith-ref">AI can be wrong, so always read the hadith itself. To ask about one page, use its menu.</div>
+
+## নিজের AI অ্যাপে যোগ করুন
+
+এই MCP ঠিকানা দিয়ে আপনার AI অ্যাপ এই হাদিসগুলো খুঁজতে ও উৎস দেখাতে পারে:
+
+```text
+{MCP}
+```
+
+<Tabs>
+  <Tab title="Claude">
+    1. [Connectors](https://claude.ai/settings/connectors) খুলুন।
+    2. **Add custom connector** বেছে নিন।
+    3. নাম দিন "Hadith Bangla", আর ওপরের ঠিকানাটি বসান।
+    4. নতুন আলাপে connector-টি চালু করে প্রশ্ন করুন।
+  </Tab>
+  <Tab title="ChatGPT">
+    1. Settings-এর অ্যাপ ও কানেক্টর অংশে **Developer mode** চালু করুন।
+    2. নতুন connector তৈরি করে ওপরের ঠিকানাটি বসান।
+    3. নতুন আলাপে সেটি বেছে নিয়ে প্রশ্ন করুন।
+  </Tab>
+  <Tab title="Claude Code">
+    ```bash
+    claude mcp add --transport http hadith-bangla {MCP}
+    ```
+  </Tab>
+  <Tab title="Cursor, VS Code">
+    ```bash
+    npx add-mcp {MCP}
+    ```
+  </Tab>
+</Tabs>
+
+উদাহরণ: "নিয়ত সম্পর্কে সহিহ বুখারীর হাদিসগুলো বাংলায় দেখাও, উৎসের লিংকসহ।"
 """)
     status = Counter(r["status"] for k, r in info.items() if not k.startswith("daraqutni"))
     total = sum(status.values())
@@ -226,15 +318,15 @@ Sahih Muslim has more than one numbering. This site counts every narration, and 
         seen.update(re.findall(r"^## .* \{#([a-z]+-[0-9.]+)\}$", content, re.M))
         wrong += [f"{path}: {to}#{key}" for to, key in re.findall(r"\]\(/([^)#]+)#([^)]+)\)", content) if page_of.get(key) != to]
     files = {p.relative_to(SITE).with_suffix("").as_posix() for p in SITE.rglob("*.mdx")}
-    for page in ["index", "data", *(f"{b['id']}/index" for b in books)]:
+    for page in ["index", "ai", "data", *(f"{b['id']}/index" for b in books)]:
         content = (SITE / f"{page}.mdx").read_text(encoding="utf-8")
-        wrong += [f"{page}: {to}" for to in re.findall(r"""(?:\]\(|href=")/([^)"#]+)""", content) if to not in files]
-    listed = re.findall(r'"([a-z]+/[a-z0-9-]+|index|data)"', (SITE / "navigation.json").read_text(encoding="utf-8"))
+        wrong += [f"{page}: {to}" for to in re.findall(r"""(?:\]\(|href=")/([^)"#?]+)""", content) if to not in files]
+    listed = re.findall(r'"([a-z]+/[a-z0-9-]+|index|ai|data)"', (SITE / "navigation.json").read_text(encoding="utf-8"))
     assert not wrong, wrong[:5]
     assert sorted(listed) == sorted(files), "the navigation and the pages differ"
     assert seen.keys() == info.keys() and set(seen.values()) == {1}, "a hadith is missing or there twice"
     assert len({p[0] for p in pages}) == len(pages), "two pages have the same address"
-    print(f"{len(pages) + len(books) + 2} pages, {len(seen):,} hadiths, largest page {size / 1000:.0f} kB")
+    print(f"{len(pages) + len(books) + 3} pages, {len(seen):,} hadiths, largest page {size / 1000:.0f} kB")
 
 
 if __name__ == "__main__":

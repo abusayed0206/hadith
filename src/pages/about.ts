@@ -13,7 +13,7 @@ export function renderAbout(container: HTMLElement) {
   const link = (address: string) => `<a href="https://${address}" target="_blank" rel="noopener">${address.replace("github.com/", "")}</a>`;
   container.innerHTML = `
     <div class="page about">
-      <h1>${s.aboutTitle}</h1>
+      <h1 class="in-bar">${s.aboutTitle}</h1>
       <dl id="made-by">
         <div><dt>${s.madeBy}</dt><dd><strong>Sayed</strong> ${link("sayed.app")}</dd></div>
         <div><dt>${s.sourceCode}</dt><dd>${link("github.com/abusayed0206/hadith")}</dd></div>
