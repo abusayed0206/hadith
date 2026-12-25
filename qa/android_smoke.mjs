@@ -92,7 +92,7 @@ const started = Date.now();
 await until("the books", 420, () => js(`${count(".book-card")} === 8`));
 console.log(`    after ${Math.round((Date.now() - started) / 1000)} s`);
 if (adb("shell", "run-as", APP, "ls", "cache").toString().includes("_assets")) throw new Error("The packed copy is still in the cache");
-await sleep(1000);
+await sleep(4000); // the emulator paints it late
 shot("2-home");
 await fits("Home");
 const top = await js(`document.querySelector("#title").getBoundingClientRect().top * devicePixelRatio`);
@@ -160,6 +160,10 @@ for (let i = 0; i < 10; i++) {
   if (!/topResumedActivity.*app\.sayed\.hadith/.test(activities())) throw new Error("Back closed the app");
 }
 
+// Android closes an app together with a service it uses, and this one is offline
+const used = adb("shell", "dumpsys", "activity", "processes", APP).toString();
+if (/com\.google\.android\.gms\/\.fonts/.test(used)) throw new Error("The app uses the font service of Google Play services");
+
 await tap("#nav-settings");
 await until("settings", 15, () => js(`${count(".settings")} === 1`));
 await tap("[name=theme][value=Light]");
@@ -180,5 +184,26 @@ await until("home after About", 15, () => js(`${count(".book-card")} === 8`));
 back();
 await until("Back on the first screen leaves the app", 15, () =>
   !adb("shell", "dumpsys", "activity", "activities").toString().match(/topResumedActivity.*app\.sayed\.hadith/));
-console.log("Android app works");
 socket.close();
+
+adb("shell", "am", "force-stop", APP);
+await sleep(2000);
+const opened = Number(adb("shell", "date", "+%s%3N").toString());
+adb("shell", "am", "start", "-W", "-n", `${APP}/.MainActivity`);
+const again = await until("the app process after a restart", 15, running);
+adb("forward", "tcp:9223", `localabstract:webview_devtools_remote_${again}`);
+const fresh = await until("the page after a restart", 15, async () =>
+  (await (await fetch("http://127.0.0.1:9223/json")).json()).find((p) => p.type === "page"));
+await sleep(3000);
+const second = new WebSocket(fresh.webSocketDebuggerUrl);
+await new Promise((resolve, reject) => Object.assign(second, { onopen: resolve, onerror: reject }));
+const [ready, page2] = await new Promise((resolve) => {
+  second.onmessage = ({ data }) => resolve(JSON.parse(JSON.parse(data).result.result.value));
+  second.send(JSON.stringify({ id: 1, method: "Runtime.evaluate", params: { expression:
+    `{ const at = performance.getEntriesByName("ready")[0].startTime; JSON.stringify([performance.timeOrigin + at, at]); }` } }));
+});
+console.log(`ok  START: the home page is ready ${Math.round(ready - opened)} ms after opening the app; our own page took ${Math.round(page2)} ms of it`);
+shot("9-second-start");
+second.close();
+console.log("Android app works");
+process.exit(0);

@@ -23,3 +23,14 @@ sed -i.bak 's|</style>|  <item name="android:windowBackground">#0c3b38</item>\
     </style>|' $themes
 grep -L 'windowBackground' $themes | grep . && exit 1
 find src-tauri/gen/android/app/src/main/res -name '*.bak' -delete
+# AppCompat asks Google Play services for an emoji font at every start. The app is offline and needs none,
+# and Android would close it whenever Play services restart.
+manifest=src-tauri/gen/android/app/src/main/AndroidManifest.xml
+grep -q 'xmlns:tools' $manifest || sed -i.bak 's|<manifest |<manifest xmlns:tools="http://schemas.android.com/tools" |' $manifest
+sed -i.bak 's|</application>|  <provider android:name="androidx.startup.InitializationProvider"\
+            android:authorities="${applicationId}.androidx-startup" android:exported="false" tools:node="merge">\
+            <meta-data android:name="androidx.emoji2.text.EmojiCompatInitializer" tools:node="remove" />\
+        </provider>\
+    </application>|' $manifest
+rm -f $manifest.bak
+grep -q 'EmojiCompatInitializer' $manifest

@@ -1,5 +1,3 @@
-import { onBackButtonPress } from "@tauri-apps/api/app";
-import type { PluginListener } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { listBooks } from "./api/catalog";
 import { boot } from "./api/boot";
@@ -115,18 +113,6 @@ function bindKeys() {
   }).catch(console.error);
 }
 
-/** Android asks us what Back does while there is a page to go back to. On the first page the system closes the app. */
-let onBack: Promise<PluginListener> | undefined;
-function followBack() {
-  if (!isPhone) return;
-  if (router.canGoBack) {
-    onBack ??= onBackButtonPress(() => { history.back(); });
-  } else {
-    onBack?.then(listener => listener.unregister()).catch(console.error);
-    onBack = undefined;
-  }
-}
-
 /** The hadith at the top of a long list is where the reader is. */
 function rememberPlace() {
   let timer = 0;
@@ -166,7 +152,6 @@ async function init() {
   });
   router.subscribe(() => {
     if (drawn) places.set(shown, here());
-    followBack();
     renderPage(router.returning ? places.get(router.position) : undefined);
     main.focus({ preventScroll: true });
   });

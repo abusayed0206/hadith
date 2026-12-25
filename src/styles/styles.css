@@ -219,7 +219,7 @@ input[type="search"]::-webkit-search-cancel-button { cursor: pointer; }
 .arabic-name { direction: rtl; font: 400 1.75rem/1.6 var(--arabic); }
 
 /* Home: the cloth of the frame comes down over the page and carries today's hadith */
-.cover { padding: 1.25rem 2rem 1.75rem; background: var(--cloth); color: var(--on-cloth); }
+.cover { container-type: inline-size; padding: 1.25rem 2rem 1.75rem; background: var(--cloth); color: var(--on-cloth); }
 .cover > * { max-width: 66rem; margin-inline: auto; }
 .cover .button { border-color: var(--on-cloth); background: var(--on-cloth); color: #0c3b38; }
 .cover .button:hover { background: var(--on-cloth-quiet); }
@@ -230,7 +230,7 @@ input[type="search"]::-webkit-search-cancel-button { cursor: pointer; }
 #today .hadith-arabic { font-size: calc(2rem * var(--text, 1)); line-height: 1.85; text-wrap: pretty; }
 .cover .quiet { color: var(--on-cloth); }
 .cover .quiet:hover { background: var(--cloth-raised); }
-@media (width >= 62rem) {
+@container (width >= 54rem) {
   .today-texts:has(> :nth-child(2)) { grid-template-columns: 1fr 1fr; }
   .today-texts > [lang="ar"] { order: 2; }
 }
