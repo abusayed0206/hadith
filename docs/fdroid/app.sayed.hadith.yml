@@ -1,0 +1,56 @@
+AntiFeatures:
+  NonFreeAssets:
+    en-US: The licence of the app covers its code, not the hadith texts.
+  NonFreeNet:
+    en-US: An optional link opens a web page about using the hadiths with ChatGPT
+      or Claude. The app itself never goes online.
+Categories:
+  - Reading
+License: MIT
+AuthorName: Abu Sayed
+AuthorEmail: hello@sayed.app
+AuthorWebSite: https://sayed.app
+WebSite: https://hadith.sayed.app
+SourceCode: https://github.com/abusayed0206/hadith
+IssueTracker: https://github.com/abusayed0206/hadith/issues
+
+AutoName: Hadith Bangla
+
+RepoType: git
+Repo: https://github.com/abusayed0206/hadith.git
+Binaries: 
+  https://github.com/abusayed0206/hadith/releases/download/v%v/hadith-bangla-%v.apk
+
+Builds:
+  - versionName: 0.2.0
+    versionCode: 2000
+    commit: v0.2.0
+    sudo:
+      - apt-get update
+      - apt-get install -y build-essential npm rustup
+    output: 
+      src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release-unsigned.apk
+    prebuild:
+      - rustup toolchain install 1.99.1 --profile minimal --target 
+        aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
+      - rustup default 1.99.1
+    build:
+      - export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+      - export NDK_HOME=$$NDK$$
+      - npm install --prefix "$HOME/node" --no-audit --no-fund node@26.13.1
+      - export PATH="$HOME/node/node_modules/.bin:$JAVA_HOME/bin:$HOME/.cargo/bin:$PATH"
+      - python3 data/build.py
+      - npm ci --no-audit --no-fund
+      - sh scripts/android-init.sh
+      - printf '#!/bin/sh\nexec gradlew-fdroid "$@"\n' > src-tauri/gen/android/gradlew
+      - npm run tauri -- android build --apk --target aarch64 armv7 --ci -- --locked
+    ndk: 29.0.14206865
+
+AllowedAPKSigningKeys: f19231d36fbeb593b43e524bd0584db02b828aea89a4d85a1e67ac936224fa0a
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v[0-9]+\.[0-9]+\.[0-9]+$
+UpdateCheckData: 
+  src-tauri/tauri.android.conf.json|"versionCode":\s*(\d+)|src-tauri/tauri.conf.json|"version":\s*"([^"]+)"
+CurrentVersion: 0.2.0
+CurrentVersionCode: 2000

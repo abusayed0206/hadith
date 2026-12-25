@@ -1,0 +1,146 @@
+name: F-Droid
+
+# Builds docs/fdroid/app.sayed.hadith.yml twice, the way F-Droid does, from this commit instead of a
+# release tag. F-Droid can publish our own signed APK only if both builds are identical.
+# Runs when the recipe changes, and as part of a release or a trial with F-Droid builds.
+
+on:
+  push:
+    branches-ignore: [main]
+    paths: [docs/fdroid/**, .github/workflows/fdroid.yml]
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fdroid-build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  APP_ID: app.sayed.hadith
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    container: registry.gitlab.com/fdroid/fdroidserver:buildserver-trixie
+    outputs:
+      builds: ${{ steps.builds.outputs.builds }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Lint, format and schema checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone -q --depth 1 https://gitlab.com/fdroid/fdroidserver.git /tmp/fdroidserver
+          git clone -q --depth 1 https://gitlab.com/fdroid/fdroiddata.git /tmp/fdroiddata
+          export PATH="/tmp/fdroidserver:$PATH" PYTHONPATH="/tmp/fdroidserver:/tmp/fdroidserver/examples" serverwebroot=/tmp
+          cp "docs/fdroid/$APP_ID.yml" /tmp/fdroiddata/metadata/
+          cd /tmp/fdroiddata
+          fdroid lint "$APP_ID"
+          fdroid rewritemeta "$APP_ID"
+          diff -u "$GITHUB_WORKSPACE/docs/fdroid/$APP_ID.yml" "metadata/$APP_ID.yml"
+          apt-get -qq update && apt-get -qqy install python3-venv > /dev/null
+          python3 -m venv /tmp/venv && /tmp/venv/bin/pip -q install check-jsonschema
+          /tmp/venv/bin/check-jsonschema --schemafile schemas/metadata.json "metadata/$APP_ID.yml"
+      - id: builds
+        shell: bash
+        run: |
+          set -euo pipefail
+          codes=$(sed -nE 's/^    versionCode: ([0-9]+)$/\1/p' "docs/fdroid/$APP_ID.yml" | paste -sd, -)
+          test -n "$codes"
+          echo "builds=[$codes]" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    container:
+      image: registry.gitlab.com/fdroid/fdroidserver:buildserver-trixie
+      options: --user root
+    strategy:
+      fail-fast: false
+      matrix:
+        replica: [first, second]
+        versionCode: ${{ fromJSON(needs.lint.outputs.builds) }}
+    env:
+      ANDROID_HOME: /opt/android-sdk
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ref: ${{ github.sha }}
+      - name: Build with fdroidserver
+        shell: bash
+        run: |
+          set -euo pipefail
+          apt-get -qq update && apt-get -qqy install sudo openjdk-21-jdk-headless
+          update-alternatives --set java /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+          set +u; source /etc/profile.d/bsenv.sh; set -u
+          home=/home/vagrant
+          rm -rf "$fdroidserver"
+          git clone -q --depth 1 https://gitlab.com/fdroid/fdroidserver.git "$fdroidserver"
+          git -C "$home/gradlew-fdroid" pull -q
+          sdkmanager "platform-tools" "build-tools;31.0.0" > /dev/null
+
+          # The release tag may not exist yet: serve this checkout under the public URL.
+          git config --global --add safe.directory '*'
+          commit=$(git rev-parse HEAD)
+          git clone -q --bare . /srv/app.git
+          git -C /srv/app.git update-ref refs/heads/ci "$commit"
+          git config --system --add safe.directory '*'
+          git config --system url."file:///srv/app.git".insteadOf https://github.com/abusayed0206/hadith.git
+
+          mkdir -p "$home"/{metadata,build,tmp,unsigned,logs,srclibs}
+          # The signed reference is published only after both unsigned builds agree.
+          sed -E "/^Binaries:/,+1d; /^AllowedAPKSigningKeys:/d; s/^(    commit: ).*/\1$commit/" "docs/fdroid/$APP_ID.yml" > "$home/metadata/$APP_ID.yml"
+          chown -R vagrant "$home" /srv/app.git
+          cd "$home"
+          # Maven Central sometimes answers "too many requests"
+          for wait in 120 240 0; do
+            # fdroidserver removes sudo during every build
+            apt-get -qqy install sudo
+            sudo --preserve-env --user vagrant env HOME="$home" \
+              PATH="$fdroidserver:$(sudo --user vagrant -i printenv PATH)" \
+              PYTHONPATH="$fdroidserver:$fdroidserver/examples" PYTHONUNBUFFERED=true \
+              GRADLE_USER_HOME="$home/.gradle" \
+              env --unset=CI --unset=GITHUB_ACTIONS \
+              fdroid build --verbose --test --refresh-scanner --on-server --no-tarball "$APP_ID:${{ matrix.versionCode }}" || true
+            if compgen -G "tmp/*.apk" > /dev/null; then break; fi
+            sleep "$wait"
+          done
+          mkdir -p "$GITHUB_WORKSPACE/out" && cp tmp/*.apk "$GITHUB_WORKSPACE/out/"
+      - name: Check the APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          aapt=$(find "$ANDROID_HOME/build-tools" -name aapt2 | sort -V | tail -1)
+          for apk in out/*.apk; do
+            ls -l "$apk"; badging=$("$aapt" dump badging "$apk")
+            grep -E "^package|native-code|^uses-permission|targetSdk" <<< "$badging"
+            grep -q "name='$APP_ID' versionCode='${{ matrix.versionCode }}'" <<< "$badging"
+            grep -qx "native-code: 'arm64-v8a' 'armeabi-v7a'" <<< "$badging"
+          done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: fdroid-${{ matrix.replica }}-${{ matrix.versionCode }}
+          overwrite: true # a re-run replaces the file of the failed attempt
+          path: |
+            out/*.apk
+            /home/vagrant/logs/
+          if-no-files-found: warn
+
+  compare:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: fdroid-*
+      - run: |
+          mapfile -t apks < <(find . -name '*.apk' | sort)
+          sha256sum "${apks[@]}"
+          [ "${#apks[@]}" = 2 ]
+          cmp "${apks[@]}"

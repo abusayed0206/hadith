@@ -1,0 +1,29 @@
+Hadith Bangla puts 37,735 hadiths from 8 books on your device, in Bangla, Arabic and English. Everything works without internet.
+
+The books
+• Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud, Jami' al-Tirmidhi
+• Sunan al-Nasa'i, Sunan Ibn Majah, Muwatta Malik, Sunan al-Daraqutni
+
+Find a hadith
+• Search in Bangla, Arabic or English
+• Type a reference such as "bukhari 52" to open that hadith
+• Narrow a search by book, chapter, narrator or grade
+
+Read comfortably
+• A hadith for each day, and a link back to where you stopped
+• Keep hadiths in your own list
+• Three text sizes, light and dark, menus in Bangla or English
+• Grades, and clear notes where a text is missing or doubtful
+
+Share with its source
+• Copy a hadith together with its reference, grades and link
+• Make a picture of it for a post or a story
+
+Private and free
+• No ads, no account, no tracking
+• The app does not even ask for permission to use the internet
+
+About the texts
+A computer compared the texts with independent copies. No scholar has reviewed this collection yet, and the Bangla chapter names are drafts. Ask a scholar about rulings.
+
+Sources: Islamic Foundation Bangladesh, and the open projects hadith-api, hadith-json and Open-Hadith-Data on GitHub. The source code is public: https://github.com/abusayed0206/hadith

@@ -1,0 +1,4 @@
+First version for Android.
+• 37,735 hadiths from 8 books in Bangla, Arabic and English, without internet
+• Search, or type a reference such as "bukhari 52"
+• A hadith for each day, your own list, and pictures to share

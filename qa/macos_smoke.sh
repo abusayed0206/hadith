@@ -43,4 +43,33 @@ open "$app"
 sleep 10
 shot 3-second-launch "$2"
 [ "$(stat -f %m "$db")" = "$made" ] || { echo "The database was unpacked again"; exit 1; }
+
+# Pictures for the website, in both languages: only the window, without the desktop
+osascript -e 'tell application "Hadith Bangla" to quit'
+sleep 2
+settings="$data/settings.json"
+for language in Bn En; do
+  texts='"Ar","Bn"'; word=রোযা; folder=screens/bn
+  [ "$language" = Bn ] || { texts='"Ar","Bn","En"'; word=fasting; folder=screens/en; }
+  mkdir -p "$folder"
+  for theme in Light Dark; do
+    printf '{"ui_language":"%s","content_languages":[%s],"theme":"%s","last":"bukhari-8"}' "$language" "$texts" "$theme" > "$settings"
+    open "$app"
+    sleep 5
+    window() {
+      box=$(osascript -e 'tell application "System Events" to tell process "Hadith Bangla" to get {position, size} of window 1' | tr -d ' ')
+      screencapture -x -R"$box" "$folder/$1.png"
+    }
+    window "home-$theme" || true
+    if [ "$theme" = Light ]; then
+      printf '%s' "$word" | pbcopy
+      osascript -e 'tell application "System Events"' -e 'keystroke "k" using command down' -e 'delay 1' \
+        -e 'keystroke "v" using command down' -e 'key code 36' -e 'end tell' || true
+      sleep 4
+      window search || true
+    fi
+    osascript -e 'tell application "Hadith Bangla" to quit'
+    sleep 2
+  done
+done
 echo "macOS app works"

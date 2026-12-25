@@ -148,7 +148,7 @@ def main():
     count = Counter(k.split("-")[0] for k in info)
     # The home tab lists the books in its sidebar. They are links, because a page belongs to one tab only.
     tabs = [{"tab": "হোম", "anchors": [
-        {"anchor": "হোম", "icon": "house", "pages": ["index", "ai", "data"]},
+        {"anchor": "হোম", "icon": "house", "pages": ["index", "ai", "data", "privacy"]},
         *({"anchor": b["name_bn"], "icon": "book-open", "href": f"/{b['id']}/index"} for b in books),
     ]}]
     for b in books:
@@ -186,7 +186,7 @@ def main():
         ("Microsoft Store", "microsoft", "Windows 10 ও 11, নিজে নিজে আপডেট হয়", STORE),
         ("Windows", "windows", "ইনস্টলার (.exe)", "Hadith-Bangla_{}_x64-setup.exe"),
         ("Android", "android", "APK", "hadith-bangla-{}.apk"),
-        ("F-Droid", "box-open", "শীঘ্রই আসছে", ""),
+        ("F-Droid", "/logo/f-droid.svg", "শীঘ্রই আসছে", ""),
         ("Mac, Apple Silicon", "apple", "M1 বা নতুন (.dmg)", "Hadith-Bangla_{}_aarch64.dmg"),
         ("Mac, Intel", "apple", "পুরোনো Mac (.dmg)", "Hadith-Bangla_{}_x64.dmg"),
         ("Linux", "linux", "deb, rpm ও AppImage", f"{RELEASES}/latest"),
@@ -276,6 +276,15 @@ description: "Ask AI about these hadiths, or add them to Claude, ChatGPT and oth
 
 উদাহরণ: "নিয়ত সম্পর্কে সহিহ বুখারীর হাদিসগুলো বাংলায় দেখাও, উৎসের লিংকসহ।"
 """)
+    # The app's own policy, so that there is only one
+    policy = (HERE.parent / "PRIVACY.md").read_text(encoding="utf-8").split("\n", 1)[1].strip()
+    write(SITE / "privacy.mdx", f"""---
+title: "Privacy policy"
+description: "The Hadith Bangla app collects no personal data and shares none."
+---
+
+{policy}
+""")
     status = Counter(r["status"] for k, r in info.items() if not k.startswith("daraqutni"))
     total = sum(status.values())
     shown = Counter(code for r in info.values() for _, code, _ in notes(r, text))
@@ -326,15 +335,15 @@ Sahih Muslim has more than one numbering. This site counts every narration, and 
         seen.update(re.findall(r"^## .* \{#([a-z]+-[0-9.]+)\}$", content, re.M))
         wrong += [f"{path}: {to}#{key}" for to, key in re.findall(r"\]\(/([^)#]+)#([^)]+)\)", content) if page_of.get(key) != to]
     files = {p.relative_to(SITE).with_suffix("").as_posix() for p in SITE.rglob("*.mdx")}
-    for page in ["index", "ai", "data", *(f"{b['id']}/index" for b in books)]:
+    for page in ["index", "ai", "data", "privacy", *(f"{b['id']}/index" for b in books)]:
         content = (SITE / f"{page}.mdx").read_text(encoding="utf-8")
         wrong += [f"{page}: {to}" for to in re.findall(r"""(?:\]\(|href=")/([^)"#?]+)""", content) if to not in files]
-    listed = re.findall(r'"([a-z]+/[a-z0-9-]+|index|ai|data)"', (SITE / "navigation.json").read_text(encoding="utf-8"))
+    listed = re.findall(r'"([a-z]+/[a-z0-9-]+|index|ai|data|privacy)"', (SITE / "navigation.json").read_text(encoding="utf-8"))
     assert not wrong, wrong[:5]
     assert sorted(listed) == sorted(files), "the navigation and the pages differ"
     assert seen.keys() == info.keys() and set(seen.values()) == {1}, "a hadith is missing or there twice"
     assert len({p[0] for p in pages}) == len(pages), "two pages have the same address"
-    print(f"{len(pages) + len(books) + 3} pages, {len(seen):,} hadiths, largest page {size / 1000:.0f} kB")
+    print(f"{len(pages) + len(books) + 4} pages, {len(seen):,} hadiths, largest page {size / 1000:.0f} kB")
 
 
 if __name__ == "__main__":

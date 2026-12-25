@@ -2,8 +2,9 @@
 // Usage: node qa/linux_smoke.mjs <app binary or AppImage> <screenshot prefix>
 import { spawn } from "node:child_process";
 import { resolve } from "node:path";
-import { writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { checkApp, checkRestart } from "./checks.mjs";
+import { takeScreens } from "./screens.mjs";
 
 const [app, prefix] = process.argv.slice(2);
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
@@ -24,11 +25,13 @@ async function open() {
   const started = Date.now();
   const { sessionId } = await call("POST", "/session", { capabilities: { alwaysMatch: options } });
   const session = `/session/${sessionId}`;
+  const save = async (path) => writeFileSync(path, Buffer.from(await call("GET", `${session}/screenshot`), "base64"));
   return {
     started,
     js: (expression) => call("POST", `${session}/execute/sync`, { script: `return (${expression})`, args: [] }),
-    shot: async (name) =>
-      writeFileSync(`${prefix}-${name}.png`, Buffer.from(await call("GET", `${session}/screenshot`), "base64")),
+    shot: (name) => save(`${prefix}-${name}.png`),
+    save,
+    resize: (width, height) => call("POST", `${session}/window/rect`, { x: 0, y: 0, width, height }),
     close: () => call("DELETE", session),
   };
 }
@@ -45,6 +48,15 @@ try {
   await sleep(2000);
   page = await open();
   await checkRestart(page);
+  // Pictures for the stores and the website
+  if (process.env.SCREENS) {
+    await page.resize(1280, 800);
+    for (const lang of ["bn", "en"]) {
+      const folder = `${process.env.SCREENS}/${lang}`;
+      mkdirSync(folder, { recursive: true });
+      await takeScreens({ js: page.js, shot: (name) => page.save(`${folder}/${name}.png`) }, lang);
+    }
+  }
   await page.close();
   console.log("Linux app works");
 } finally {

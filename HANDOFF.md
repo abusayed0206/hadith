@@ -239,7 +239,7 @@ One text for all stores, in `fastlane/metadata/android/en-US` and `bn`:
 - [x] Section 4: pipeline copied, Windows and Linux building
 - [x] macOS
 - [ ] Android: packed database, phone screens, signing key
-- [ ] Privacy page, store texts and screenshots
+- [x] Privacy page, store texts and screenshots: see [docs/listings](docs/listings/README.md)
 - [ ] Trial run of the whole release, then the tag
 - [ ] Microsoft Store update first, because its users have the wrong data
 - [ ] Google Play test, then production

@@ -10,6 +10,11 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      fdroid:
+        description: Also build twice the way F-Droid does (slow)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -24,6 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - run: node scripts/check-listings.mjs
       - run: node scripts/check-version.mjs ${{ github.event_name == 'push' && '"$GITHUB_REF_NAME"' || '' }}
       - uses: actions/setup-python@v6
         with:
@@ -194,7 +200,7 @@ jobs:
           rm -rf ~/.local/share/app.sayed.hadith ~/.config/app.sayed.hadith
           sudo apt-get install -qy ./out/*.deb
           xvfb-run -a -s '-screen 0 1280x800x24' bash qa/linux_window.sh /usr/bin/hadith-bangla window-deb.png
-          xvfb-run -a node qa/linux_smoke.mjs /usr/bin/hadith-bangla deb
+          SCREENS=screens xvfb-run -a node qa/linux_smoke.mjs /usr/bin/hadith-bangla deb
           sudo apt-get remove -qy hadith-bangla
           test ! -e /usr/bin/hadith-bangla
       - name: The rpm on Fedora
@@ -206,7 +212,9 @@ jobs:
         if: '!cancelled()'
         with:
           name: screenshots-linux-${{ matrix.arch }}
-          path: '*.png'
+          path: |
+            *.png
+            screens
           if-no-files-found: ignore
 
   macos:
@@ -248,7 +256,9 @@ jobs:
         if: '!cancelled()'
         with:
           name: screenshots-${{ matrix.runner }}
-          path: '*.png'
+          path: |
+            *.png
+            screens
           if-no-files-found: ignore
 
   # The phone packages, and a debug build for the emulator test, which needs an open WebView.
@@ -360,6 +370,9 @@ jobs:
           "$tools/apksigner" verify --print-certs out/*.apk | tee certs.txt
           # Android updates an app only if the same key signed both versions. This is the public part of ours.
           [ -z "$KEYSTORE" ] || grep -q f19231d36fbeb593b43e524bd0584db02b828aea89a4d85a1e67ac936224fa0a certs.txt || { echo "::error::Signed with another key"; exit 1; }
+      # Releases get the APK from the android-apk job instead.
+      - if: matrix.kind == 'package' && (github.event_name == 'push' || inputs.fdroid)
+        run: rm out/*.apk
       - uses: actions/upload-artifact@v7
         if: matrix.kind == 'package'
         with:
@@ -394,9 +407,56 @@ jobs:
           path: screenshots
           if-no-files-found: ignore
 
+  fdroid:
+    if: github.event_name == 'push' || inputs.fdroid
+    needs: data
+    uses: ./.github/workflows/fdroid.yml
+
+  # The public APK is the one F-Droid's own build produces, signed with our key. F-Droid can then
+  # publish this exact file, and people can switch between F-Droid, GitHub and Google Play.
+  android-apk:
+    needs: fdroid
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: fdroid-*
+          path: builds
+      - name: Sign one build and prove that the signature fits the other
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          : "${KEYSTORE:?Android signing secrets are missing}"
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          first=$(find builds/fdroid-first-* -name '*.apk')
+          second=$(find builds/fdroid-second-* -name '*.apk')
+          apk="out/hadith-bangla-$(jq -r .version src-tauri/tauri.conf.json).apk"
+          mkdir out
+          umask 077
+          key="$RUNNER_TEMP/release.jks"
+          trap 'rm -f "$key"' EXIT
+          printf '%s' "$KEYSTORE" | base64 --decode > "$key"
+          "$tools/zipalign" -c -P 16 4 "$first"
+          "$tools/apksigner" sign --ks "$key" --ks-key-alias "$ALIAS" --ks-pass env:PASSWORD --key-pass env:PASSWORD \
+            --v1-signing-enabled false --v4-signing-enabled false --alignment-preserved true --out "$apk" "$first"
+          expected=$(sed -n 's/^AllowedAPKSigningKeys: //p' docs/fdroid/app.sayed.hadith.yml)
+          "$tools/apksigner" verify --print-certs "$apk" | grep "certificate SHA-256 digest: $expected"
+          pip install -q apksigcopier==1.1.1
+          apksigcopier copy "$apk" "$second" reproduced.apk
+          "$tools/apksigner" verify reproduced.apk
+          cmp "$apk" reproduced.apk
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package-android-apk
+          path: out/*.apk
+          if-no-files-found: error
+
   publish:
     if: github.event_name == 'push'
-    needs: [windows, linux-test, macos, android]
+    needs: [windows, linux-test, macos, android, android-apk]
     runs-on: ubuntu-latest
     permissions:
       contents: write
