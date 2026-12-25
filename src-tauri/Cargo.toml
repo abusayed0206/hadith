@@ -26,7 +26,8 @@ r2d2_sqlite = "0.24"
 flate2 = "1"
 thiserror = "1"
 unicode-normalization = "0.1"
-tauri-plugin-sharekit = "0.3.1"
+# 0.3 does not build with Tauri 2.12 on Windows and Android
+tauri-plugin-sharekit = "=0.4.0-rc.9"
 
 # -----------------------------------------------------------------------------
 # DEV PROFILE: Optimized for maximum iteration speed

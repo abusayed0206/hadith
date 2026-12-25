@@ -47,10 +47,13 @@ export async function checkApp({ js, shot }) {
   await fits("search");
 
   // Back returns to the same hadith in the same long list
+  await js(`document.querySelectorAll("#results .hadith-number")[30].scrollIntoView({ behavior: "instant" })`);
+  const top = await js(`${main}.scrollTop`);
+  if (!(top > 500)) throw new Error(`The results do not scroll (${top})`);
   await js(`document.querySelectorAll("#results .hadith-number")[30].click()`);
   await until("a hadith from the results", 15, `${count(".copy-link")} === 1`);
   await js("history.back()");
-  await until("the same place after Back", 20, `${count("#results .hadith")} === 40 && ${main}.scrollTop > 0`);
+  await until("the same place after Back", 20, `${count("#results .hadith")} === 40 && Math.abs(${main}.scrollTop - ${top}) < 5`);
 
   await js(go("#/book?id=muslim"));
   await until("chapters of a book", 15, `${count(".chapter-card")} > 50`);

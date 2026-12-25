@@ -62,6 +62,7 @@ pub async fn share_picture(
     match app
         .share()
         .share_file(window, file.to_string_lossy().into_owned(), options)
+        .await
     {
         // Android reports this even after a picture was shared
         Err(e) if e.to_string().to_lowercase().contains("cancel") => Ok(()),
