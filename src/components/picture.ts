@@ -2,7 +2,9 @@ import { invoke } from "@tauri-apps/api/core";
 import { getBookName, hadithLabel, listBooks } from "../api/catalog";
 import { getHadith, type Hadith } from "../api/hadith";
 import { formatNumber, t, type UILang } from "../i18n";
+import { followBack } from "../back";
 import { canShare } from "../platform";
+import { router } from "../router";
 import { appStore } from "../state/store";
 import { icon } from "./icons";
 
@@ -244,11 +246,13 @@ export async function openPicture(id: string) {
   });
   // An extra step in the history, so that Back closes the picture and stays on the hadith
   history.pushState(history.state, "");
+  followBack(true);
   let left = false;
   const leave = () => { left = true; box.close(); };
   addEventListener("popstate", leave);
   box.addEventListener("close", () => {
     removeEventListener("popstate", leave);
+    followBack(router.canGoBack);
     if (!left) history.back();
     URL.revokeObjectURL(img.src);
     box.remove();

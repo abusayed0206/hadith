@@ -25,6 +25,7 @@ async function until(what, seconds, check) {
     }
     await sleep(1000);
   }
+  if (!running()) console.log("The app is not running");
   shot("failed");
   console.log("last tap:", await js("window.lastTap").catch(String));
   throw new Error(`Timed out waiting for: ${what}`);
@@ -156,6 +157,11 @@ for (let i = 0; i < 10; i++) {
   back();
   await until("home", 15, () => js(`${count(".book-card")} === 8`));
   await sleep(500);
+  // A picture on the first page: Back closes it and stays in the app
+  await tap("#today [data-picture]");
+  await until("a picture on the home page", 10, () => js(`document.querySelector(".picture img")?.naturalWidth === 1080`));
+  back();
+  await until("home without the picture", 15, () => js(`${count("dialog")} === 0 && ${count(".book-card")} === 8`));
   if (i === 9) await tap("[data-keep]");
   if (!/topResumedActivity.*app\.sayed\.hadith/.test(activities())) throw new Error("Back closed the app");
 }
