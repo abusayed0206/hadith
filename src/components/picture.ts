@@ -2,14 +2,19 @@ import { invoke } from "@tauri-apps/api/core";
 import { getBookName, hadithLabel, listBooks } from "../api/catalog";
 import { getHadith, type Hadith } from "../api/hadith";
 import { formatNumber, t, type UILang } from "../i18n";
-import { canShare } from "../platform";
+import { canShare, isPhone } from "../platform";
 import { appStore } from "../state/store";
 import { icon } from "./icons";
 
 // The same card as on the website (site/share.js), drawn on this device.
-const WIDTH = 1080, EDGE = 84, MOST = 10;
+const MOST = 10;
 // Feeds show 4:5 in full. Stories are 9:16, and the apps cover their top and bottom with their own buttons.
-const SHAPES = { post: { height: 1350, top: 62, bottom: 84 }, story: { height: 1920, top: 270, bottom: 400 } };
+// A wallpaper is 4K, with room at the bottom for the taskbar. `scale`: how much larger the file is than these numbers.
+const SHAPES = {
+  post:      { width: 1080, height: 1350, edge: 84,  top: 62,  bottom: 84,  scale: 1 },
+  story:     { width: 1080, height: 1920, edge: 84,  top: 270, bottom: 400, scale: 1 },
+  wallpaper: { width: 1920, height: 1080, edge: 330, top: 80,  bottom: 150, scale: 2 },
+};
 const COLOURS = {
   green: { ground: "#0c3b38", text: "#ffffff", quiet: "#bcd6d1", accent: "#ffb4a8" },
   white: { ground: "#ffffff", text: "#10201d", quiet: "#44605b", accent: "#b3201d" },
@@ -23,6 +28,8 @@ const LAYERS = {
 type Layer = keyof typeof LAYERS;
 interface Card { texts: { layer: Layer; text: string }[]; ref: string; extra: string[]; numberFont: string; lang: UILang }
 interface Line { text: string; layer: Layer; gap: number }
+
+const logo = Object.assign(new Image(), { src: "/logo.png" });
 
 let shape: keyof typeof SHAPES = "post";
 let colour: keyof typeof COLOURS = "green";
@@ -86,8 +93,9 @@ function wrap(pen: CanvasRenderingContext2D, text: string, width: number): strin
 
 /** PNG files of one card, or none if the text needs more than MOST of them. */
 async function draw({ texts, ref, extra, numberFont, lang }: Card): Promise<Blob[]> {
-  const wide = WIDTH - 2 * EDGE, { height, top, bottom: foot } = SHAPES[shape], { ground, text: ink, quiet, accent } = COLOURS[colour];
+  const { width: WIDTH, height, edge: EDGE, top, bottom: foot, scale } = SHAPES[shape], wide = WIDTH - 2 * EDGE, { ground, text: ink, quiet, accent } = COLOURS[colour];
   await Promise.all([
+    logo.decode(),
     ...texts.map(({ layer, text }) => document.fonts.load(`40px ${LAYERS[layer].font}`, text + ref)),
     document.fonts.load(`40px ${numberFont}`, ref),
     document.fonts.load(`600 40px ${BANGLA}`, "হাদিস বাংলা a"),
@@ -96,7 +104,7 @@ async function draw({ texts, ref, extra, numberFont, lang }: Card): Promise<Blob
   const pen = document.createElement("canvas").getContext("2d")!;
   pen.font = `31px ${BANGLA}`;
   const small = extra.flatMap(x => wrap(pen, x, wide));
-  const start = top + 116;
+  const start = top + 148;
   const bottom = height - foot - 74 - small.length * 45 - (small.length ? 22 : 0);
   const room = bottom - 36 - start;
 
@@ -123,16 +131,18 @@ async function draw({ texts, ref, extra, numberFont, lang }: Card): Promise<Blob
   if (pages.length > MOST) return [];
 
   return pages.map((page, n) => {
-    const canvas = Object.assign(document.createElement("canvas"), { width: WIDTH, height });
+    const canvas = Object.assign(document.createElement("canvas"), { width: WIDTH * scale, height: height * scale });
     const p = canvas.getContext("2d")!;
-    const put = (words: string, y: number, font: string, fillStyle: string, right = false, rtl = false) => {
+    p.scale(scale, scale);
+    const put = (words: string, y: number, font: string, fillStyle: string, right = false, rtl = false, indent = 0) => {
       Object.assign(p, { font, fillStyle, textAlign: right ? "right" : "left", direction: rtl ? "rtl" : "ltr", textBaseline: "middle" });
-      p.fillText(words, right ? WIDTH - EDGE : EDGE, y, wide);
+      p.fillText(words, right ? WIDTH - EDGE : EDGE + indent, y, wide);
     };
     p.fillStyle = ground;
     p.fillRect(0, 0, WIDTH, height);
-    put("হাদিস বাংলা", top + 36, `600 40px ${BANGLA}`, quiet);
-    if (pages.length > 1) put(formatNumber(`${n + 1} / ${pages.length}`, lang), top + 36, `36px ${BANGLA}`, quiet, true);
+    p.drawImage(logo, EDGE, top, 104, 104);
+    put("হাদিস বাংলা", top + 54, `600 42px ${BANGLA}`, ink, false, false, 128);
+    if (pages.length > 1) put(formatNumber(`${n + 1} / ${pages.length}`, lang), top + 54, `36px ${BANGLA}`, quiet, true);
     let y = start + (pages.length > 1 ? 0 : (room - total()) / 2);
     for (const line of page) {
       const { font, scale } = LAYERS[line.layer], arabic = line.layer === "arabic";
@@ -177,7 +187,7 @@ export async function openPicture(id: string) {
     </div>
     <form>
       ${radio("card", s.pictureText, Object.keys(cards).map(k => [k, names[k]]), card)}
-      ${radio("shape", s.pictureShape, [["post", `${s.post} 4:5`], ["story", `${s.story} 9:16`]], shape)}
+      ${radio("shape", s.pictureShape, [["post", `${s.post} 4:5`], ["story", `${s.story} 9:16`], ...(isPhone ? [] : [["wallpaper", `${s.wallpaper} 16:9`] as [string, string]])], shape)}
       ${radio("colour", s.pictureColour, [["green", s.green], ["white", s.white]], colour)}
     </form>
     <p role="status"></p>
@@ -211,7 +221,7 @@ export async function openPicture(id: string) {
     show();
   };
   const file = async () => ({
-    name: `${id}-${card}${blobs.length > 1 ? `-${page + 1}` : ""}.png`,
+    name: `${id}-${card}${shape === "post" ? "" : `-${shape}`}${blobs.length > 1 ? `-${page + 1}` : ""}.png`,
     png: Array.from(new Uint8Array(await blobs[page].arrayBuffer())),
   });
   const actions: Record<string, () => Promise<unknown> | void> = {

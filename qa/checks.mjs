@@ -82,6 +82,9 @@ export async function checkApp({ js, shot }) {
   await js(click(".picture [name=shape][value=story]"));
   await until("a tall picture in Arabic and Bangla", 5, `${drawn} && document.querySelector(".picture img").naturalHeight === 1920`);
   await shot("5-picture-story");
+  await js(click(".picture [name=shape][value=wallpaper]"));
+  await until("a wallpaper in 4K", 10, `document.querySelector(".picture img").naturalWidth === 3840 && !document.querySelector(".picture [data-do=save]").disabled`);
+  await shot("5-wallpaper");
   await js(click(".picture [data-do=close]"));
   await until("the hadith after closing the picture", 10, `${count("dialog")} === 0 && ${count(".copy-link")} === 1`);
   await jump("daraqutni", "1");

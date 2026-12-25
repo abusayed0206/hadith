@@ -124,6 +124,7 @@ const strings = {
     version: "Version",
     seeUpdate: "See the newest version",
     oldVersion: "This version is more than six months old. There may be a newer one.",
+    wallpaper: "Wallpaper",
   },
   Bn: {
     appTitle: "হাদিস বাংলা",
@@ -245,6 +246,7 @@ const strings = {
     version: "সংস্করণ",
     seeUpdate: "নতুন সংস্করণ দেখুন",
     oldVersion: "এই সংস্করণটি ছয় মাসের বেশি পুরোনো। নতুন সংস্করণ থাকতে পারে।",
+    wallpaper: "ওয়ালপেপার",
   },
 } as const;
 

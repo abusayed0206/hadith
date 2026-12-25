@@ -71,7 +71,7 @@ try {
   for (const [lang, name, line] of [["bn", "হাদিস বাংলা", "৩৭,৭৩৫টি হাদিস, ইন্টারনেট ছাড়াই"], ["en", "Hadith Bangla", "37,735 hadiths, without internet"]]) {
     await js(`document.body.innerHTML = ${JSON.stringify(`
       <div style="position:fixed;inset:0;display:grid;grid-template-columns:1fr 470px;align-items:center;gap:30px;padding:0 48px 0 64px;background:#0c3b38;color:#fff;font-family:'Noto Serif Bengali',serif">
-        <div><p style="font-size:60px;font-weight:700;line-height:1.3">${name}</p><p style="margin-top:14px;font-size:27px;line-height:1.5;color:#bcd6d1">${line}</p></div>
+        <div><img src="/logo.png" width="104" height="104" style="margin-bottom:18px"><p style="font-size:60px;font-weight:700;line-height:1.3">${name}</p><p style="margin-top:14px;font-size:27px;line-height:1.5;color:#bcd6d1">${line}</p></div>
         <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:18px 22px;padding-inline:50px">${books.join("")}</div>
       </div>`)}`);
     await sleep(700);
