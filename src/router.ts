@@ -8,36 +8,37 @@ type Listener = (route: Route) => void;
 class Router {
   private listeners: Set<Listener> = new Set();
   public currentRoute: Route = { path: "/", params: {} };
+  /** Where this page is in the history: 0 is the first page after the start */
+  public position = 0;
+  private newest = 0;
+  /** True after Back or Forward */
+  public returning = false;
 
   constructor() {
+    this.position = this.newest = history.state?.position ?? 0;
     window.addEventListener("hashchange", () => this.handleHashChange());
-    this.handleHashChange();
+    this.handleHashChange(true);
   }
 
-  private handleHashChange() {
-    const hash = window.location.hash.slice(1) || "/";
-    const [path, queryString] = hash.split("?");
-    const params: Record<string, string> = {};
+  public get canGoBack() { return this.position > 0; }
+  public get canGoForward() { return this.position < this.newest; }
 
-    if (queryString) {
-      const searchParams = new URLSearchParams(queryString);
-      searchParams.forEach((value, key) => {
-        params[key] = value;
-      });
+  private handleHashChange(first = false) {
+    this.returning = typeof history.state?.position === "number";
+    if (this.returning) {
+      this.position = history.state.position;
+    } else {
+      if (!first) this.newest = ++this.position;
+      history.replaceState({ position: this.position }, "");
     }
 
-    this.currentRoute = { path, params };
+    const [path, query] = (window.location.hash.slice(1) || "/").split("?");
+    this.currentRoute = { path, params: Object.fromEntries(new URLSearchParams(query)) };
     this.listeners.forEach((l) => l(this.currentRoute));
   }
 
   public navigate(path: string, params?: Record<string, string>) {
-    let url = `#${path}`;
-    if (params) {
-      const searchParams = new URLSearchParams();
-      Object.entries(params).forEach(([key, value]) => searchParams.append(key, value));
-      url += `?${searchParams.toString()}`;
-    }
-    window.location.hash = url;
+    window.location.hash = params ? `#${path}?${new URLSearchParams(params)}` : `#${path}`;
   }
 
   public subscribe(listener: Listener) {

@@ -12,3 +12,8 @@ android {
     }
 }
 E
+# Both system bars lie on the app's dark green, so their icons must be light in every theme.
+activity=$(find src-tauri/gen/android/app/src/main/java -name MainActivity.kt)
+bars='androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)'
+sed -i.bak "s/enableEdgeToEdge()/enableEdgeToEdge($bars, $bars)/" "$activity" && rm "$activity.bak"
+grep -q 'SystemBarStyle' "$activity"

@@ -13,6 +13,27 @@ pub fn get_hadith(
     find(&*pool.get()?, book_id, number)
 }
 
+/// The IDs of the hadiths before and after this one in the same book
+#[tauri::command]
+pub fn get_around(
+    pool: State<DbPool>,
+    id: String,
+) -> Result<(Option<String>, Option<String>), AppError> {
+    around(&*pool.get()?, &id)
+}
+
+/// A book has no gaps in its rowids (tested below), so the neighbours are one row away.
+fn around(conn: &Connection, id: &str) -> Result<(Option<String>, Option<String>), AppError> {
+    Ok(conn
+        .prepare_cached(
+            "SELECT a.id, z.id FROM hadiths h
+             LEFT JOIN hadiths a ON a.rowid = h.rowid - 1 AND a.book_id = h.book_id
+             LEFT JOIN hadiths z ON z.rowid = h.rowid + 1 AND z.book_id = h.book_id
+             WHERE h.id = ?1",
+        )?
+        .query_row([id], |row| Ok((row.get(0)?, row.get(1)?)))?)
+}
+
 /// By its own number, or else by the number that people cite. Bangla digits work too.
 fn find(conn: &Connection, book_id: String, number: String) -> Result<Hadith, AppError> {
     let digits: String = number
@@ -55,6 +76,24 @@ mod tests {
         for wrong in ["", "99999", "1%", "' OR 1=1"] {
             assert!(find("bukhari", wrong).is_err(), "{wrong}");
         }
+    }
+
+    #[test]
+    fn neighbours_stay_in_the_book() {
+        let conn = pool().get().unwrap();
+        let gaps = "SELECT count(*) FROM (SELECT max(rowid) - min(rowid) + 1 - count(*) AS gap
+                    FROM hadiths GROUP BY book_id) WHERE gap <> 0";
+        assert_eq!(conn.query_row(gaps, [], |row| row.get::<_, i64>(0)), Ok(0));
+        assert_eq!(
+            around(&conn, "bukhari-1").unwrap(),
+            (None, Some("bukhari-2".into()))
+        );
+        let (before, after) = around(&conn, "bukhari-402.2").unwrap();
+        assert_eq!(before.unwrap(), "bukhari-402");
+        assert_eq!(after.unwrap(), "bukhari-403");
+        let last = "SELECT id FROM hadiths WHERE book_id = 'bukhari' ORDER BY rowid DESC LIMIT 1";
+        let last: String = conn.query_row(last, [], |row| row.get(0)).unwrap();
+        assert!(around(&conn, &last).unwrap().1.is_none());
     }
 
     #[test]

@@ -14,6 +14,8 @@ pub enum AppError {
     Io(#[from] std::io::Error),
     #[error("system error: {0}")]
     Tauri(#[from] tauri::Error),
+    #[error("share error: {0}")]
+    Share(#[from] tauri_plugin_sharekit::Error),
 }
 
 impl Serialize for AppError {

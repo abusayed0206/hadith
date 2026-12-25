@@ -2,12 +2,14 @@ import type { Hadith } from "../api/hadith";
 import { getBookName, hadithAddress, hadithLabel } from "../api/catalog";
 import { appStore } from "../state/store";
 import { t, formatNumber } from "../i18n";
+import { icon } from "./icons";
+import { openPicture } from "./picture";
 
 export const esc = (text: string) =>
   text.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
-/** One hadith. `full` adds what only its own page shows: chapter, second translation, related hadiths. */
-export function renderHadith(h: Hadith, full: boolean): string {
+/** One hadith. `full` adds what only its own page shows. `withBook`: the list mixes books. */
+export function renderHadith(h: Hadith, full: boolean, withBook = full): string {
   const { ui_language: lang, content_languages: shown } = appStore.get();
   const s = t(lang);
   const second = h.islamic_foundation;
@@ -30,18 +32,14 @@ export function renderHadith(h: Hadith, full: boolean): string {
   // A copied text never travels without its source, grades and doubts.
   const copy = (text: string, layer: string) => {
     const all = [text, label, ...plainNotes(layer), grades && `${s.grade}: ${grades}`, h.link].filter(Boolean).join("\n\n");
-    return `<button class="copy-btn" data-copy="${esc(all)}">${s.copyBtn}</button>`;
+    return `<button class="quiet" data-copy="${esc(all)}">${icon("copy")}<span>${s.copyBtn}</span></button>`;
   };
   const block = (text: string, layer: string, attributes: string) =>
-    `<div class="hadith-text">${copy(text, layer)}<p ${attributes}>${esc(text)}</p></div>`;
+    `<div class="hadith-text"><p ${attributes}>${esc(text)}</p>${full ? copy(text, layer) : ""}</div>`;
 
   const parts: string[] = [];
-  if (full && h.chapter !== null) {
-    const name = lang === "Bn" ? h.chapter_bn : h.chapter_en;
-    parts.push(`<p class="hadith-chapter"><span>${s.chapter}</span> ${esc(name ?? "")}</p>`);
-  }
   if (shown.includes("Ar")) {
-    parts.push((h.arabic ? block(h.arabic, "arabic", 'lang="ar" class="font-arabic hadith-arabic"') : "") + noteHTML("arabic"));
+    parts.push((h.arabic ? block(h.arabic, "arabic", 'lang="ar" class="hadith-arabic"') : "") + noteHTML("arabic"));
   }
   if (bangla) parts.push(block(bangla, "bangla", 'lang="bn" class="hadith-bangla"') + noteHTML("bangla"));
   // Without Bangla the English is always shown, whatever the reader chose.
@@ -67,35 +65,45 @@ export function renderHadith(h: Hadith, full: boolean): string {
   if (full && h.related.length) {
     parts.push(`<p class="hadith-more"><strong>${s.related}:</strong> ${h.related.map(linkTo).join(", ")}</p>`);
   }
-  if (full) parts.push(`<button class="copy-btn copy-link" data-copy="${esc(h.link)}">${s.copyLink}</button>`);
+  // In a list one button copies every text that is shown
+  const layers = [
+    ...(shown.includes("Ar") && h.arabic ? [["arabic", h.arabic]] : []),
+    ...(bangla ? [["bangla", bangla]] : []),
+    ...((shown.includes("En") || !bangla) && h.english ? [["english", h.english]] : []),
+  ];
+  const all = [...layers.map(([, text]) => text), label, ...new Set(layers.flatMap(([layer]) => plainNotes(layer))),
+    grades && `${s.grade}: ${grades}`, h.link].filter(Boolean).join("\n\n");
+  parts.push(`<div class="actions">
+    ${full ? "" : `<button class="quiet" data-copy="${esc(all)}">${icon("copy")}<span>${s.copyBtn}</span></button>`}
+    <button class="quiet" data-picture="${h.id}">${icon("picture")}<span>${s.picture}</span></button>
+    ${full ? `<button class="quiet copy-link" data-copy="${esc(h.link)}">${icon("link")}<span>${s.copyLink}</span></button>` : ""}
+  </div>`);
 
   const cited = h.cited_as ? `<span class="hadith-cited">${s.citedAs} ${formatNumber(h.cited_as.split(".")[0], lang)}</span>` : "";
+  const number = `<span class="number">${formatNumber(h.number, lang)}</span>`;
+  const heading = `${withBook ? esc(getBookName(h.book_id, lang)) : s.hadith} ${number}`;
   return `
-    <article class="glass-strong hadith ${full ? "" : "card-hover"}" data-hadith="${h.id}">
-      <header class="hadith-head">
-        <span>${esc(getBookName(h.book_id, lang))}</span>
+    <article class="hadith" data-hadith="${h.id}">
+      <header>
+        ${full ? `<h1>${heading}</h1>` : `<h2><a class="hadith-number" href="${esc(hadithAddress(h.id))}" aria-label="${esc(label)}">${heading}</a></h2>`}
         ${cited}
-        <a class="hadith-number" href="${esc(hadithAddress(h.id))}">${s.hadith} ${formatNumber(h.number, lang)}</a>
       </header>
       ${parts.join("")}
     </article>`;
 }
 
-/** Copy buttons, and cards in a list that open their hadith. Call once per container. */
+/** The buttons of all hadiths in a container. Call once per container. */
 export function bindHadiths(container: HTMLElement): void {
   container.addEventListener("click", async e => {
     const target = e.target as HTMLElement;
+    const picture = target.closest<HTMLElement>("[data-picture]");
+    if (picture) return openPicture(picture.dataset.picture!);
     const button = target.closest<HTMLElement>("[data-copy]");
-    if (button) {
-      const s = t(appStore.get().ui_language);
-      const before = button.textContent;
-      const ok = await navigator.clipboard.writeText(button.dataset.copy!).then(() => true, () => false);
-      button.textContent = ok ? s.copied : s.copyFailed;
-      setTimeout(() => { button.textContent = before; }, 2000);
-      return;
-    }
-    if (target.closest("a, button, summary") || getSelection()?.toString()) return;
-    const card = target.closest<HTMLElement>(".card-hover[data-hadith]");
-    if (card) location.hash = hadithAddress(card.dataset.hadith!);
+    if (!button) return;
+    const s = t(appStore.get().ui_language);
+    const words = button.querySelector("span")!;
+    const ok = await navigator.clipboard.writeText(button.dataset.copy!).then(() => true, () => false);
+    words.textContent = ok ? s.copied : s.copyFailed;
+    setTimeout(() => { words.textContent = button.classList.contains("copy-link") ? s.copyLink : s.copyBtn; }, 2000);
   });
 }

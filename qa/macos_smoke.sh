@@ -30,6 +30,11 @@ echo "Database has $hadiths hadiths"
 [ ! -e "$data/hadith.tmp" ]
 sleep 5
 shot 2-home "$2"
+# Only for the screenshot: a Mac may refuse key presses from a script
+osascript -e 'tell application "System Events"' -e 'keystroke "k" using command down' -e 'delay 1' \
+  -e 'keystroke "fasting"' -e 'key code 36' -e 'end tell' || true
+sleep 4
+shot 2-search "$2"
 
 osascript -e 'tell application "Hadith Bangla" to quit'
 sleep 3

@@ -26,7 +26,7 @@ async function until(what, seconds, check) {
     await sleep(1000);
   }
   shot("failed");
-  console.log("last tap:", await js("window.lastTap + ' now at ' + scrollY").catch(String));
+  console.log("last tap:", await js("window.lastTap").catch(String));
   throw new Error(`Timed out waiting for: ${what}`);
 }
 
@@ -79,11 +79,14 @@ async function tap(selector) {
 const count = (selector) => `document.querySelectorAll(${JSON.stringify(selector)}).length`;
 const back = () => adb("shell", "input", "keyevent", "KEYCODE_BACK");
 const fits = async (where) => {
-  const overflow = await js("document.documentElement.scrollWidth - innerWidth");
+  const overflow = await js(`{
+    const page = document.querySelector("#app-content");
+    Math.max(document.documentElement.scrollWidth - innerWidth, page.scrollWidth - page.clientWidth);
+  }`);
   if (overflow > 0) throw new Error(`${where} is ${overflow}px wider than the screen`);
 };
 
-await js(`addEventListener("pointerdown", (e) => { window.lastTap = [e.clientX, e.clientY, scrollY, e.target.outerHTML.slice(0, 120)].join(" "); }, true)`);
+await js(`addEventListener("pointerdown", (e) => { window.lastTap = [e.clientX, e.clientY, e.target.outerHTML.slice(0, 120)].join(" "); }, true)`);
 shot("1-first-launch");
 const started = Date.now();
 await until("the books", 420, () => js(`${count(".book-card")} === 8`));
@@ -92,8 +95,9 @@ if (adb("shell", "run-as", APP, "ls", "cache").toString().includes("_assets")) t
 await sleep(1000);
 shot("2-home");
 await fits("Home");
-const top = await js(`document.querySelector("#site-header").getBoundingClientRect().top * devicePixelRatio`);
-console.log(`    header starts at ${top}px`);
+const top = await js(`document.querySelector("#title").getBoundingClientRect().top * devicePixelRatio`);
+console.log(`    the title starts at ${top}px`);
+if (top < 60) throw new Error("The title is under the status bar");
 
 await js(`document.querySelector("#search [name=query]").value = "রোযা"`);
 await tap("#search button");
@@ -106,6 +110,25 @@ await tap("#results .hadith-number");
 await until("a hadith from the results", 30, () => js(`${count(".copy-link")} === 1`));
 shot("4-hadith");
 await fits("A hadith");
+await tap("[data-picture]");
+await until("a picture", 30, () => js(`document.querySelector(".picture img")?.naturalWidth === 1080 && !document.querySelector("[data-do=share]").disabled`));
+await sleep(500);
+shot("4-picture");
+const activities = () => adb("shell", "dumpsys", "activity", "activities").toString();
+await tap("[data-do=share]");
+await until("the share window of Android", 30, () => /topResumedActivity.*(chooser|resolver|intentresolver)/i.test(activities()));
+await sleep(1500);
+shot("4-share");
+back();
+await until("the app after sharing", 15, () => /topResumedActivity.*app\.sayed\.hadith/.test(activities()));
+const shared = adb("shell", "run-as", APP, "sh", "-c", "'wc -c cache/*.png cache/pictures/*.png'").toString();
+console.log(shared);
+if ([...shared.matchAll(/(\d+) cache/g)].some(([, bytes]) => Number(bytes) < 10000)) throw new Error("The shared picture is empty");
+if (await js(`document.querySelector(".picture [role=status]").textContent`)) throw new Error("Sharing showed an error");
+back();
+await until("the hadith after Back from the picture", 15, () => js(`${count("dialog")} === 0 && ${count(".copy-link")} === 1`));
+back();
+await until("the results after Back", 30, () => js(`${count("#results .hadith")} === 20`));
 back();
 await until("home after Back", 15, () => js(`${count(".book-card")} === 8`));
 
@@ -124,15 +147,21 @@ back();
 await until("home after Back from a book", 15, () => js(`${count(".book-card")} === 8`));
 if (!running()) throw new Error("Back closed the app");
 
-await tap("#main-menu-trigger");
-await sleep(1000);
-shot("7-menu");
-if (await js(`document.querySelector("#nav-download").offsetParent !== null`)) throw new Error("Download is shown on a phone");
+await tap("#nav-settings");
+await until("settings", 15, () => js(`${count(".settings")} === 1`));
+await tap("[name=theme][value=Light]");
+await until("the light theme", 15, () => js(`document.documentElement.dataset.theme === "light"`));
+await sleep(500);
+shot("7-settings-light");
+await fits("Settings");
 await tap("#nav-about");
 await until("About", 15, () => js(`location.hash === "#/about"`));
 await sleep(500);
 shot("8-about");
 await fits("About");
+if (await js(count("#download"))) throw new Error("Download is shown on a phone");
+back();
+await until("settings after About", 15, () => js(`${count(".settings")} === 1`));
 back();
 await until("home after About", 15, () => js(`${count(".book-card")} === 8`));
 back();

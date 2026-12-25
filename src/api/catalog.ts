@@ -43,7 +43,12 @@ export interface Chapter {
   hadith_count: number;
 }
 
-export const getBookChapters = (bookId: string) => invoke<Chapter[]>("get_book_chapters", { bookId });
+const chapters = new Map<string, Chapter[]>();
+
+export async function getBookChapters(bookId: string): Promise<Chapter[]> {
+  if (!chapters.has(bookId)) chapters.set(bookId, await invoke<Chapter[]>("get_book_chapters", { bookId }));
+  return chapters.get(bookId)!;
+}
 
 export const getChapterHadiths = (bookId: string, chapter: number | null, limit: number, offset: number) =>
   invoke<Hadith[]>("get_chapter_hadiths", { bookId, chapter, limit, offset });

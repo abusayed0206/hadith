@@ -1,32 +1,32 @@
-import { getBookChapters, getBookName, getChapterHadiths } from "../api/catalog";
+import { getBookChapters, getBookName, getChapterHadiths, type Chapter } from "../api/catalog";
 import { esc } from "../components/hadith-card";
 import { renderHadithList } from "../components/hadith-list";
+import { t, formatNumber } from "../i18n";
+import { chapterAddress, pager, showContents, showTitle } from "../shell";
 import { appStore } from "../state/store";
-import { router } from "../router";
-import { t } from "../i18n";
 
 /** `chapter` is null for a book without chapters. */
 export async function renderChapter(container: HTMLElement, bookId: string, chapter: number | null) {
   const lang = appStore.get().ui_language;
   const s = t(lang);
+  const chapters = await getBookChapters(bookId).catch(err => { console.error(err); return [] as Chapter[]; });
+  const at = chapters.findIndex(c => c.number === chapter);
+  const name = (c?: Chapter) => (lang === "Bn" ? c?.name_bn : c?.name_en) ?? s.allHadiths;
+  const book = getBookName(bookId, lang);
   container.innerHTML = `
-    <div class="container page">
-      <div class="page-top">
-        <button id="back-btn" class="btn btn-ghost">← ${s.backToChapters}</button>
-        <h1 class="page-title">
-          <span class="page-over">${esc(getBookName(bookId, lang))}</span>
-          <span id="chapter-name"></span>
-        </h1>
-      </div>
+    <div class="page">
+      ${showTitle(name(chapters[at]), [{ name: s.booksHeading, href: "#/" }, { name: book, href: `#/book?id=${bookId}` }])}
+      <h1 class="chapter-title">${chapter ? `<span class="number">${formatNumber(chapter, lang)}</span> ` : ""}${esc(name(chapters[at]))}</h1>
       <div id="hadiths"></div>
+      <div id="around"></div>
     </div>`;
-  container.querySelector("#back-btn")!.addEventListener("click", () => router.navigate("/book", { id: bookId }));
-
-  const name = container.querySelector("#chapter-name")!;
-  getBookChapters(bookId).then(chapters => {
-    const found = chapters.find(c => c.number === chapter);
-    name.textContent = (lang === "Bn" ? found?.name_bn : found?.name_en) ?? "";
-  }, console.error);
+  showContents(bookId, chapter).catch(console.error);
   await renderHadithList(container.querySelector("#hadiths")!, s.noHadiths, (limit, offset) =>
     getChapterHadiths(bookId, chapter, limit, offset));
+  const around = [
+    { c: chapters[at - 1], rel: "prev" as const, label: s.previousChapter },
+    { c: chapters[at + 1], rel: "next" as const, label: s.nextChapter },
+  ].filter(x => at >= 0 && x.c);
+  const box = container.querySelector("#around");
+  if (box) box.innerHTML = pager(around.map(({ c, rel, label }) => ({ rel, label, name: name(c), href: chapterAddress(bookId, c.number) })));
 }

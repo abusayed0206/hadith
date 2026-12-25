@@ -49,4 +49,7 @@ export function prepareDatabase(onProgress: (percent: number) => void): Promise<
 
 export const getHadith = (bookId: string, number: string) => invoke<Hadith>("get_hadith", { bookId, number });
 
+/** IDs of the hadiths before and after this one in the same book */
+export const getAround = (id: string) => invoke<[string | null, string | null]>("get_around", { id });
+
 export const searchHadiths = (params: SearchParams) => invoke<Hadith[]>("search_hadiths", { params });

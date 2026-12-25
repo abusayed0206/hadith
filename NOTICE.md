@@ -11,9 +11,11 @@ The source code is licensed under the [MIT License](LICENSE). The content below 
 
 A computer compared the texts with independent copies. No scholar has reviewed this collection yet. See [About the data](https://hadith.sayed.app/data).
 
-## Fonts in `public/fonts`
+## Fonts
 
-| Font | Owner | Licence |
-|---|---|---|
-| Noto Naskh Arabic | The Noto Project Authors | [SIL Open Font License 1.1](https://openfontlicense.org) |
-| BCC Purno Black | Bangladesh Computer Council | [Licence](https://purno.app/font): free for personal and commercial use, in apps and on websites. Changing or redistributing the font is not allowed. |
+All are under the [SIL Open Font License 1.1](https://openfontlicense.org) and come from [Fontsource](https://fontsource.org).
+
+| Font | Owner |
+|---|---|
+| Scheherazade New, Gentium | SIL Global |
+| Noto Serif Bengali, Noto Sans Bengali | The Noto Project Authors |

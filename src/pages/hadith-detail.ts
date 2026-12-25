@@ -1,28 +1,36 @@
-import { getHadith } from "../api/hadith";
-import { getBookName } from "../api/catalog";
-import { appStore } from "../state/store";
+import { getAround, getHadith } from "../api/hadith";
+import { getBookName, hadithAddress, hadithLabel } from "../api/catalog";
 import { bindHadiths, esc, renderHadith } from "../components/hadith-card";
-import { router } from "../router";
 import { t, formatNumber } from "../i18n";
+import { chapterAddress, pager, showContents, showTitle } from "../shell";
+import { appStore } from "../state/store";
 
 export async function renderHadithDetail(container: HTMLElement, bookId: string, number: string) {
   const lang = appStore.get().ui_language;
   const s = t(lang);
-  container.innerHTML = `
-    <div class="container page">
-      <div class="page-top"><button id="back-btn" class="btn btn-ghost">← ${s.backBook}</button></div>
-      <div id="hadith"><p class="empty">${s.loading}</p></div>
-    </div>`;
-  container.querySelector("#back-btn")!.addEventListener("click", () => router.navigate("/book", { id: bookId }));
-
-  const content = container.querySelector<HTMLElement>("#hadith")!;
+  const book = getBookName(bookId, lang);
+  const up = [{ name: s.booksHeading, href: "#/" }, { name: book, href: `#/book?id=${bookId}` }];
   try {
-    content.innerHTML = renderHadith(await getHadith(bookId, number), true);
-    bindHadiths(content);
+    const hadith = await getHadith(bookId, number);
+    const chapter = lang === "Bn" ? hadith.chapter_bn : hadith.chapter_en;
+    if (chapter) up.push({ name: chapter, href: chapterAddress(bookId, hadith.chapter) });
+    const [previous, next] = await getAround(hadith.id);
+    container.innerHTML = `
+      <div class="page">
+        ${showTitle(chapter ?? book, up)}
+        <div id="hadith">${renderHadith(hadith, true)}</div>
+        ${pager([
+          ...(previous ? [{ rel: "prev" as const, label: s.previousHadith, id: previous }] : []),
+          ...(next ? [{ rel: "next" as const, label: s.nextHadith, id: next }] : []),
+        ].map(({ rel, label, id }) => ({ rel, label, name: hadithLabel(id, lang), href: hadithAddress(id) })))}
+      </div>`;
+    bindHadiths(container.querySelector("#hadith")!);
+    showContents(bookId, hadith.chapter).catch(console.error);
   } catch (err) {
     console.error(err);
     const missing = String(err).includes("not found");
-    content.innerHTML = `<p class="error">${missing ? s.notFound : s.loadError}<br />
-      ${esc(getBookName(bookId, lang))} ${esc(formatNumber(number, lang))}</p>`;
+    showContents();
+    container.innerHTML = `<div class="page">${showTitle(book, up)}<div id="hadith"><p class="error" role="alert">${missing ? s.notFound : s.loadError}<br />
+      ${esc(book)} ${esc(formatNumber(number, lang))}</p></div></div>`;
   }
 }

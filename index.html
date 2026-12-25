@@ -5,125 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Hadith Bangla</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
-  <link rel="stylesheet" href="/fonts/noto-naskh-arabic.css" />
-  <!-- Styles are injected via Vite through src/main.ts (import './styles/styles.css') -->
 </head>
-<body>
-  <!-- NATIVE TOPBAR -->
-  <header class="site-header glass-strong" id="site-header" role="banner">
-    <div class="container header-inner" style="position: relative; display: flex; justify-content: space-between; align-items: center; width: 100%;">
-
-      <!-- Left: Hamburger + Title -->
-      <div style="display: flex; align-items: center; gap: var(--space-3);">
-        <button class="btn btn-icon btn-ghost" id="main-menu-trigger" aria-label="Menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="3" y1="6" x2="21" y2="6"/>
-            <line x1="3" y1="12" x2="21" y2="12"/>
-            <line x1="3" y1="18" x2="21" y2="18"/>
-          </svg>
-        </button>
-        <span class="font-bengali" style="font-size: 1.2rem; font-weight: bold; color: var(--color-gold); cursor: pointer;" id="topbar-title">Hadith Bangla</span>
-      </div>
-
-      <!-- Center: Home button (shown on non-home pages) -->
-      <button class="btn btn-icon btn-ghost" id="topbar-center" aria-label="Home" style="position: absolute; left: 50%; transform: translateX(-50%); display: none;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-          <polyline points="9 22 9 12 15 12 15 22"/>
-        </svg>
-      </button>
-
-      <!-- Right: Global Actions -->
-      <div class="header-actions" style="display: flex; gap: var(--space-2);">
-
-        <!-- Settings Trigger -->
-        <button class="btn btn-icon btn-ghost settings-trigger" id="settings-trigger" aria-label="সেটিংস">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-          </svg>
-        </button>
-
-        <!-- UI Language Toggle -->
-        <button class="btn btn-ghost lang-toggle" id="ui-lang-toggle" aria-label="Language Toggle" style="padding: 0 12px; height: 40px; display: flex; align-items: center; justify-content: center; gap: 6px;">
-          <span class="font-ui" id="lang-indicator" style="font-size: 0.95rem; font-weight: bold; letter-spacing: 0.5px;">English</span>
-        </button>
-
-        <!-- Theme Toggle -->
-        <button class="btn btn-icon btn-ghost theme-toggle" id="theme-toggle" aria-label="থিম পরিবর্তন করুন">
-          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main menu overlay -->
-  <div class="settings-overlay" id="main-menu-overlay" aria-hidden="true"></div>
-
-  <!-- Main menu panel (left-sliding) -->
-  <aside class="settings-panel main-menu-panel" id="main-menu-panel" style="left: 0; right: auto; transform: translateX(-100%);" aria-hidden="true">
-    <div class="settings-head">
-      <h2 class="settings-title font-bengali" id="main-menu-title">Menu</h2>
-      <button class="btn btn-icon btn-ghost" id="main-menu-close" aria-label="Close menu">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-    <div class="settings-body" style="padding-top: var(--space-4);">
-
-      <!-- Navigation -->
-      <nav style="display: flex; flex-direction: column; gap: var(--space-2);">
-        <button class="btn btn-ghost" id="nav-home" style="justify-content: flex-start; text-align: left;">Home</button>
-        <button class="btn btn-ghost" id="nav-about" style="justify-content: flex-start; text-align: left;">About</button>
-        <button class="btn btn-ghost" id="nav-ack" style="justify-content: flex-start; text-align: left;">Acknowledgments</button>
-        <button class="btn btn-ghost" id="nav-download" style="justify-content: flex-start; text-align: left;">Download</button>
-      </nav>
-
-    </div>
-  </aside>
-
-  <!-- Settings overlay -->
-  <div class="settings-overlay" id="main-overlay" aria-hidden="true"></div>
-
-  <!-- Settings Sidebar -->
-  <aside class="settings-panel" id="settings-panel" aria-hidden="true">
-    <div class="settings-head">
-      <h2 class="settings-title font-bengali" id="settings-panel-title">Settings</h2>
-      <button class="btn btn-icon btn-ghost" id="settings-close" aria-label="Close settings">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-    <div class="settings-body" style="padding-top: var(--space-4);">
-
-      <!-- Content Language Toggle -->
-      <div style="margin-bottom: var(--space-6);">
-        <label style="display: block; margin-bottom: var(--space-2); color: var(--color-text-muted); font-weight: bold; font-size: 0.9rem;" id="lbl-content-lang">Content Languages</label>
-        <p style="font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: var(--space-3);" id="content-lang-hint">Select content languages to display</p>
-        <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
-          <button class="btn btn-ghost" id="btn-content-ar">Arabic</button>
-          <button class="btn btn-gold" id="btn-content-bn" disabled>Bangla</button>
-          <button class="btn btn-ghost" id="btn-content-en">English</button>
-        </div>
-      </div>
-
-    </div>
-  </aside>
-
-  <main id="app-content">
-    <!-- Replaced when the app starts -->
-    <p style="padding-top: 30vh; text-align: center">লোড হচ্ছে… Loading…</p>
+<body data-preparing>
+  <!-- Filled by src/shell.ts. Phones, macOS and the other computers each show the parts that suit them. -->
+  <header id="site-header" data-tauri-drag-region></header>
+  <nav id="places"></nav>
+  <form id="quick-search" role="search"></form>
+  <aside id="sidebar"></aside>
+  <aside id="contents" hidden></aside>
+  <main id="app-content" tabindex="-1">
+    <p class="empty">লোড হচ্ছে… Loading…</p>
   </main>
   <script type="module" src="/src/main.ts"></script>
 </body>
