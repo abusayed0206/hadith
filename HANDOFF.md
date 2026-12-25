@@ -178,7 +178,9 @@ The release should hold 12 files plus checksums:
 
 ## 7. The Android key
 
-- The workflow needs three repository secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` and `ANDROID_KEY_ALIAS`. This repository has none yet.
+- The workflow needs three repository secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` and `ANDROID_KEY_ALIAS`. They are set.
+
+**Done on 25 December 2026.** Abu Sayed made the key; it and its password are in their own keys folder, and the three secrets are on GitHub. SHA-256 of the certificate: `F1:92:31:D3:6F:BE:B5:93:B4:3E:52:4B:D0:58:4D:B0:2B:82:8A:EA:89:A4:D8:5A:1E:67:AC:93:62:24:FA:0A`. The release workflow refuses any other key. The steps below are only for a loss of the secrets.
 
 **Decided: a new key for this app, with backups in two places.** Only Abu Sayed does this step. Never put the key or password in chat, in git or in a log.
 
@@ -232,7 +234,7 @@ One text for all stores, in `fastlane/metadata/android/en-US` and `bn`:
 ## 9. Order of work
 
 - [x] Licence, notice and README, then make the repository public
-- [ ] Android key made and backed up twice (section 7)
+- [x] Android key made (section 7). A second backup outside Yandex Disk is still needed
 - [x] Section 3, points 1 to 3: names repaired, new database, safe update. Test an update over 0.1.0
 - [x] Section 4: pipeline copied, Windows and Linux building
 - [x] macOS

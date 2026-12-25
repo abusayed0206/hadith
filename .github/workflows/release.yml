@@ -357,7 +357,9 @@ jobs:
           fi
           "$tools/apksigner" sign --ks "$key" --ks-key-alias "$ALIAS" \
             --ks-pass env:PASSWORD --key-pass env:PASSWORD --alignment-preserved true out/*.apk
-          "$tools/apksigner" verify --print-certs out/*.apk
+          "$tools/apksigner" verify --print-certs out/*.apk | tee certs.txt
+          # Android updates an app only if the same key signed both versions. This is the public part of ours.
+          [ -z "$KEYSTORE" ] || grep -q f19231d36fbeb593b43e524bd0584db02b828aea89a4d85a1e67ac936224fa0a certs.txt || { echo "::error::Signed with another key"; exit 1; }
       - uses: actions/upload-artifact@v7
         if: matrix.kind == 'package'
         with:

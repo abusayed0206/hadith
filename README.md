@@ -8,7 +8,7 @@ Read and search 37,735 hadiths from 8 books in Bangla, Arabic and English, witho
 
 A computer compared the texts with independent copies and marks the doubtful ones. No scholar has reviewed this collection yet: see [About the data](https://hadith.sayed.app/data).
 
-**Version 0.1.0 shows many Bangla translations beside the wrong hadith.** This is corrected in 0.2.0, which is not released yet.
+**Version 0.1.0 shows many Bangla translations beside the wrong hadith.** This is corrected from 0.2.0 on, so please update.
 
 ## Development
 
