@@ -1,6 +1,6 @@
 use crate::db::keys::query_key;
 use crate::db::models::{load_all, Hadith};
-use crate::db::pool::DbPool;
+use crate::db::pool::SearchPool;
 use crate::error::AppError;
 use rusqlite::{types::Value, Connection};
 use tauri::State;
@@ -28,8 +28,11 @@ fn match_expression(query: &str) -> Option<String> {
 }
 
 #[tauri::command]
-pub fn search_hadiths(pool: State<DbPool>, params: SearchParams) -> Result<Vec<Hadith>, AppError> {
-    search(&*pool.get()?, params)
+pub fn search_hadiths(
+    pool: State<SearchPool>,
+    params: SearchParams,
+) -> Result<Vec<Hadith>, AppError> {
+    search(&*pool.0.get()?, params)
 }
 
 fn search(conn: &Connection, params: SearchParams) -> Result<Vec<Hadith>, AppError> {
@@ -42,7 +45,7 @@ fn search(conn: &Connection, params: SearchParams) -> Result<Vec<Hadith>, AppErr
     let mut values = Vec::new();
     let mut order = "h.rowid";
     if let Some(words) = match_expression(&params.query) {
-        sql.push_str(" JOIN search s ON s.rowid = h.rowid");
+        sql.push_str(" JOIN found.search s ON s.rowid = h.rowid");
         conditions.push("search MATCH ?");
         values.push(Value::Text(words));
         order = "s.rank";

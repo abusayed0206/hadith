@@ -17,3 +17,9 @@ activity=$(find src-tauri/gen/android/app/src/main/java -name MainActivity.kt)
 bars='androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)'
 sed -i.bak "s/enableEdgeToEdge()/enableEdgeToEdge($bars, $bars)/" "$activity" && rm "$activity.bak"
 grep -q 'SystemBarStyle' "$activity"
+# The app's green from the first moment, instead of a white screen
+themes=$(find src-tauri/gen/android/app/src/main/res -name 'themes.xml')
+sed -i.bak 's|</style>|  <item name="android:windowBackground">#0c3b38</item>\
+    </style>|' $themes
+grep -L 'windowBackground' $themes | grep . && exit 1
+find src-tauri/gen/android/app/src/main/res -name '*.bak' -delete

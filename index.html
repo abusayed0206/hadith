@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html lang="bn" data-theme="dark">
+<html lang="bn" data-theme="dark" style="background: #0c3b38">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Hadith Bangla</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
+  <!-- The two fonts of the first page, so that no letter appears late or in another font -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/noto-serif-bengali/files/noto-serif-bengali-bengali-wght-normal.woff2" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/scheherazade-new/files/scheherazade-new-arabic-400-normal.woff2" />
 </head>
 <body data-preparing>
   <!-- Filled by src/shell.ts. Phones, macOS and the other computers each show the parts that suit them. -->
@@ -13,9 +16,7 @@
   <form id="quick-search" role="search"></form>
   <aside id="sidebar"></aside>
   <aside id="contents" hidden></aside>
-  <main id="app-content" tabindex="-1">
-    <p class="empty">লোড হচ্ছে… Loading…</p>
-  </main>
+  <main id="app-content" tabindex="-1"></main>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

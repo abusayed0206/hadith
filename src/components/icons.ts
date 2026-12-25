@@ -3,6 +3,7 @@ const paths = {
   search:  '<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>',
   settings:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/>',
   about:   '<circle cx="12" cy="12" r="8.500"/><path d="M12 11.500v5M12 7.800v.1"/>',
+  bookmark:'<path d="M7 4.500h10a1 1 0 0 1 1 1v14l-6-4-6 4v-14a1 1 0 0 1 1-1z"/>',
   back:    '<path d="M14.500 5.500L8 12l6.500 6.500"/>',
   forward: '<path d="M9.500 5.500L16 12l-6.500 6.500"/>',
   copy:    '<rect x="8.500" y="8.500" width="11" height="11" rx="1.500"/><path d="M15.500 8.500V6A1.500 1.500 0 0 0 14 4.500H6A1.500 1.500 0 0 0 4.500 6v8A1.500 1.500 0 0 0 6 15.500h2.500"/>',

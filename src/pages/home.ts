@@ -1,47 +1,56 @@
-import { listBooks } from "../api/catalog";
-import { esc } from "../components/hadith-card";
+import { hadithAddress, hadithLabel, listBooks } from "../api/catalog";
+import { getToday } from "../api/hadith";
+import { bookCover } from "../components/book-cover";
+import { bindHadiths, esc, keepButton } from "../components/hadith-card";
 import { icon } from "../components/icons";
 import { t, formatNumber } from "../i18n";
-import { router } from "../router";
-import { bindJump, showTitle } from "../shell";
+import { openQuery, showTitle } from "../shell";
 import { appStore } from "../state/store";
 
 export async function renderHome(container: HTMLElement) {
-  const lang = appStore.get().ui_language;
+  const { ui_language: lang, content_languages: shown, last } = appStore.get();
   const s = t(lang);
   showTitle(s.appTitle);
   try {
-    const books = await listBooks();
-    const name = (b: (typeof books)[number]) => esc(lang === "Bn" ? b.name_bn : b.name_en);
+    const [books, today] = await Promise.all([listBooks(), getToday()]);
     container.innerHTML = `
+      <h1 class="sr-only">${s.appTitle}</h1>
       <div class="cover">
-        <h1>${s.appTitle}</h1>
         <form id="search" class="big-search" role="search">
           ${icon("search")}
           <input name="query" type="search" autocomplete="off" required placeholder="${s.queryPlaceholder}" aria-label="${s.queryPlaceholder}" />
           <button class="button">${s.searchBtn}</button>
         </form>
-        <form id="jump" class="jump">
-          <label for="jump-book">${s.jumpToHadith}</label>
-          <select id="jump-book" name="book">${books.map(b => `<option value="${b.id}">${name(b)}</option>`).join("")}</select>
-          <input id="jump-number" name="number" inputmode="decimal" autocomplete="off" required placeholder="${s.hadithNumberPH}" aria-label="${s.hadithNumberPH}" />
-          <button class="button">${s.goBtn}</button>
-        </form>
+        ${today ? `
+        <section id="today" aria-labelledby="today-title">
+          <h2 id="today-title">${s.today}</h2>
+          <div class="today-texts">
+            ${shown.includes("Ar") && today.arabic ? `<p lang="ar" class="hadith-arabic">${esc(today.arabic)}</p>` : ""}
+            ${lang === "En" ? `<p lang="en" class="hadith-english">${esc(today.english ?? "")}</p>` : `<p lang="bn" class="hadith-bangla">${esc(today.bangla ?? "")}</p>`}
+          </div>
+          <div class="actions">
+            <a class="quiet" href="${esc(hadithAddress(today.id))}">${icon("books")}<span>${esc(hadithLabel(today.id, lang))}</span></a>
+            ${keepButton(today.id)}
+            <button class="quiet" data-picture="${today.id}">${icon("picture")}<span>${s.picture}</span></button>
+          </div>
+        </section>` : ""}
       </div>
       <div class="page books">
+        ${last ? `<a id="continue" href="${esc(hadithAddress(last))}">${icon("bookmark")}
+          <span><small>${s.continueReading}</small>${esc(hadithLabel(last, lang))}</span>${icon("forward")}</a>` : ""}
         <h2>${s.booksHeading}</h2>
         <div id="books-grid">${books.map(b => `
           <a class="book-card" href="#/book?id=${b.id}">
-            <span><strong>${name(b)}</strong>${formatNumber(b.hadith_count, lang)}${s.hadithCount}</span>
-            <span class="arabic-name" lang="ar">${esc(b.name_ar)}</span>
+            ${bookCover(b)}
+            <strong>${esc(lang === "Bn" ? b.name_bn : b.name_en)}</strong>
+            <small>${formatNumber(b.hadith_count, lang)}${s.hadithCount}</small>
           </a>`).join("")}</div>
       </div>`;
     container.querySelector("#search")!.addEventListener("submit", e => {
       e.preventDefault();
-      const query = String(new FormData(e.target as HTMLFormElement).get("query")).trim();
-      if (query) router.navigate("/search", { query });
+      openQuery(new FormData(e.target as HTMLFormElement));
     });
-    bindJump(container);
+    bindHadiths(container);
   } catch (err) {
     console.error(err);
     container.innerHTML = `<div class="page"><p class="error" role="alert">${s.loadBooksError}</p></div>`;

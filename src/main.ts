@@ -1,7 +1,10 @@
+import { onBackButtonPress } from "@tauri-apps/api/app";
+import type { PluginListener } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { listBooks } from "./api/catalog";
-import { prepareDatabase } from "./api/hadith";
-import { fetchSettings } from "./api/settings";
+import { boot } from "./api/boot";
+import { prepareDatabase, prepareSearch } from "./api/hadith";
+import { changeSettings } from "./api/settings";
 import { showRows } from "./components/hadith-list";
 import { t } from "./i18n";
 import { renderAbout } from "./pages/about";
@@ -9,11 +12,12 @@ import { renderBook } from "./pages/book";
 import { renderChapter } from "./pages/chapter";
 import { renderHadithDetail } from "./pages/hadith-detail";
 import { renderHome } from "./pages/home";
+import { renderKept } from "./pages/kept";
 import { renderSearch } from "./pages/search";
 import { renderSettings } from "./pages/settings";
 import { isMac, isPhone } from "./platform";
 import { router } from "./router";
-import { renderShell, showContents, showTitle } from "./shell";
+import { openQuery, renderShell, showContents, showTitle } from "./shell";
 import { appStore } from "./state/store";
 import "./styles/styles.css";
 
@@ -44,6 +48,7 @@ async function renderPage(place?: Place) {
   else if (path === "/chapter" && params.bookId) await renderChapter(page, params.bookId, params.chapter ? Number(params.chapter) : null);
   else if (path === "/hadith" && params.bookId && params.number) await renderHadithDetail(page, params.bookId, params.number);
   else if (path === "/search") await renderSearch(page, params);
+  else if (path === "/kept") await renderKept(page);
   else if (path === "/settings") renderSettings(page);
   else if (path === "/about") renderAbout(page);
   else {
@@ -58,11 +63,10 @@ async function renderPage(place?: Place) {
 
 async function waitForDatabase(): Promise<void> {
   const s = t(appStore.get().ui_language);
-  main.innerHTML = `<div class="prepare"><h1>${s.appTitle}</h1><p>${s.loading}</p><progress max="100" value="0" hidden></progress></div>`;
+  main.innerHTML = `<div class="prepare"><h1>${s.appTitle}</h1><p>${s.preparing}</p><progress max="100" value="0" hidden></progress></div>`;
   const bar = main.querySelector("progress")!;
   try {
     await prepareDatabase(percent => {
-      main.querySelector("p")!.textContent = s.preparing;
       bar.hidden = false;
       bar.value = percent;
     });
@@ -100,8 +104,7 @@ function bindKeys() {
   });
   document.getElementById("quick-search")!.addEventListener("submit", e => {
     e.preventDefault();
-    const query = String(new FormData(e.target as HTMLFormElement).get("query")).trim();
-    if (query) router.navigate("/search", { query });
+    openQuery(new FormData(e.target as HTMLFormElement));
   });
   // The "Go" menu that src-tauri/src/lib.rs adds on macOS
   if (isMac) listen<string>("menu", ({ payload }) => {
@@ -112,29 +115,66 @@ function bindKeys() {
   }).catch(console.error);
 }
 
+/** Android asks us what Back does while there is a page to go back to. On the first page the system closes the app. */
+let onBack: Promise<PluginListener> | undefined;
+function followBack() {
+  if (!isPhone) return;
+  if (router.canGoBack) {
+    onBack ??= onBackButtonPress(() => { history.back(); });
+  } else {
+    onBack?.then(listener => listener.unregister()).catch(console.error);
+    onBack = undefined;
+  }
+}
+
+/** The hadith at the top of a long list is where the reader is. */
+function rememberPlace() {
+  let timer = 0;
+  main.addEventListener("scroll", () => {
+    clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      if (router.currentRoute.path !== "/chapter" || !main.scrollTop) return;
+      const top = main.getBoundingClientRect().top + 60;
+      const id = [...main.querySelectorAll<HTMLElement>(".hadith")].find(h => h.getBoundingClientRect().bottom > top)?.dataset.hadith;
+      if (id && id !== appStore.get().last) changeSettings({ last: id });
+    }, 800);
+  }, { passive: true });
+}
+
+function applyLook() {
+  const { theme, text_size } = appStore.get();
+  document.documentElement.dataset.theme = theme.toLowerCase();
+  document.documentElement.style.setProperty("--text", String(text_size / 100));
+}
+
 async function init() {
   document.documentElement.dataset.platform = isMac ? "mac" : isPhone ? "phone" : "pc";
-  // Settings come from Rust before anything is drawn, so the wrong theme never flashes
-  try { await fetchSettings(); } catch (e) { console.warn("Could not load settings, using defaults:", e); }
-  document.documentElement.dataset.theme = appStore.get().theme.toLowerCase();
-
-  await waitForDatabase();
+  if (boot) appStore.set(boot.settings);
+  applyLook();
+  // Rust sent the books with the page, unless this is the first start after an install or update
+  if (!boot?.books.length) await waitForDatabase();
   delete document.body.dataset.preparing;
   bindKeys();
+  rememberPlace();
 
   let before = appStore.get();
   appStore.subscribe(state => {
     const texts = state.ui_language !== before.ui_language || String(state.content_languages) !== String(before.content_languages);
     before = state;
+    applyLook();
     if (texts) renderPage(here());
-    else document.documentElement.dataset.theme = state.theme.toLowerCase();
   });
   router.subscribe(() => {
     if (drawn) places.set(shown, here());
+    followBack();
     renderPage(router.returning ? places.get(router.position) : undefined);
     main.focus({ preventScroll: true });
   });
-  renderPage();
+  await renderPage();
+  requestAnimationFrame(() => setTimeout(() => {
+    performance.mark("ready"); // the tests measure the start with it
+    prepareSearch().catch(console.error);
+  }));
 }
 
 init();

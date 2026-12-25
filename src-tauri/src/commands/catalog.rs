@@ -6,7 +6,10 @@ use tauri::State;
 
 #[tauri::command]
 pub fn list_books(pool: State<DbPool>) -> Result<Vec<Book>, AppError> {
-    let conn = pool.get()?;
+    books(&*pool.get()?)
+}
+
+pub fn books(conn: &Connection) -> Result<Vec<Book>, AppError> {
     let mut stmt = conn.prepare_cached(
         "SELECT id, name_bn, name_en, name_ar, (SELECT count(*) FROM hadiths WHERE book_id = books.id)
          FROM books ORDER BY position",

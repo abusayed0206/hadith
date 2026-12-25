@@ -1,3 +1,4 @@
+pub mod boot;
 pub mod commands;
 pub mod db;
 pub mod db_setup;
@@ -18,17 +19,22 @@ pub fn run() {
             db_setup::move_from_old_id(app.handle())?;
             let settings = load_settings(app.handle())?;
             app.manage(AppState {
-                settings: std::sync::Mutex::new(settings),
+                settings: std::sync::Mutex::new(settings.clone()),
             });
+            boot::open_window(app.handle(), &settings)?;
             #[cfg(target_os = "macos")]
             add_go_menu(app.handle())?;
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
             commands::prepare::prepare_database,
+            commands::prepare::prepare_search,
             commands::search::search_hadiths,
             commands::hadith::get_hadith,
             commands::hadith::get_around,
+            commands::hadith::get_hadiths,
+            commands::hadith::get_today,
+            commands::hadith::find_reference,
             commands::picture::save_picture,
             commands::picture::share_picture,
             commands::catalog::list_books,

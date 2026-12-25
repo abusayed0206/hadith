@@ -18,4 +18,4 @@ All are under the [SIL Open Font License 1.1](https://openfontlicense.org) and c
 | Font | Owner |
 |---|---|
 | Scheherazade New, Gentium | SIL Global |
-| Noto Serif Bengali, Noto Sans Bengali | The Noto Project Authors |
+| Noto Serif Bengali | The Noto Project Authors |

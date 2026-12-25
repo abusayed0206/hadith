@@ -21,9 +21,11 @@ async function call(method, path, body) {
 
 async function open() {
   const options = { "webkitgtk:browserOptions": { binary: resolve(app), args: [] } };
+  const started = Date.now();
   const { sessionId } = await call("POST", "/session", { capabilities: { alwaysMatch: options } });
   const session = `/session/${sessionId}`;
   return {
+    started,
     js: (expression) => call("POST", `${session}/execute/sync`, { script: `return (${expression})`, args: [] }),
     shot: async (name) =>
       writeFileSync(`${prefix}-${name}.png`, Buffer.from(await call("GET", `${session}/screenshot`), "base64")),

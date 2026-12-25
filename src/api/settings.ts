@@ -1,11 +1,13 @@
 import { invoke } from "@tauri-apps/api/core";
-import { AppState, appStore } from "../state/store";
+import { appStore, type AppState } from "../state/store";
 
-export async function fetchSettings(): Promise<void> {
-  const settings = await invoke<AppState>("get_settings");
-  appStore.set(settings);
+/** Changes settings now and on disk. */
+export function changeSettings(patch: Partial<AppState>) {
+  appStore.set(patch);
+  invoke("set_settings", { settings: appStore.get() }).catch(console.error);
 }
 
-export async function saveSettings(settings: AppState): Promise<void> {
-  await invoke("set_settings", { settings });
+export function keep(id: string, on: boolean) {
+  const others = appStore.get().saved.filter(x => x !== id);
+  changeSettings({ saved: on ? [id, ...others] : others });
 }

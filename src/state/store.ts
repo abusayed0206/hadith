@@ -24,10 +24,19 @@ export interface AppState {
   ui_language:       Language;
   content_languages: string[];
   theme:             Theme;
+  /** Percent */
+  text_size:         number;
+  /** IDs of the kept hadiths, the newest first */
+  saved:             string[];
+  /** ID of the hadith that was read last */
+  last:              string | null;
 }
 
 export const appStore = createStore<AppState>({
   ui_language:       "Bn",
   content_languages: ["Ar", "Bn"],
   theme:             "Dark",
+  text_size:         100,
+  saved:             [],
+  last:              null,
 });

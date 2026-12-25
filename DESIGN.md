@@ -25,10 +25,19 @@ All are packed with the app and under the SIL Open Font License.
 
 | Font | For |
 |---|---|
-| Noto Serif Bengali | Bangla texts and headings |
-| Noto Sans Bengali | Menus, buttons and labels |
+| Noto Serif Bengali | Every Bangla letter, in texts, menus and buttons. Never add a second Bangla font: lines beside each other then look broken |
 | Scheherazade New (SIL) | Arabic |
 | Gentium (SIL) | English texts |
+
+## Home
+
+Search first, then today's hadith on the green cloth, then the place where the reader stopped, then the eight books. Each book is bound in its own cloth with a gilt frame and the eight-pointed star of the logo. One search field takes words and references ("বুখারী ৫২").
+
+The hadith of the day comes from a fixed list of well-known, short hadiths in `src-tauri/src/commands/hadith.rs`. A random choice would sometimes show one that needs its context.
+
+## Start
+
+The window opens with the first page's content already in it (`src-tauri/src/boot.rs`), so that page asks Rust nothing. After an install only the texts are unpacked first; the search index is made while people already read.
 
 ## Three layouts, one set of pages
 
@@ -40,7 +49,7 @@ Back always returns to the same hadith in the same list. Left and right arrow ke
 
 ## Rules
 
-- No cards around hadiths, no gradients, no glass, no shadows except under a window.
+- No cards around hadiths, no glass. Only books and windows have a shadow.
 - Notes, grades and the source stay with a text wherever it goes: on screen, copied, or in a picture.
 - The two Bangla translations are never mixed.
 - Motion only answers an action, and stops when the system asks for less motion.

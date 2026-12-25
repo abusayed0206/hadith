@@ -1,12 +1,11 @@
 import { listBooks, listGrades } from "../api/catalog";
-import { searchHadiths } from "../api/hadith";
+import { prepareSearch, searchHadiths } from "../api/hadith";
 import { esc } from "../components/hadith-card";
 import { renderHadithList } from "../components/hadith-list";
 import { icon } from "../components/icons";
-import { t } from "../i18n";
+import { t, formatNumber } from "../i18n";
 import { isPhone } from "../platform";
-import { router } from "../router";
-import { showTitle } from "../shell";
+import { openQuery, showTitle } from "../shell";
 import { appStore } from "../state/store";
 
 /** The search is in the address, so Back returns to the same results. */
@@ -45,11 +44,17 @@ export async function renderSearch(container: HTMLElement, params: Record<string
   const form = container.querySelector<HTMLFormElement>("#search")!;
   form.addEventListener("submit", e => {
     e.preventDefault();
-    const filled = [...new FormData(form)].map(([k, v]) => [k, String(v).trim()]).filter(([, v]) => v);
-    if (filled.length) router.navigate("/search", Object.fromEntries(filled));
+    openQuery(new FormData(form));
   });
   if (Object.keys(params).length) {
-    await renderHadithList(container.querySelector("#results")!, s.noResults, (limit, offset) =>
+    const results = container.querySelector<HTMLElement>("#results")!;
+    results.innerHTML = `<p class="empty">${s.loading}</p>`;
+    // Only in the first minute after an install or update
+    await prepareSearch(percent => {
+      results.innerHTML = `<p class="empty">${s.preparingSearch} ${formatNumber(percent, lang)}%</p>`;
+    }).catch(console.error);
+    if (!container.isConnected) return;
+    await renderHadithList(results, s.noResults, (limit, offset) =>
       searchHadiths({ ...params, limit, offset }), true);
   } else if (!isPhone) {
     form.querySelector<HTMLInputElement>("[name=query]")!.focus();

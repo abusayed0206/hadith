@@ -1,4 +1,5 @@
 import type { Hadith } from "../api/hadith";
+import { keep } from "../api/settings";
 import { getBookName, hadithAddress, hadithLabel } from "../api/catalog";
 import { appStore } from "../state/store";
 import { t, formatNumber } from "../i18n";
@@ -7,6 +8,12 @@ import { openPicture } from "./picture";
 
 export const esc = (text: string) =>
   text.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+
+export function keepButton(id: string): string {
+  const { ui_language, saved } = appStore.get();
+  const s = t(ui_language), on = saved.includes(id);
+  return `<button class="quiet keep" data-keep="${id}" aria-pressed="${on}">${icon("bookmark")}<span>${on ? s.kept : s.keep}</span></button>`;
+}
 
 /** One hadith. `full` adds what only its own page shows. `withBook`: the list mixes books. */
 export function renderHadith(h: Hadith, full: boolean, withBook = full): string {
@@ -74,6 +81,7 @@ export function renderHadith(h: Hadith, full: boolean, withBook = full): string 
   const all = [...layers.map(([, text]) => text), label, ...new Set(layers.flatMap(([layer]) => plainNotes(layer))),
     grades && `${s.grade}: ${grades}`, h.link].filter(Boolean).join("\n\n");
   parts.push(`<div class="actions">
+    ${keepButton(h.id)}
     ${full ? "" : `<button class="quiet" data-copy="${esc(all)}">${icon("copy")}<span>${s.copyBtn}</span></button>`}
     <button class="quiet" data-picture="${h.id}">${icon("picture")}<span>${s.picture}</span></button>
     ${full ? `<button class="quiet copy-link" data-copy="${esc(h.link)}">${icon("link")}<span>${s.copyLink}</span></button>` : ""}
@@ -98,6 +106,13 @@ export function bindHadiths(container: HTMLElement): void {
     const target = e.target as HTMLElement;
     const picture = target.closest<HTMLElement>("[data-picture]");
     if (picture) return openPicture(picture.dataset.picture!);
+    const keeper = target.closest<HTMLElement>("[data-keep]");
+    if (keeper) {
+      const id = keeper.dataset.keep!;
+      keep(id, !appStore.get().saved.includes(id));
+      keeper.outerHTML = keepButton(id);
+      return container.querySelector<HTMLElement>(`[data-keep="${id}"]`)!.focus();
+    }
     const button = target.closest<HTMLElement>("[data-copy]");
     if (!button) return;
     const s = t(appStore.get().ui_language);

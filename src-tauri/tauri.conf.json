@@ -12,6 +12,7 @@
   "app": {
     "windows": [
       {
+        "create": false,
         "title": "Hadith Bangla",
         "width": 1024,
         "height": 768,

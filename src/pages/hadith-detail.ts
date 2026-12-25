@@ -1,3 +1,4 @@
+import { changeSettings } from "../api/settings";
 import { getAround, getHadith } from "../api/hadith";
 import { getBookName, hadithAddress, hadithLabel } from "../api/catalog";
 import { bindHadiths, esc, renderHadith } from "../components/hadith-card";
@@ -14,6 +15,7 @@ export async function renderHadithDetail(container: HTMLElement, bookId: string,
     const hadith = await getHadith(bookId, number);
     const chapter = lang === "Bn" ? hadith.chapter_bn : hadith.chapter_en;
     if (chapter) up.push({ name: chapter, href: chapterAddress(bookId, hadith.chapter) });
+    if (appStore.get().last !== hadith.id) changeSettings({ last: hadith.id });
     const [previous, next] = await getAround(hadith.id);
     if (!container.isConnected) return; // the reader went on
     container.innerHTML = `

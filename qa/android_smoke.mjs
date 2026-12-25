@@ -156,6 +156,7 @@ for (let i = 0; i < 10; i++) {
   back();
   await until("home", 15, () => js(`${count(".book-card")} === 8`));
   await sleep(500);
+  if (i === 9) await tap("[data-keep]");
   if (!/topResumedActivity.*app\.sayed\.hadith/.test(activities())) throw new Error("Back closed the app");
 }
 
@@ -166,7 +167,7 @@ await until("the light theme", 15, () => js(`document.documentElement.dataset.th
 await sleep(500);
 shot("7-settings-light");
 await fits("Settings");
-await tap("#nav-about");
+await tap("#to-about");
 await until("About", 15, () => js(`location.hash === "#/about"`));
 await sleep(500);
 shot("8-about");

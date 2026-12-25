@@ -1,4 +1,5 @@
 import { getBookChapters, getBookName, listBooks } from "./api/catalog";
+import { findReference } from "./api/hadith";
 import { icon } from "./components/icons";
 import { esc } from "./components/hadith-card";
 import { formatNumber, t } from "./i18n";
@@ -23,8 +24,8 @@ export async function renderShell() {
   const places = [
     ["/", "books", s.booksHeading, reading],
     ["/search", "search", s.searchBtn, path === "/search"],
-    ["/settings", "settings", s.settings, path === "/settings"],
-    ["/about", "about", s.about, path === "/about"],
+    ["/kept", "bookmark", s.keptHadiths, path === "/kept"],
+    ["/settings", "settings", s.settings, path === "/settings" || path === "/about"],
   ] as const;
   const links = (from: number) => places.slice(from).map(([to, name, label, here]) =>
     `<a href="#${to}" id="nav-${name}" ${here ? 'aria-current="page"' : ""}>${icon(name)}<span>${label}</span></a>`).join("");
@@ -123,6 +124,16 @@ export function bindJump(container: HTMLElement, bookId?: string) {
     const data = new FormData(form);
     router.navigate("/hadith", { bookId: bookId ?? String(data.get("book")), number: String(data.get("number")).trim() });
   });
+}
+
+/** Goes to the hadith if that is what was typed, or else searches. `form` has a "query" and maybe filters. */
+export async function openQuery(form: FormData) {
+  const filled = Object.fromEntries([...form].map(([k, v]) => [k, String(v).trim()]).filter(([, v]) => v));
+  if (!Object.keys(filled).length) return;
+  const found = Object.keys(filled).length === 1 && filled.query ? await findReference(filled.query).catch(() => null) : null;
+  if (!found) return router.navigate("/search", filled);
+  const [bookId, number] = found.split("-");
+  router.navigate("/hadith", { bookId, number });
 }
 
 export function pager(links: { rel: "prev" | "next"; href: string; label: string; name: string }[]): string {

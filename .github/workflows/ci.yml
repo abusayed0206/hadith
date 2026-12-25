@@ -24,6 +24,8 @@ jobs:
       - run: node scripts/check-version.mjs
       - run: npm ci
       - run: npm run build
+      # The first page must not wait for its fonts
+      - run: test "$(grep -o 'rel="preload"[^>]*/assets/[^>]*woff2' dist/index.html | wc -l)" = 2
 
   rust:
     runs-on: ubuntu-latest

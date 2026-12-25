@@ -1,37 +1,23 @@
 /* All fonts are under the SIL Open Font License and packed with the app, so nothing is loaded from the internet. */
 @font-face {
-  font-family: "Noto Sans Bengali";
-  src: url("../../node_modules/@fontsource-variable/noto-sans-bengali/files/noto-sans-bengali-latin-wght-normal.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+2002, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212;
-}
-@font-face {
-  font-family: "Noto Sans Bengali";
-  src: url("../../node_modules/@fontsource-variable/noto-sans-bengali/files/noto-sans-bengali-bengali-wght-normal.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-  unicode-range: U+951-952, U+964-965, U+980-9FE, U+200C-200D, U+20B9, U+25CC;
-}
-@font-face {
   font-family: "Noto Serif Bengali";
   src: url("../../node_modules/@fontsource-variable/noto-serif-bengali/files/noto-serif-bengali-bengali-wght-normal.woff2") format("woff2");
   font-weight: 100 900;
-  font-display: swap;
+  font-display: block;
   unicode-range: U+951-952, U+964-965, U+980-9FE, U+200C-200D, U+20B9, U+25CC;
 }
 @font-face {
   font-family: "Noto Serif Bengali";
   src: url("../../node_modules/@fontsource-variable/noto-serif-bengali/files/noto-serif-bengali-latin-wght-normal.woff2") format("woff2");
   font-weight: 100 900;
-  font-display: swap;
+  font-display: block;
   unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+2002, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212;
 }
 @font-face {
   font-family: "Gentium";
   src: url("../../node_modules/@fontsource/gentium/files/gentium-latin-400-normal.woff2") format("woff2");
   font-weight: 400;
-  font-display: swap;
+  font-display: block;
   unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+2002, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212;
 }
 /* The dotted letters of names such as al-Ḥumaydī */
@@ -39,13 +25,13 @@
   font-family: "Gentium";
   src: url("../../node_modules/@fontsource/gentium/files/gentium-extra-400-normal.woff2") format("woff2");
   font-weight: 400;
-  font-display: swap;
+  font-display: block;
   unicode-range: U+100-130, U+132-148, U+14A-151, U+154-2BA, U+1E00-1EFF;
 }
 @font-face {
   font-family: "Scheherazade New";
   src: url("../../node_modules/@fontsource/scheherazade-new/files/scheherazade-new-arabic-400-normal.woff2") format("woff2");
   font-weight: 400;
-  font-display: swap;
+  font-display: block;
   unicode-range: U+600-6FF, U+750-77F, U+870-8FF, U+200E-200F, U+FBC6-FBC7, U+FD3E-FD4F, U+FDF2, U+FDFA-FDFF;
 }

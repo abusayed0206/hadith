@@ -23,10 +23,9 @@ export async function checkApp({ js, shot }) {
   }
   const jump = async (book, number) => {
     await js(go("#/"));
-    await until("home", 10, `${booksShown} && document.querySelector("#jump-book")?.options.length === 8`);
-    await js(fill("#jump-book", book));
-    await js(fill("#jump-number", number));
-    await js(click("#jump button"));
+    await until("home", 10, booksShown);
+    await js(fill("#search [name=query]", `${book} ${number}`));
+    await js(click("#search button"));
   };
 
   await until("the database is ready and shows 8 books", 240, booksShown);
@@ -34,6 +33,7 @@ export async function checkApp({ js, shot }) {
   await shot("1-home");
   const fits = (where) => until(`${where} fits the window`, 5, `document.documentElement.scrollWidth <= innerWidth && ${main}.scrollWidth <= ${main}.clientWidth`);
   await fits("home");
+  await until("today's hadith", 5, `${count("#today .hadith-bangla")} === 1`);
   await until("Bangla font", 15, `[...document.fonts].some((f) => f.family.includes("Noto Serif Bengali") && f.status === "loaded")`);
 
   for (const query of ["রোযা", "fasting", "الصَّلَاة"]) {
@@ -66,12 +66,14 @@ export async function checkApp({ js, shot }) {
   await js(click(".pager [rel=next]"));
   await until("the next hadith", 15, `location.hash !== ${JSON.stringify(before)} && ${count(".pager a")} === 2 && ${count("#contents [aria-current]")} === 1`);
 
-  await jump("bukhari", "১");
+  await jump("বুখারী", "১");
   await until("Bukhari 1 with its second translation", 15, `${count("#hadith .hadith-second")} === 1 && ${has("হিজরত")}`);
   await until("Arabic font", 15, `[...document.fonts].some((f) => f.family.includes("Scheherazade New") && f.status === "loaded") || !${count(".hadith-arabic")}`);
   await shot("4-hadith");
   await fits("a hadith");
 
+  await js(click("[data-keep]"));
+  await until("the hadith is kept", 5, `document.querySelector("[data-keep]").ariaPressed === "true"`);
   await js(click("[data-picture]"));
   const drawn = `document.querySelector(".picture img")?.naturalWidth === 1080 && !document.querySelector(".picture [data-do=save]").disabled`;
   await until("a picture of the hadith", 20, drawn);
@@ -85,7 +87,10 @@ export async function checkApp({ js, shot }) {
   await jump("daraqutni", "1");
   await until("a hadith that is only in Bangla", 15, `${count("#hadith .hadith-bangla")} > 0 && ${count("#hadith .hadith-english")} === 0`);
   await shot("4-only-bangla");
-  await jump("bukhari", "99999");
+  await js(go("#/book?id=bukhari"));
+  await until("the number box of a book", 10, `${count("#app-content .jump")} === 1`);
+  await js(fill("#app-content .jump [name=number]", "99999"));
+  await js(click("#app-content .jump button"));
   await until("a clear message for a wrong number", 15, has("এই হাদিসটি পাওয়া যায়নি".normalize("NFC")) + ` || ${count("#hadith .error")} === 1`);
   await until("no empty values", 5, `!/undefined|null|NaN/.test(${main}.innerText)`);
 
@@ -94,6 +99,8 @@ export async function checkApp({ js, shot }) {
   await shot("6-about");
   await js(go("#/"));
   await until("home again", 10, booksShown);
+  await js(go("#/kept"));
+  await until("the list of kept hadiths", 10, `${count("#kept .hadith")} === 1`);
   await js(go("#/settings"));
   await until("settings", 10, `${count(".settings")} === 1`);
   await js(click("[name=theme][value=Dark]"));
@@ -107,13 +114,21 @@ export async function checkApp({ js, shot }) {
   await shot("8-light-english");
 }
 
-/** After closing and reopening: no second unpacking, and the choices are remembered. */
-export async function checkRestart({ js }) {
-  const started = Date.now();
-  while (!(await js(booksShown).catch(() => false))) {
-    if (Date.now() - started > 15000) throw new Error("The books are not shown 15 s after a restart");
-    await sleep(250);
+/** After closing and reopening: no second unpacking, and the choices are remembered. `started`: when the app was opened. */
+export async function checkRestart({ js, started }) {
+  const waiting = Date.now();
+  while (!(await js(`${booksShown} && performance.getEntriesByName("ready").length > 0`).catch(() => false))) {
+    if (Date.now() - waiting > 15000) throw new Error("The books are not shown 15 s after a restart");
+    await sleep(100);
   }
   if (!(await js(`${theme} === "light" && ${has("Sahih al-Bukhari")}`))) throw new Error("Theme or language was forgotten");
-  console.log(`ok  opens straight to the books after a restart (${Date.now() - started} ms)`);
+  if (!(await js(`${count("#continue")} === 1`))) throw new Error("The last hadith was forgotten");
+  const page = Math.round(await js(`performance.getEntriesByName("ready")[0].startTime`));
+  const all = Math.round((await js(`performance.timeOrigin + performance.getEntriesByName("ready")[0].startTime`)) - started);
+  console.log(`ok  START: the home page is ready ${all} ms after opening the app; our own page took ${page} ms of it`);
+  await js(go("#/kept"));
+  while (!(await js(`${count("#kept .hadith")} === 1`))) {
+    if (Date.now() - waiting > 25000) throw new Error("The kept hadith was forgotten");
+    await sleep(100);
+  }
 }

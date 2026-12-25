@@ -12,7 +12,9 @@ use crate::error::AppError;
 
 /// The name changes with the data, so an update never keeps old texts.
 /// Raise the last number when the search index below changes.
-const FILE: &str = concat!("hadith-", env!("DB_VERSION"), "-1.sqlite");
+const FILE: &str = concat!("hadith-", env!("DB_VERSION"), "-2.sqlite");
+/// Apart from the texts, because it takes far longer to make and reading can start without it.
+const SEARCH_FILE: &str = concat!("hadith-", env!("DB_VERSION"), "-2.sqlite.search");
 const OLD_ID: &str = "abusayed.dev.HadithBangla";
 
 /// The same as SEARCH in data/build.py.
@@ -21,6 +23,23 @@ const SEARCH: &str = "CREATE VIRTUAL TABLE search USING fts5(bangla, english, ar
 
 pub fn database_path(app: &AppHandle) -> Result<PathBuf, AppError> {
     Ok(app.path().app_data_dir()?.join(FILE))
+}
+
+/// The search index. None until `ensure_search_ready` has finished once.
+pub fn search_path(app: &AppHandle) -> Result<Option<PathBuf>, AppError> {
+    let path = app.path().app_data_dir()?.join(SEARCH_FILE);
+    Ok(path.exists().then_some(path))
+}
+
+/// Makes the search index if it is missing. `progress` gets 0 to 100.
+pub fn ensure_search_ready(app: &AppHandle, progress: impl Fn(u8)) -> Result<PathBuf, AppError> {
+    let target = app.path().app_data_dir()?.join(SEARCH_FILE);
+    if !target.exists() {
+        let unfinished = target.with_file_name("search.tmp");
+        index(&database_path(app)?, &unfinished, progress)?;
+        fs::rename(&unfinished, &target)?;
+    }
+    Ok(target)
 }
 
 /// Unpacks the bundled database after an install or a data update. `progress` gets 0 to 100.
@@ -82,20 +101,29 @@ fn create(packed: impl Read, path: &Path, progress: impl Fn(u8)) -> Result<(), A
         }
         output.write_all(&buffer[..read])?;
         done += read as u64;
-        progress((done * 50 / size) as u8);
+        progress((done * 100 / size) as u8);
     }
-    drop(output);
+    // On disk before the rename, so a crash cannot leave a broken database under the final name.
+    output.sync_all()?;
+    Ok(())
+}
 
+fn index(texts: &Path, path: &Path, progress: impl Fn(u8)) -> Result<(), AppError> {
+    let _ = fs::remove_file(path); // of an attempt that was cut off
     let mut db = Connection::open(path)?;
     // A failed attempt is thrown away as a whole, so it needs no journal.
     db.execute_batch("PRAGMA journal_mode = OFF; PRAGMA synchronous = OFF;")?;
+    db.execute("ATTACH ?1 AS texts", [texts.to_string_lossy()])?;
     let tx = db.transaction()?;
     tx.execute_batch(SEARCH)?;
+    // More words in memory before each write: a third faster
+    tx.execute_batch("INSERT INTO search(search, rank) VALUES ('hashsize', 16777216)")?;
     {
-        let total: i64 = tx.query_row("SELECT count(*) FROM hadiths", [], |row| row.get(0))?;
+        let total: i64 =
+            tx.query_row("SELECT count(*) FROM texts.hadiths", [], |row| row.get(0))?;
         let mut texts = tx.prepare(
             "SELECT h.rowid, coalesce(h.bangla, f.text, ''), coalesce(h.english, ''), coalesce(h.arabic, '')
-             FROM hadiths h LEFT JOIN islamic_foundation f ON f.hadith = h.rowid ORDER BY h.rowid",
+             FROM texts.hadiths h LEFT JOIN texts.islamic_foundation f ON f.hadith = h.rowid ORDER BY h.rowid",
         )?;
         let mut add =
             tx.prepare("INSERT INTO search(rowid, bangla, english, arabic) VALUES (?, ?, ?, ?)")?;
@@ -112,15 +140,13 @@ fn create(packed: impl Read, path: &Path, progress: impl Fn(u8)) -> Result<(), A
             ))?;
             done += 1;
             if done % 500 == 0 {
-                progress((50 + done * 50 / total) as u8);
+                progress((done * 100 / total) as u8);
             }
         }
     }
     tx.commit()?;
     db.close().map_err(|(_, error)| error)?;
-    // On disk before the rename, so a crash cannot leave a broken database under the final name.
     fs::OpenOptions::new().write(true).open(path)?.sync_all()?;
-    progress(100);
     Ok(())
 }
 
@@ -137,7 +163,9 @@ pub mod tests {
             let path = std::env::temp_dir().join("hadith-test.sqlite");
             let packed = File::open("../data/out/hadith.sqlite.gz").unwrap();
             create(packed, &path, |_| ()).unwrap();
-            init_pool(&path).unwrap()
+            let search = path.with_extension("search");
+            index(&path, &search, |_| ()).unwrap();
+            init_pool(&path, Some(search)).unwrap()
         })
     }
 
@@ -156,6 +184,7 @@ pub mod tests {
             "unified_hadith.sqlite",
             "hadith-old.sqlite",
             FILE,
+            SEARCH_FILE,
             "settings.json",
         ] {
             fs::write(dir.join(name), "").unwrap();
@@ -166,6 +195,6 @@ pub mod tests {
             .map(|e| e.unwrap().file_name())
             .collect();
         left.sort();
-        assert_eq!(left, [FILE, "settings.json"]);
+        assert_eq!(left, [FILE, SEARCH_FILE, "settings.json"]);
     }
 }

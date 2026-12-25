@@ -1,5 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import { formatNumber, type UILang } from "../i18n";
+import { boot } from "./boot";
 import type { Hadith } from "./hadith";
 
 export interface Book {
@@ -10,7 +11,7 @@ export interface Book {
   hadith_count: number;
 }
 
-let books: Book[] = [];
+let books: Book[] = boot?.books ?? [];
 
 export async function listBooks(): Promise<Book[]> {
   if (!books.length) books = await invoke<Book[]>("list_books");

@@ -9,12 +9,13 @@ const [exe, prefix] = process.argv.slice(2);
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
 async function open() {
+  const started = Date.now();
   const app = spawn(exe, [], {
     env: { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: "--remote-debugging-port=9333" },
   });
   let target;
-  for (let i = 0; i < 60 && !target; i++) {
-    await sleep(1000);
+  for (let i = 0; i < 300 && !target; i++) {
+    await sleep(200);
     const pages = await fetch("http://127.0.0.1:9333/json").then((r) => r.json()).catch(() => []);
     target = pages.find((page) => page.type === "page");
   }
@@ -34,6 +35,7 @@ async function open() {
       socket.send(JSON.stringify({ id: mine, method, params }));
     });
   return {
+    started,
     js: async (expression) => {
       const { result, exceptionDetails } = await send("Runtime.evaluate", { expression, returnByValue: true });
       if (exceptionDetails) throw new Error(exceptionDetails.exception.description);

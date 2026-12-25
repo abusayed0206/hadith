@@ -24,6 +24,12 @@ pub struct AppSettings {
     pub ui_language: Language,
     pub content_languages: Vec<String>,
     pub theme: Theme,
+    /// Percent
+    pub text_size: u8,
+    /// IDs of the hadiths that the reader keeps, the newest first
+    pub saved: Vec<String>,
+    /// ID of the hadith that was read last
+    pub last: Option<String>,
 }
 
 impl Default for AppSettings {
@@ -32,6 +38,9 @@ impl Default for AppSettings {
             ui_language: Language::Bn,
             content_languages: vec!["Ar".to_string(), "Bn".to_string()],
             theme: Theme::Dark,
+            text_size: 100,
+            saved: Vec::new(),
+            last: None,
         }
     }
 }
@@ -60,6 +69,22 @@ pub fn load_settings(app: &tauri::AppHandle) -> Result<AppSettings, AppError> {
 pub fn save_settings(app: &tauri::AppHandle, settings: &AppSettings) -> Result<(), AppError> {
     let path = settings_path(app)?;
     let content = serde_json::to_string_pretty(settings)?;
-    std::fs::write(path, content)?;
+    // Written beside it first, so that a crash never costs the reader their kept hadiths
+    let unfinished = path.with_extension("tmp");
+    std::fs::write(&unfinished, content)?;
+    std::fs::rename(unfinished, path)?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn settings_of_older_versions_still_load() {
+        let old = r#"{"ui_language":"En","content_languages":["Ar"],"theme":"Light"}"#;
+        let settings: AppSettings = serde_json::from_str(old).unwrap();
+        assert!(matches!(settings.theme, Theme::Light));
+        assert_eq!((settings.text_size, settings.saved.len()), (100, 0));
+    }
 }
