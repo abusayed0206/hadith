@@ -20,7 +20,7 @@ TABS = {"bukhari": "বুখারী", "muslim": "মুসলিম", "abudaw
 MCP = "https://hadith.sayed.app/mcp"
 STORE = "https://apps.microsoft.com/detail/9p7l7bvszjq3"
 # The version whose files the home page offers, such as "0.2.0". None: its cards lead to the page of all releases.
-RELEASE = None
+RELEASE = "0.2.0"
 # True once the assistant is on at app.mintlify.com/products/assistant. It needs a paid plan.
 ASSISTANT = False
 RELEASES = "https://github.com/abusayed0206/hadith/releases"

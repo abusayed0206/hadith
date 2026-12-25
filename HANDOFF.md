@@ -6,6 +6,8 @@ Written 24 December 2026. It explains how to turn this Windows app into one rele
 
 > **Update, 25 December 2026.** Section 3 is done, the app has a new design ([DESIGN.md](DESIGN.md)), and the pipeline in section 4 is in place except F-Droid, the store texts and `check-listings.mjs`. The repository is public. The Release workflow builds and tests Windows, Linux, macOS and Android ([first complete run](https://github.com/abusayed0206/hadith/actions/runs/51690538528)). The database is made by `python data/build.py` in the workflow, not committed. Without the signing secrets a manual run gives a `TEST-ONLY` APK with a throwaway key, and a tag stops. Sections 1, 3 and 12 describe the state before this.
 
+> **Update, 26 December 2026.** [0.2.0](https://github.com/abusayed0206/hadith/releases/tag/v0.2.0) is published on GitHub for Windows, Linux, macOS and Android, and the website links to its files. The F-Droid pipeline and the store texts and pictures are ready. Nothing has been submitted to a store: the next step is the Microsoft Store update, then see section 9.
+
 **Rule:** never build Android, Windows or Rust on the PC without asking Abu Sayed first. Use GitHub Actions. Never tag, release or submit to a store until they ask.
 
 ## 1. Where things stand
@@ -238,12 +240,12 @@ One text for all stores, in `fastlane/metadata/android/en-US` and `bn`:
 - [x] Section 3, points 1 to 3: names repaired, new database, safe update. Test an update over 0.1.0
 - [x] Section 4: pipeline copied, Windows and Linux building
 - [x] macOS
-- [ ] Android: packed database, phone screens, signing key
+- [x] Android: packed database, phone screens, signing key
 - [x] Privacy page, store texts and screenshots: see [docs/listings](docs/listings/README.md)
-- [ ] Trial run of the whole release, then the tag
+- [x] Trial run of the whole release, then the tag (0.2.0 published on 26 December 2026)
 - [ ] Microsoft Store update first, because its users have the wrong data
 - [ ] Google Play test, then production
-- [ ] F-Droid, after the Quran app is accepted
+- [ ] F-Droid, after the Quran app is accepted. Everything is ready: [checklist](docs/listings/f-droid.md)
 
 **Decisions, 24 December 2026**
 - App ID `app.sayed.hadith` everywhere, except the Microsoft Store, which keeps `abusayed.dev.HadithBangla`.
