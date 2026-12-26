@@ -18,7 +18,7 @@ Written 24 December 2026. It explains how to turn this Windows app into one rele
 | Website | Live at [hadith.sayed.app](https://hadith.sayed.app), from the private repository `lawsofbangladesh/hadith-site` |
 | Windows app | 0.1.0 is in the Microsoft Store. It still uses the **old** database, where most Bangla texts stand beside the wrong hadith |
 | Linux, macOS, Android | Not started |
-| Branch | All new work is on `data-stage-1`, not merged into `main` |
+| Branch | Everything is on `main` |
 
 **The first release must fix the data for existing users.** That matters more than the new platforms.
 
