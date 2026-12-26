@@ -8,11 +8,11 @@ import { takeScreens } from "./screens.mjs";
 
 const PHONE = "Mozilla/5.0 (Linux; Android 16; Pixel 10a) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0 Mobile Safari/537.36";
 const android = (language, folder) => `fastlane/metadata/android/${language === "en" ? "en-US" : "bn"}/images/${folder}`;
-// Google Play allows at most twice as high as wide
+// Google Play allows phones at most twice as high as wide, and tablets only 9:16
 const formats = [
   { width: 360, height: 720, scale: 3, agent: PHONE, folder: (l) => android(l, "phoneScreenshots") },
-  { width: 600, height: 960, scale: 2, agent: PHONE, folder: (l) => android(l, "sevenInchScreenshots") },
-  { width: 800, height: 1280, scale: 2, agent: PHONE, folder: (l) => android(l, "tenInchScreenshots") },
+  { width: 576, height: 1024, scale: 2, agent: PHONE, folder: (l) => android(l, "sevenInchScreenshots") },
+  { width: 792, height: 1408, scale: 2, agent: PHONE, folder: (l) => android(l, "tenInchScreenshots") },
   { width: 1280, height: 720, scale: 1.5, agent: "", folder: (l) => `docs/listings/windows/${l}` },
 ];
 

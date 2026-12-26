@@ -9,7 +9,7 @@ Product: [9P7L7BVSZJQ3](https://apps.microsoft.com/detail/9p7l7bvszjq3). Package
 | Description | `full_description.txt` in `fastlane/metadata/android/en-US` | the same file in `bn` |
 | Category | Books & reference | |
 | Search terms | hadith, bangla hadith, bukhari, muslim, হাদিস, বাংলা হাদিস, বুখারী | |
-| Website | https://hadith.sayed.app | |
+| Website | https://sayed.app | |
 | Privacy policy | https://hadith.sayed.app/privacy | |
 | Pictures | `docs/listings/windows/en` | `docs/listings/windows/bn` |
 
