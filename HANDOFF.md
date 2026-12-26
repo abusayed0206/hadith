@@ -159,7 +159,7 @@ The release should hold 12 files plus checksums:
 - People can install it from GitHub. Google is rolling out [developer verification](https://developer.android.com/developer-verification) worldwide in 2027, so register the app ID and key in Play Console.
 
 ### Google Play
-- **File:** the `.aab` from the release. It must target Android 16 (API 36) or higher, [required since 31 August 2026](https://support.google.com/googleplay/android-developer/answer/11926878), and support 16 KB pages. The workflow checks both.
+- **File:** the `.aab` from the release, or from `gh workflow run release.yml -f play=true`. (The one in the 0.2.0 release is not for Google Play.) It must target Android 16 (API 36) or higher, [required since 31 August 2026](https://support.google.com/googleplay/android-developer/answer/11926878), and support 16 KB pages. The workflow checks both.
 - **Size:** 30 MB of data is no problem; the [limit](https://support.google.com/googleplay/android-developer/answer/9859372) is 500 MB for the base module.
 - **Submission:**
   1. [Play Console](https://play.google.com/console) > Create app > Free, app, Bangla or English.

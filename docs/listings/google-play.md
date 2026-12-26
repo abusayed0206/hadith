@@ -20,8 +20,9 @@ App ID `app.sayed.hadith` (can never change after publishing). Texts and picture
 ## Before the first open test or production release
 - [ ] In Play App Signing, choose to provide your own key (`hadith-release.jks`). Later it is too late: Google creates another key, and people cannot switch between Play and the APK without uninstalling.
 - [ ] Register the app and key for Android developer verification in Play Console
-- [ ] Add a link to the privacy policy inside the app: Google Play requires it
-- [ ] Hide the update button in the Play version: Google Play does not want apps to lead to updates elsewhere
-- [ ] Make a Play version (link added, button hidden), signed with a separate upload key, and upload that `.aab`, not the one from the 0.2.0 release
+- [x] Link to the privacy policy inside the app (About page): Google Play requires it
+- [x] No update button in the Play version: Google Play does not want apps to lead to updates elsewhere. `HADITH_STORE=play` does this in the build
+- [ ] Make the upload key once. It is separate from the signing key; secrets `PLAY_UPLOAD_KEYSTORE_BASE64` and `PLAY_UPLOAD_PASSWORD`, alias `upload`
+- [ ] Build with `gh workflow run release.yml -f play=true` and upload that `.aab`, not the one from the 0.2.0 release
 - [ ] Answer the content rating questionnaire (IARC terms) and the AI asset question
 - [ ] Closed test, then apply for production access

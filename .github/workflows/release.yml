@@ -15,6 +15,10 @@ on:
         description: Also build twice the way F-Droid does (slow)
         type: boolean
         default: false
+      play:
+        description: Only Android, for the Google Play bundle
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -43,6 +47,7 @@ jobs:
           compression-level: 0
 
   windows:
+    if: ${{ !inputs.play }}
     needs: data
     runs-on: windows-latest
     steps:
@@ -126,6 +131,7 @@ jobs:
           if-no-files-found: ignore
 
   linux:
+    if: ${{ !inputs.play }}
     needs: data
     strategy:
       fail-fast: false
@@ -218,6 +224,7 @@ jobs:
           if-no-files-found: ignore
 
   macos:
+    if: ${{ !inputs.play }}
     needs: data
     strategy:
       fail-fast: false
@@ -308,8 +315,12 @@ jobs:
       # The Android project holds nothing hand-written, so it is generated here instead of committed.
       - run: sh scripts/android-init.sh
 
+      # These are for Google Play, which updates its apps itself, so they have no update button.
+      # The APK is only to try that version: the public one comes from the android-apk job.
       - name: Build the packages
         if: matrix.kind == 'package'
+        env:
+          HADITH_STORE: play
         run: |
           build() { npm run tauri -- android build --apk --aab --target aarch64 armv7 --ci; }
           build || { sleep 90; build; } # Maven sometimes answers "Too Many Requests"
@@ -319,7 +330,7 @@ jobs:
           mkdir out
           version=$(jq -r .version src-tauri/tauri.conf.json)
           outputs=src-tauri/gen/android/app/build/outputs
-          cp "$(find $outputs/apk -name '*release*.apk')" "out/hadith-bangla-$version.apk"
+          cp "$(find $outputs/apk -name '*release*.apk')" "out/hadith-bangla-play-$version.apk"
           cp "$(find $outputs/bundle -name '*.aab')" "out/hadith-bangla-$version.aab"
           tools="$ANDROID_HOME/build-tools/$BUILD_TOOLS"
           "$tools/zipalign" -c -P 16 4 out/*.apk
@@ -341,28 +352,38 @@ jobs:
               (( alignment >= 0x4000 )) || { echo "$library is aligned to $alignment"; exit 1; }
             done
           done
-      # The same key signs the APK here and, inside Play, the store version, so people can switch between them.
+      # The release key signs the APK here and, inside Play, the store version, so people can switch between them.
+      # Google only takes a bundle that has the upload key, and wants that to be another key.
       - name: Sign
         if: matrix.kind == 'package'
         env:
           KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          UPLOAD_KEYSTORE: ${{ secrets.PLAY_UPLOAD_KEYSTORE_BASE64 }}
+          UPLOAD_PASSWORD: ${{ secrets.PLAY_UPLOAD_PASSWORD }}
         run: |
           umask 077
           key="$RUNNER_TEMP/release.jks"
-          trap 'rm -f "$key"' EXIT
+          upload="$RUNNER_TEMP/upload.jks"
+          trap 'rm -f "$key" "$upload"' EXIT
           tools="$ANDROID_HOME/build-tools/$BUILD_TOOLS"
           if [ -z "$KEYSTORE" ]; then
             [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || { echo "::error::Android signing secrets are missing"; exit 1; }
             echo "::warning::No signing secrets: the APK gets a throwaway key, only for trying it. The real app cannot update it."
-            rm out/*.aab
             mv out/*.apk "out/TEST-ONLY-$(basename out/*.apk)"
             export PASSWORD=throwaway ALIAS=test
             keytool -genkeypair -keystore "$key" -storepass "$PASSWORD" -alias "$ALIAS" -keyalg RSA -keysize 2048 -validity 90 -dname CN=test
           else
             printf '%s' "$KEYSTORE" | base64 --decode > "$key"
-            jarsigner -keystore "$key" -storepass:env PASSWORD -keypass:env PASSWORD out/*.aab "$ALIAS"
+          fi
+          if [ -z "$UPLOAD_KEYSTORE" ]; then
+            [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || { echo "::error::The Google Play upload key is missing"; exit 1; }
+            echo "::warning::No upload key: there is no bundle for Google Play."
+            rm out/*.aab
+          else
+            printf '%s' "$UPLOAD_KEYSTORE" | base64 --decode > "$upload"
+            jarsigner -keystore "$upload" -storepass:env UPLOAD_PASSWORD out/*.aab upload
             jarsigner -verify out/*.aab | grep 'jar verified'
           fi
           "$tools/apksigner" sign --ks "$key" --ks-key-alias "$ALIAS" \

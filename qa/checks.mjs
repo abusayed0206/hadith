@@ -101,6 +101,7 @@ export async function checkApp({ js, shot }) {
   await until("AI and MCP", 10, has("https://hadith.sayed.app/mcp"));
   await js(go("#/about"));
   await until("credits", 10, has("fawazahmed0/hadith-api"));
+  await until("privacy policy", 10, has("hadith.sayed.app/privacy"));
   await shot("6-about");
   await js(go("#/"));
   await until("home again", 10, booksShown);

@@ -17,6 +17,7 @@ export function renderAbout(container: HTMLElement) {
       <dl id="made-by">
         <div><dt>${s.madeBy}</dt><dd><strong>Sayed</strong> ${link("sayed.app")}</dd></div>
         <div><dt>${s.sourceCode}</dt><dd>${link("github.com/abusayed0206/hadith")}</dd></div>
+        <div><dt>${s.privacy}</dt><dd>${link("hadith.sayed.app/privacy")}</dd></div>
       </dl>
       <section><h2>${s.aboutData}</h2><p>${s.aboutDataDesc}</p><p>${link("hadith.sayed.app/data")}</p></section>
       <section id="credits"><h2>${s.credits}</h2>

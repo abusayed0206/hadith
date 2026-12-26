@@ -13,7 +13,7 @@ struct Boot<'a> {
     /// Empty before the database is unpacked for the first time
     books: Vec<Book>,
     today: Option<Hadith>,
-    /// Installed from the Microsoft Store, which also updates it
+    /// Installed from a store, which also updates it. The Google Play build sets HADITH_STORE
     store: bool,
 }
 
@@ -39,9 +39,10 @@ pub fn open_window(app: &AppHandle, settings: &AppSettings) -> Result<(), AppErr
         settings,
         books,
         today,
-        store: cfg!(windows)
-            && std::env::current_exe()
-                .is_ok_and(|path| path.components().any(|c| c.as_os_str() == "WindowsApps")),
+        store: option_env!("HADITH_STORE").is_some()
+            || cfg!(windows)
+                && std::env::current_exe()
+                    .is_ok_and(|path| path.components().any(|c| c.as_os_str() == "WindowsApps")),
     })?;
     // "create": false in tauri.conf.json leaves this window to us
     let config = app.config().app.windows[0].clone();
