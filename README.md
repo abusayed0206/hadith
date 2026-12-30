@@ -29,6 +29,12 @@ Free, with no ads, no account and no tracking.
 
 The app is also in the [Microsoft Store](https://apps.microsoft.com/detail/9p7l7bvszjq3). F-Droid is planned.
 
+On Windows you can also install the Store version with winget:
+
+```powershell
+winget install 9P7L7BVSZJQ3 --source msstore
+```
+
 - **Windows** may show a SmartScreen warning, because the installer is not signed. Choose **More info**, then **Run anyway**.
 - **macOS** blocks the app the first time, because it is not notarized by Apple. Go to **System Settings > Privacy & Security** and choose **Open Anyway**.
 

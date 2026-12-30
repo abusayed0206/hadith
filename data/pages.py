@@ -211,6 +211,8 @@ description: "{bangla_number(len(books))}টি গ্রন্থের {bangla
 {apps}
 </Columns>
 
+উইন্ডোজে winget দিয়েও নেওয়া যায়: `winget install {STORE.rsplit("/", 1)[1].upper()} --source msstore`
+
 কিছু হাদিসে অনুপস্থিত বা সন্দেহজনক পাঠ নিয়ে টীকা আছে। কী কী যাচাই করা হয়েছে, তা [এখানে](/data) দেখুন।
 
 <div lang="en" className="hadith-ref">Hadith in Arabic, Bangla and English. To open one, search for its book and number, such as "Bukhari 52". [About the data](/data)</div>
